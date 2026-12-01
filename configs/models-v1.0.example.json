@@ -1,0 +1,35 @@
+{
+  "protocol": "cross-taxon-vision-v1",
+  "base_url": "YOUR_RESPONSES_BASE_URL",
+  "api_key_file": "/absolute/path/private.key",
+  "models": {
+    "gpt61sol": "traex/GPT-6.1-Sol",
+    "deepseek": "traex/DeepSeek-V4.1-Flash",
+    "gpt56sol": "traex/GPT-5.6-Sol",
+    "glm54": "traex/GLM-5.4",
+    "seed21": "traex/Seed-2.1-Pro-0915"
+  },
+  "run_models": [
+    "gpt61sol",
+    "deepseek",
+    "gpt56sol",
+    "glm54",
+    "seed21"
+  ],
+  "reasoning": "low",
+  "max_output_tokens": 2048,
+  "timeout_s": 300,
+  "workers": 10,
+  "image_max_dimension": 800,
+  "image_encoding": "JPEG RGB with EXIF stripped",
+  "tools": [],
+  "independent_calls": true,
+  "expected_per_model": {
+    "main": 1200,
+    "taxonomy": 400
+  },
+  "scientific_failures_not_retried": true,
+  "network_attempts": 3,
+  "selection_seed": 20261201,
+  "workers_per_model": 2
+}

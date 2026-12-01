@@ -1,0 +1,57 @@
+{
+  "benchmark": "iNaturalist-2017-cross-taxon-300-v1.0",
+  "planned_images": 300,
+  "species": 60,
+  "clades": 10,
+  "tasks_per_model": 1600,
+  "extra_human_screening_required": false,
+  "scientific_failure_rerolls": false,
+  "config": {
+    "protocol": "cross-taxon-vision-v1",
+    "base_url": "http://127.0.0.1:19686/v1",
+    "api_key_file": "experiments/traex_proxy/local.key",
+    "models": {
+      "gpt61sol": "traex/GPT-6.1-Sol",
+      "deepseek": "traex/DeepSeek-V4.1-Flash",
+      "gpt56sol": "traex/GPT-5.6-Sol",
+      "glm54": "traex/GLM-5.4",
+      "seed21": "traex/Seed-2.1-Pro-0915"
+    },
+    "run_models": [
+      "gpt61sol",
+      "deepseek",
+      "gpt56sol",
+      "glm54",
+      "seed21"
+    ],
+    "reasoning": "low",
+    "max_output_tokens": 2048,
+    "timeout_s": 300,
+    "workers": 10,
+    "image_max_dimension": 800,
+    "image_encoding": "JPEG RGB with EXIF stripped",
+    "tools": [],
+    "independent_calls": true,
+    "expected_per_model": {
+      "main": 1200,
+      "taxonomy": 400
+    },
+    "scientific_failures_not_retried": true,
+    "network_attempts": 3,
+    "selection_seed": 20261201,
+    "workers_per_model": 2
+  },
+  "files": {
+    "data/private/source_plan.json": "bef3a1fc20edb21b0197491bf9baac341dc0fcf1d825df87aa9ee4d90136ba59",
+    "data/private/taxonomy.json": "114ca857d5ee23842365ba5b1c30e804dc5e063ed2c3643e32e5bf837a0d0adb",
+    "data/private/questions.json": "54e87ca63f3bb71466bd50bf73a1845b529ca1328796ee5800bcab3a0da6920b",
+    "data/questions.public.json": "dcd9464ac502d9f0f6a3cb66f4b8446b6b34bdfaab39d01a88681fe90ef0a82a"
+  },
+  "generation_sources": {
+    "run.py": "c858a3feea1fc518c2a57e36117924ed18a4ab5eb88b42a13950a5c7a259c2b5",
+    "run_matrix.py": "12b20965809de1bb3bed0dc8c92c429260413187e05be55231011c6f6a0e4060",
+    "common.py": "655fa6525e892c7b4f2bcbe010080d8e373607825ae638597410b063f5884374"
+  },
+  "scoring_source": "5fbd0abd8926903c98fc3a917b3181f6f47247659724f34c4cd0be1df73f007d",
+  "transport_amendment": "Common HTTP timeout is 300s after the GPT-5.6 image preflight completed at 277.6s. Previously completed 120s responses are reused; no previously incorrect answer is rerolled."
+}

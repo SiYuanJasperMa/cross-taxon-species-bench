@@ -1,0 +1,20 @@
+{
+  "dataset": "iNaturalist 2017 validation",
+  "annotation_url": "https://ml-inat-competition-datasets.s3.amazonaws.com/2017/train_val2017.zip",
+  "annotation_zip_md5": "444c835f6459867ad69fcb36478786e7",
+  "annotation_zip_sha256": "e030b52cca0b54709b0b976ddcf811513e05771cabbae4ac5899a56599e9066c",
+  "val_json_sha256": "07ad0c627240e33300764448186e1ae4bf83ef98557c9f0b9f52b1c44a7f5f84",
+  "image_archive_url": "https://ml-inat-competition-datasets.s3.amazonaws.com/2017/train_val_images.tar.gz",
+  "image_archive_bytes": 198765436676,
+  "image_archive_published_md5": "7c784ea5e424efaec655bd392f87301f",
+  "complete_image_archive_not_downloaded": true,
+  "source_terms": "https://github.com/visipedia/inat_comp/tree/master/2017#terms-of-use",
+  "source_terms_prohibit_image_redistribution": true,
+  "bioclip": {
+    "revision": "ce901ab3c6a913f9e9ef94ce6d27761069f4f01c",
+    "url": "https://hf-mirror.com/imageomics/bioclip/resolve/ce901ab3c6a913f9e9ef94ce6d27761069f4f01c/open_clip_pytorch_model.bin",
+    "bytes": 598599013,
+    "sha256": "e380384f0c30d425d8c6c40f24471f9dd497fbdfa734a89c461a94aee95f0ef4",
+    "new_training": false
+  }
+}

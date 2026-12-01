@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+data/raw/
+data/images/
+data/reserve_images/
+data/private/
+runs/
+configs/*.local.json
+*.key
+experiments/
+submission/
+results/
+configs/models.json
+configs/models-v1.0.json
+*.token
+
+RUN_STATE*.md
