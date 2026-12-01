@@ -12,7 +12,8 @@ def package(key,token):
   if (ROOT/n).exists():files.append(ROOT/n)
  files.extend(p for p in (ROOT/'results/figures').glob('*') if p.suffix in ['.png','.pdf'])
  # Raw API replies have text/status/usage, never input image bytes or credentials.
- files.extend((ROOT/'runs/official-labels-v1').glob('*/*.json'))
+ cohort=json.loads((ROOT/'results/metrics.json').read_text())['cohort']
+ files.extend((ROOT/'runs'/cohort).glob('*/*.json'))
  output=ROOT/'submission/species-vision-course.zip'
  with zipfile.ZipFile(output,'w',zipfile.ZIP_DEFLATED) as archive:
   for p in files:

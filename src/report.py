@@ -20,7 +20,7 @@ def bootstrap(rows):
   arr=np.asarray(group);ids=random.integers(0,len(group),size=(2000,len(group)));num+=arr[ids,0].sum(axis=1);den+=arr[ids,1].sum(axis=1)
  return np.quantile(num/den,[.025,.975]).tolist()
 def main():
- p=argparse.ArgumentParser();p.add_argument('--cohort',default='official-labels-v1');a=p.parse_args();data=read(ROOT/'results'/f'{a.cohort}-scored.json');rows=data['records'];questions=read(ROOT/'data/private/questions.json')['tasks'];models=sorted({r['model_key'] for r in rows});conditions=sorted({(q['block'],q['rank'],q['kind']) for q in questions});metrics={};clades={};species={}
+ p=argparse.ArgumentParser();p.add_argument('--cohort',default='benchmark-v1.0');a=p.parse_args();data=read(ROOT/'results'/f'{a.cohort}-scored.json');rows=data['records'];questions=read(ROOT/'data/private/questions.json')['tasks'];requested={r['model_key'] for r in rows}|{r['model_key'] for r in data['missing']};models=[m for m in ['gpt61sol','gpt56sol','deepseek','glm54','seed21','bioclip'] if m in requested];conditions=sorted({(q['block'],q['rank'],q['kind']) for q in questions});metrics={};clades={};species={}
  for key in models:
   metrics[key]={};clades[key]={};species[key]={}
   for block,rank,kind in conditions:
@@ -32,7 +32,7 @@ def main():
  dump(ROOT/'results/metrics.json',output)
  fields=['model_key','model','case_id','task_id','block','rank','kind','group','target_species','answer_name','text','status','correct','format_valid','runtime_s','input_tokens','output_tokens']
  with open(ROOT/'results/predictions.csv','w',newline='') as f:
-  writer=csv.DictWriter(f,fieldnames=fields);writer.writeheader()
+  writer=csv.DictWriter(f,fieldnames=fields,lineterminator='\n');writer.writeheader()
   for r in rows:
    entry={k:r.get(k) for k in fields};entry.update(correct=r['scores']['correct'],format_valid=r['scores']['format_valid'],input_tokens=(r.get('usage') or {}).get('input_tokens'),output_tokens=(r.get('usage') or {}).get('output_tokens'));writer.writerow(entry)
  lines=['# 跨类群图像物种识别 Benchmark','',f"当前矩阵状态：**{output['status']}**。以下数值来自保存的真实输出；未运行题目不被当成已经答错。",'','## 数据与方法','', '主数据来自 iNaturalist 2017 官方 validation：十类群、每类六个物种、每种五图，共 300 图。每图分别独立调用填空、2/4/8 选项题；另取每类群十图，共 100 图，对物种/属/科/目分别做四选一。', '', '题目和候选库在模型生成前冻结。2→4→8 候选嵌套，正确位置全局平衡。干扰项优先同属、同科、同目；部分类群不足四个目时，按预先规则扩展到同门或同界，具体距离保留。', '', '用户明确省略额外人工筛图，直接以官方标签评分。自动检查图片格式、维度和来源；每个物种尽量使用不同署名摄影者。原始元数据没有 observation ID，因此不能宣称已验证观察记录互异。', '', '属、科、目及名称同义关系来自冻结的 GBIF 记录；GBIF 未赋予中间分类级别的精确物种，使用 iNaturalist 的精确匹配祖先记录补全。', '', 'VLM 每题独立、仅见图片与该题文本，不见文件名中的物种、拍摄地点、日期、评分答案或其他题型的回答。共同设置：low reasoning、2048 请求输出上限、120 秒客户端超时。仅网络/服务错误重试，科学答错不重试。', '', 'BioCLIP 使用固定公开 ViT-B/16 权重和标准 224px 预处理，无新增训练、无生成式 LLM 调用。选择题比较相同候选；填空对照从完整 2017 名称池检索，属于闭词表分类，需与自由生成区别解读。', '', '## 物种级结果','', '| 模型 | 题型 | 已运行/计划 | 正确 | 准确率 | 随机猜测 |','|---|---|---:|---:|---:|---:|']
@@ -49,11 +49,11 @@ def main():
 def plots(data):
  import matplotlib;matplotlib.use('Agg')
  import matplotlib.pyplot as plt
- dest=ROOT/'results/figures';dest.mkdir(exist_ok=True);models=list(data['metrics']);colors=['#2563eb','#f59e0b','#10b981'];labels={'gpt61sol':'GPT-6.1-Sol','deepseek':'DeepSeek-V4.1-Flash','bioclip':'BioCLIP'}
+ dest=ROOT/'results/figures';dest.mkdir(exist_ok=True);models=list(data['metrics']);colors=['#2563eb','#6366f1','#f59e0b','#ef4444','#14b8a6','#16a34a'];labels={'gpt61sol':'GPT-6.1-Sol','gpt56sol':'GPT-5.6-Sol','deepseek':'DeepSeek-V4.1-Flash','glm54':'GLM-5.4','seed21':'Seed-2.1-Pro-0915','bioclip':'BioCLIP'}
  for name,conditions,titles in [('question_formats',['main/species/'+k for k in ['free','mc2','mc4','mc8']],['Free name','2 choices','4 choices','8 choices']),('taxonomic_ranks',['taxonomy/'+r+'/mc4' for r in ['species','genus','family','order']],['Species','Genus','Family','Order'])]:
   fig,ax=plt.subplots(figsize=(9,4.8));x=np.arange(4);width=.75/max(1,len(models))
   for i,m in enumerate(models):
-   vals=[data['metrics'][m][c]['accuracy'] for c in conditions];ax.bar(x-.375+width/2+i*width,[v if v is not None else np.nan for v in vals],width,label=labels.get(m,m),color=colors[i%3])
+   vals=[data['metrics'][m][c]['accuracy'] for c in conditions];ax.bar(x-.375+width/2+i*width,[v if v is not None else np.nan for v in vals],width,label=labels.get(m,m),color=colors[i%len(colors)])
   chance=[np.nan,.5,.25,.125] if name=='question_formats' else [.25]*4;ax.plot(x,chance,'k--o',label='Random guess');ax.set_xticks(x,titles);ax.set_ylim(0,1.05);ax.set_ylabel('Accuracy');ax.set_title('Measured '+name.replace('_',' ')+' ('+data['status']+')');ax.legend(fontsize=8);fig.tight_layout()
   for ext in ['png','pdf']:fig.savefig(dest/(name+'.'+ext),dpi=200)
   plt.close(fig)

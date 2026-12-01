@@ -77,14 +77,25 @@ class RandomExtractor:
    with open(prefix,'rb') as f:f.seek(start);b=f.read(end-start)
    path.write_bytes(b);return b
   error=None
+  def piece(begin,finish):
+   error=None
+   for attempt in range(3):
+    try:
+     url=self.url if attempt==0 else self.url+f'?random_source_start={begin}&attempt={attempt}'
+     r=requests.get(url,headers={'Range':f'bytes={begin}-{finish-1}'},timeout=(10,60));r.raise_for_status()
+     if r.status_code!=206 or r.headers.get('Content-Range')!=f'bytes {begin}-{finish-1}/{ARCHIVE_SIZE}' or len(r.content)!=finish-begin:raise RuntimeError('Invalid source subrange')
+     return r.content
+    except Exception as e:error=e
+   raise RuntimeError(str(error))
   for attempt in range(3):
    try:
-    url=self.url if attempt==0 else self.url+f'?random_source_start={start}&attempt={attempt}'
-    r=requests.get(url,headers={'Range':f'bytes={start}-{end-1}'},timeout=(10,60));r.raise_for_status()
-    if r.status_code!=206 or r.headers.get('Content-Range')!=f'bytes {start}-{end-1}/{ARCHIVE_SIZE}' or len(r.content)!=end-start:raise RuntimeError('Invalid source byte range')
-    temp=path.with_suffix('.part');temp.write_bytes(r.content);temp.replace(path)
-    with self.lock:self.network_bytes+=len(r.content)
-    return r.content
+    parts=[(begin,min(begin+512*1024,end)) for begin in range(start,end,512*1024)]
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+     data=b''.join(pool.map(lambda span:piece(*span),parts))
+    if len(data)!=end-start:raise RuntimeError('Incomplete joined source range')
+    temp=path.with_suffix('.part');temp.write_bytes(data);temp.replace(path)
+    with self.lock:self.network_bytes+=len(data)
+    return data
    except Exception as e:error=e
   raise RuntimeError(str(error))
  def sample(self,start):

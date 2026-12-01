@@ -28,7 +28,7 @@ def main():
  status=read(ROOT/'results/data_plan.json');status['images_downloaded']=300-len(missing);dump(ROOT/'results/data_plan.json',status)
  fields=['case_id','group','category_id','species','original_species','genus','family','order','image_id','source_file_name','rights_holder','license_name','license_url','image_file','downloaded','sha256']
  with open(ROOT/'data/manifest.csv','w',newline='') as f:
-  writer=csv.DictWriter(f,fieldnames=fields);writer.writeheader()
+  writer=csv.DictWriter(f,fieldnames=fields,lineterminator='\n');writer.writeheader()
   for r in rows:
    row={k:r.get(k) for k in fields};row['license_name']=r['license']['name'];row['license_url']=r['license']['url'];writer.writerow(row)
  print('Verified official membership:',300,'; decoded',300-len(missing),'images; duplicates',len(duplicates))
