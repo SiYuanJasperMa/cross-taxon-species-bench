@@ -19,10 +19,13 @@ def main():
  for model in ['gpt61sol','deepseek','gpt56sol','glm54','seed21','bioclip']:
   records=[]
   for file in sorted((ROOT/'runs'/a.cohort/model).glob('*.json')):
-   r=json.loads(file.read_text());records.append({k:r.get(k) for k in ['protocol','task_id','case_id','block','rank','kind','model_key','model','status','text','runtime_s','usage','input_image_sha256','input_prompt_sha256','api_cost']})
+   r=json.loads(file.read_text());records.append({k:r.get(k) for k in ['protocol','task_id','case_id','block','rank','kind','model_key','model','status','text','runtime_s','usage','attempts','input_image_sha256','input_prompt_sha256','api_cost']})
   counts[model]={'saved':len(records),'planned':1600,'completed':sum(r['status']=='completed' for r in records)}
   if records:(outputs/(model+'.jsonl')).write_text(''.join(json.dumps(r,ensure_ascii=False)+'\n' for r in records))
- status={'benchmark_version':'v1.0','stimulus_definitions_frozen':True,'images_planned':300,'species':60,'clades':10,'questions_per_model':1600,'results_complete':all(v['saved']==1600 for v in counts.values()),'coverage':counts,'image_bytes_redistributed':False}
+ result_dir=folder/'results';result_dir.mkdir(exist_ok=True)
+ for name in ['metrics.json','paired_comparisons.json','cohort_audit.json','data_validation.json']:
+  if (ROOT/'results'/name).exists():shutil.copyfile(ROOT/'results'/name,result_dir/name)
+ status={'benchmark_version':'v1.0','stimulus_definitions_frozen':True,'images_planned':300,'species':60,'clades':10,'questions_per_model':1600,'results_complete':all(v['completed']==1600 for v in counts.values()),'coverage':counts,'image_bytes_redistributed':False}
  (folder/'status.json').write_text(json.dumps(status,indent=2)+'\n')
  (folder/'README.md').write_text('''---
 license: other
@@ -87,7 +90,7 @@ References: https://arxiv.org/abs/1707.06642 ;
 https://arxiv.org/abs/2603.27033 ; https://huggingface.co/imageomics/bioclip .
 ''')
  secrets=[token]
- for file in [Path('/tmp/species-vision-github.token'),ROOT/'experiments/traex_proxy/local.key']:
+ for file in [Path('/tmp/species-vision-github.token'),Path('/tmp/species-vision-overleaf.token'),ROOT/'experiments/traex_proxy/local.key']:
   if file.exists():secrets.append(file.read_text().strip())
  for file in folder.rglob('*'):
   if file.is_file():

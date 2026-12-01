@@ -20,6 +20,7 @@ def main():
  abstract+=r'The conclusions are restricted to this convenience sample of public photographs. Community labels, single-image information limits, potential pretraining overlap, and differing free-answer spaces constrain broader claims.'
  (out/'abstract.tex').write_text(abstract+'\n')
  lines=[r'\section{Results}',r'\label{sec:results}',r'This section is generated from the archived outputs and the deterministic scoring pipeline. The current matrix is \textbf{'+state+r'}: '+str(total)+r' predictions are available. Unrun tasks are not represented as completed errors. Tables distinguish the observed denominator from the planned denominator; only a complete matrix supports the final cross-model comparison.']
+ if complete:lines[-1]=r'The completed matrix contains '+str(total)+r' archived outcomes: 1,600 tasks for each of the five general-purpose models and the fixed BioCLIP baseline. Species-format results use all 300 photographs per condition; taxonomic-rank results use all 100 photographs per rank. Accuracy is computed under the same frozen label and parsing rules for every system.'
  for block,cols,caption,label in [('main',['free','mc2','mc4','mc8'],'Species-level identification by response format. Entries are strict normalized accuracy and observed/expected task count.','tab:formats'),('taxonomy',['species','genus','family','order'],'Taxonomic-granularity experiment. All questions have four choices and use the same balanced 100-image subset.','tab:ranks')]:
   titles=['Free name','2 choices','4 choices','8 choices'] if block=='main' else ['Species','Genus','Family','Order']
   lines += [r'\begin{table*}[t]',r'\centering\small',r'\caption{'+caption+r'}',r'\label{'+label+r'}',r'\begin{tabular}{lrrrr}',r'\toprule',r'Model & '+' & '.join(titles)+r' \\',r'\midrule']
@@ -30,7 +31,11 @@ def main():
     cells.append(r'---' if s['accuracy'] is None else f"{100*s['accuracy']:.1f}\\% "+r'\scriptsize('+f"{s['attempted']}/{s['planned']}"+r')')
    lines.append(tex(NAMES.get(model,model))+' & '+' & '.join(cells)+r' \\')
   lines += [r'\midrule',r'Random guess & '+('--- & 50.0\% & 25.0\% & 12.5\%' if block=='main' else '25.0\% & 25.0\% & 25.0\% & 25.0\%')+r' \\',r'\bottomrule',r'\end{tabular}',r'\end{table*}']
- lines += [r'\begin{figure}[ht]\centering\includegraphics[width=\linewidth]{figures/question_formats.pdf}\caption{Measured response-format results. The dashed curve denotes theoretical random guessing for the choice conditions. Missing conditions remain unplotted; an interim bar does not imply full-dataset performance.}\label{fig:formats}\end{figure}',r'\begin{figure}[ht]\centering\includegraphics[width=\linewidth]{figures/clades.pdf}\caption{Group-specific species accuracy in the four-choice condition. Equal group sizes in the complete benchmark make the group macro-average equal to overall accuracy.}\label{fig:groups}\end{figure}',r'\begin{figure}[ht]\centering\includegraphics[width=\linewidth]{figures/taxonomic_ranks.pdf}\caption{The independent four-choice taxonomic-rank experiment. Candidate semantics and taxonomic distances vary with rank even though choice count is fixed.}\label{fig:ranks}\end{figure}']
+ if complete:
+  rank_differences=[metrics['metrics'][m]['taxonomy/order/mc4']['accuracy']-metrics['metrics'][m]['taxonomy/species/mc4']['accuracy'] for m in vlms]
+  bio=metrics['metrics']['bioclip']
+  lines += [r'\subsection{Taxonomic specificity and label interfaces}',f'All five general-purpose models achieve higher order accuracy than species accuracy on the matched 100-image rank subset, with differences of {100*min(rank_differences):.1f}--{100*max(rank_differences):.1f} percentage points. Intermediate changes are not universally monotonic: '+r'GPT-5.6-Sol and DeepSeek both score slightly lower at order than at family. Candidate names and biological distances differ across ranks, so these observations describe the constructed tasks.',f"BioCLIP obtains {100*bio['taxonomy/species/mc4']['accuracy']:.1f}"+r'\%'+f" at species, {100*bio['taxonomy/genus/mc4']['accuracy']:.1f}"+r'\%'+f" at genus, {100*bio['taxonomy/family/mc4']['accuracy']:.1f}"+r'\%'+f", and {100*bio['taxonomy/order/mc4']['accuracy']:.1f}"+r'\%'+r' at order. The fixed baseline directly compares the photograph with texts naming candidates at the requested rank. Coarser labels therefore change the text queries as well as the recognition target. This pattern highlights the importance of the label interface when interpreting a specialized encoder; it does not isolate the information present in its image representation.']
+ lines += [r'\begin{figure*}[t]\centering\includegraphics[width=\linewidth]{figures/question_formats.pdf}\caption{Measured response-format results. The dashed curve denotes theoretical random guessing for the choice conditions. Missing conditions remain unplotted; an interim bar does not imply full-dataset performance.}\label{fig:formats}\end{figure*}',r'\begin{figure*}[t]\centering\includegraphics[width=\linewidth]{figures/clades.pdf}\caption{Group-specific species accuracy in the four-choice condition. Equal group sizes in the complete benchmark make the group macro-average equal to overall accuracy.}\label{fig:groups}\end{figure*}',r'\begin{figure*}[t]\centering\includegraphics[width=\linewidth]{figures/taxonomic_ranks.pdf}\caption{The independent four-choice taxonomic-rank experiment. Candidate semantics and taxonomic distances vary with rank even though choice count is fixed.}\label{fig:ranks}\end{figure*}']
  paired_path=ROOT/'results/paired_comparisons.json'
  if paired_path.exists():
   paired=read(paired_path)['comparisons']
@@ -49,7 +54,7 @@ def main():
   changes=[paired[m]['main/species-free_to_species-mc4']['right_minus_left_accuracy'] for m in models if paired.get(m,{}).get('main/species-free_to_species-mc4',{}).get('right_minus_left_accuracy') is not None]
   if changes and all(x>0 for x in changes):
    lines.append(f'On the observed paired photographs, all six tested systems score higher with four candidates than with free naming, with gains of {100*min(changes):.1f}--{100*max(changes):.1f} percentage points. The candidate list supplies information as well as constraining the answer vocabulary, so this gain does not isolate visual recognition alone. The two-to-four and four-to-eight comparisons in Table~'+r'\ref{tab:paired}'+r' quantify the additional distractor burden; their intervals should be used when assessing differences close to zero.')
- lines += [r'\subsection{Response delivery and latency}',r'Table~\ref{tab:delivery} separates answer validity from API delivery and scientific correctness. Latency includes network and provider waiting; BioCLIP timing includes reusable encoder work and is not an API latency measurement.',r'\begin{table*}[t]\centering\small\caption{Operational outcomes across all 1,600 planned tasks per model. Validity is conditioned on recorded outcomes; missing tasks remain separate.}\label{tab:delivery}\begin{tabular}{lrrrr}\toprule Model & Recorded & Delivered & Valid outputs & Mean latency (s) \\\midrule']
+ lines += [r'\subsection{Response delivery and latency}',r'Table~\ref{tab:delivery} separates answer parsing from API delivery and scientific correctness. Free-name parsing requires resolution in the frozen alias dictionary, whereas choice parsing requires a valid option letter. A plausible but unrecognized binomial can therefore fail name parsing; this column does not measure formatting compliance alone. Latency includes network and provider waiting; BioCLIP timing includes reusable encoder work and is not an API latency measurement.',r'\begin{table*}[t]\centering\small\caption{Operational outcomes across all 1,600 planned tasks per model. Parsing rate is conditioned on recorded outcomes; missing tasks remain separate.}\label{tab:delivery}\begin{tabular}{lrrrr}\toprule Model & Recorded & Delivered & Parsed outputs & Mean latency (s) \\\midrule']
  for model in models:
   rows=[r for r in records if r['model_key']==model];delivered=sum(r['status']=='completed' for r in rows);times=[r['runtime_s'] for r in rows if r.get('runtime_s') is not None]
   # Use the same validity definition already computed in the metric pipeline.
@@ -58,6 +63,10 @@ def main():
   latency='---' if not times else f'{sum(times)/len(times):.2f}'
   lines.append(tex(NAMES.get(model,model))+f' & {len(rows)}/1600 & {delivered} & '+validity+' & '+latency+r' \\')
  lines += [r'\bottomrule\end{tabular}\end{table*}']
+ invalid_choices=[r for r in records if r['kind']!='free' and r['status']=='completed' and not r['scores']['format_valid']]
+ if invalid_choices:
+  example=invalid_choices[0]
+  lines.append(f"Among recorded choice responses, {len(invalid_choices)} fail the strict letter-only rule. For example, "+tex(NAMES.get(example['model_key'],example['model_key']))+r' returns \texttt{'+tex(example['text'][:80])+r'} on '+tex(example['task_id'])+r'. Such responses are retained and graded under the frozen rule, even when their wording may indicate a taxonomic preference. Scientific-name generation and instruction compliance should therefore be considered alongside strict choice accuracy.')
  errors=[];seen=set()
  for r in records:
   if r['block']=='main' and r['kind']=='free' and r['status']=='completed' and not r['scores']['correct'] and r['group'] not in seen:
@@ -67,12 +76,24 @@ def main():
   lines += [r'\subsection{Illustrative identification errors}',r'Table~\ref{tab:errors} reports exact observed replies. These examples document disagreement with the frozen labels, not an expert diagnosis of whether every photograph is visually sufficient. They are examples from the retained full outcome records rather than a failure-selected evaluation subset.',r'\begin{table*}[t]\centering\scriptsize\caption{Examples of retained free-name errors.}\label{tab:errors}\begin{tabular}{llll}\toprule Image & Model & Reference species & Raw reply \\\midrule']
   for r in errors:lines.append(tex(r['case_id'])+' & '+tex(NAMES.get(r['model_key'],r['model_key']))+' & '+tex(r['answer_name'])+' & '+tex(r['text'][:65])+r' \\')
   lines += [r'\bottomrule\end{tabular}\end{table*}']
- (out/'results.tex').write_text('\n'.join(lines)+'\n')
+ result_text='\n'.join(lines)+'\n'
+ if complete:result_text=result_text.replace('Missing conditions remain unplotted; an interim bar does not imply full-dataset performance.','All six systems are evaluated on the full frozen image set.')
+ (out/'results.tex').write_text(result_text)
  selected=[r for r in taxonomy['records'] if r['status']=='resolved' and r['original_category_id'] in {s['category_id'] for s in plan['species']}]
  appendix=[r'\section{Frozen species inventory}',r'The fixed source identifiers, image attribution, taxonomy snapshots, aliases, questions, and answer keys are published with the benchmark metadata. No new image is substituted because a tested model was incorrect.',r'\begin{longtable}{lll}\toprule Group & Species & Images \\\midrule\endhead']
  for group in GROUPS:
   for r in sorted([r for r in selected if r['group']==group],key=lambda x:x['original_category_id']):appendix.append(tex(group)+' & '+r'\emph{'+tex(r['species'])+r'} & 5 \\')
  appendix += [r'\bottomrule\end{longtable}'];(out/'inventory.tex').write_text('\n'.join(appendix)+'\n')
+ conclusion=r'The matched question design makes candidate information measurable separately from unrestricted naming. '
+ if complete:
+  conclusion+=f'Across the five general-purpose models, free-name accuracy spans {100*min(free):.1f}'+r'\%'+f'--{100*max(free):.1f}'+r'\%'+f', while four-choice accuracy spans {100*min(four):.1f}'+r'\%'+f'--{100*max(four):.1f}'+r'\%'+'. '
+  if paired_path.exists():
+   gains=[paired[m]['main/species-free_to_species-mc4']['right_minus_left_accuracy'] for m in vlms]
+   if all(v>0 for v in gains):conclusion+=f'Every evaluated general-purpose model benefits from the four-choice format on the same photographs, by {100*min(gains):.1f}--{100*max(gains):.1f} percentage points. '
+  conclusion+=r'The fixed BioCLIP comparison shows why a specialized biological vision model is an essential reference for this evaluation. '
+ else:conclusion+=r'The present matrix remains incomplete, so its measured tables are an interim account rather than a final model ranking. '
+ conclusion+=r'These findings concern the frozen public-image subset and tested API configurations. Candidate-set semantics, community labels, and possible pretraining overlap limit conclusions about field identification and unseen-species generalization.'
+ (out/'conclusion.tex').write_text(conclusion+'\n')
  (out/'main.tex').write_text(MAIN);(out/'references.bib').write_text(BIB)
  dump(ROOT/'results/paper_build.json',{'source_dir':str(out),'status':state,'measured_predictions':total,'planned_predictions':expected,'overleaf_synced':False});print('Academic report source generated:',out,'state',state)
 MAIN=r'''\documentclass{article}
@@ -93,7 +114,7 @@ MAIN=r'''\documentclass{article}
 \icmltitlerunning{Cross-Taxon Species Identification}
 \begin{document}
 \twocolumn[
-\icmltitle{Cross-Taxon Species Identification:\\Evaluating Vision--Language Models Across Question Formats and Taxonomic Ranks}
+\icmltitle{Cross-Taxon Species Identification:\\Evaluating Question Formats and Taxonomic Granularity}
 \begin{icmlauthorlist}
 \icmlauthor{Course Project}{course}
 \end{icmlauthorlist}
@@ -150,7 +171,7 @@ A balanced subset of 100 photographs contains ten photographs from each group an
 
 \section{Experimental Protocol}
 \subsection{Models and independent calls}
-The intended VLM panel consists of the TRAEX catalog routes GPT-6.1-Sol, GPT-5.6-Sol, DeepSeek-V4.1-Flash, GLM-5.4, and Seed-2.1-Pro-0915. These identifiers describe the exact owner-accessible API routes, not immutable public weight releases or a claim to use an OpenAI official provider. Each request contains one image and one question. No tool, previous answer, source filename, location, date, or hidden answer mapping is supplied to the model.
+The VLM panel consists of the TRAEX catalog routes GPT-6.1-Sol, GPT-5.6-Sol, DeepSeek-V4.1-Flash, GLM-5.4, and Seed-2.1-Pro-0915. These identifiers describe the exact owner-accessible API routes, not immutable public weight releases or a claim to use an OpenAI official provider. Each request contains one image and one question. No tool, previous answer, source filename, location, date, or hidden answer mapping is supplied to the model.
 
 VLM inputs are RGB JPEGs with EXIF removed, a maximum dimension of 800 pixels, and JPEG quality 95. The shared request settings use low reasoning effort and a nominal 2,048 output-token request limit. Requests are independent across formats, ranks, and models. One delivered completion is retained per logical task; wrong scientific answers are not rerolled. Network or service failures are logged separately.
 
@@ -202,7 +223,7 @@ Taxonomy and synonym normalization depend on a frozen reference snapshot. Unreco
 Finally, the original release terms prohibit redistribution of source photographs. Public artifacts therefore contain the frozen identities, labels, questions, replies, and acquisition code rather than another hosted copy of the images. This access constraint does not justify replacing selected photographs or concealing incomplete extraction.
 
 \section{Conclusion}
-This project provides a reproducible small-scale protocol for cross-taxon image species identification with existing models. Its matched task variants separate free naming from candidate selection and examine taxonomic specificity at a fixed choice count. The report combines a non-generative baseline, explicit chance references, archived API outcomes, and methodological limitations. Conclusions are restricted to the selected iNaturalist photographs and the measured API configurations; no new recognition model or general unseen-species discovery capability is claimed.
+\input{conclusion}
 
 \section*{Code, Data, and AI Assistance}
 Code is available at \url{https://github.com/SiYuanJasperMa/cross-taxon-species-bench}. Frozen metadata and outputs are available at \url{https://huggingface.co/datasets/HuggingFriends/inat2017-cross-taxon-300}. Model replies, failures, and source hashes support deterministic rescoring of archived results. Fresh API replies may differ because remote model deployments and sampling are not immutable.

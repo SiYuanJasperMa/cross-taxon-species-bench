@@ -20,6 +20,7 @@ def package(key,token):
  with zipfile.ZipFile(output,'w',zipfile.ZIP_DEFLATED) as archive:
   for p in files:
    b=p.read_bytes()
+   if 'runs' in p.relative_to(ROOT).parts and b'data:image/' in b:raise RuntimeError('Original input image bytes found in an API record')
    if p.suffix in ['.json','.py','.md','.txt','.sh','.cjs','.csv','.tex','.bib','.sty','.bst']:
     if key.encode() in b or token.encode() in b:raise RuntimeError('Credential found in proposed public package')
     b=b.replace(str(ROOT).encode(),b'$PROJECT')

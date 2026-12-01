@@ -1,6 +1,6 @@
 \section{Results}
 \label{sec:results}
-This section is generated from the archived outputs and the deterministic scoring pipeline. The current matrix is \textbf{interim}: 8467 predictions are available. Unrun tasks are not represented as completed errors. Tables distinguish the observed denominator from the planned denominator; only a complete matrix supports the final cross-model comparison.
+The completed matrix contains 9600 archived outcomes: 1,600 tasks for each of the five general-purpose models and the fixed BioCLIP baseline. Species-format results use all 300 photographs per condition; taxonomic-rank results use all 100 photographs per rank. Accuracy is computed under the same frozen label and parsing rules for every system.
 \begin{table*}[t]
 \centering\small
 \caption{Species-level identification by response format. Entries are strict normalized accuracy and observed/expected task count.}
@@ -9,12 +9,12 @@ This section is generated from the archived outputs and the deterministic scorin
 \toprule
 Model & Free name & 2 choices & 4 choices & 8 choices \\
 \midrule
-GPT-6.1-Sol & 48.8\% \scriptsize(258/300) & 89.4\% \scriptsize(265/300) & 82.6\% \scriptsize(265/300) & 78.9\% \scriptsize(265/300) \\
-GPT-5.6-Sol & 50.6\% \scriptsize(259/300) & 88.0\% \scriptsize(266/300) & 81.2\% \scriptsize(266/300) & 77.1\% \scriptsize(266/300) \\
-DeepSeek-V4.1-Flash & 42.7\% \scriptsize(260/300) & 83.5\% \scriptsize(272/300) & 79.0\% \scriptsize(272/300) & 72.8\% \scriptsize(272/300) \\
-GLM-5.4 & 65.6\% \scriptsize(256/300) & 84.7\% \scriptsize(262/300) & 76.7\% \scriptsize(262/300) & 66.4\% \scriptsize(262/300) \\
-Seed-2.1-Pro-0915 & 69.3\% \scriptsize(261/300) & 91.9\% \scriptsize(273/300) & 89.0\% \scriptsize(273/300) & 85.3\% \scriptsize(273/300) \\
-BioCLIP & 77.3\% \scriptsize(256/300) & 94.9\% \scriptsize(256/300) & 91.8\% \scriptsize(256/300) & 89.8\% \scriptsize(256/300) \\
+GPT-6.1-Sol & 50.3\% \scriptsize(300/300) & 89.3\% \scriptsize(300/300) & 82.3\% \scriptsize(300/300) & 79.3\% \scriptsize(300/300) \\
+GPT-5.6-Sol & 50.7\% \scriptsize(300/300) & 86.7\% \scriptsize(300/300) & 81.0\% \scriptsize(300/300) & 76.0\% \scriptsize(300/300) \\
+DeepSeek-V4.1-Flash & 43.0\% \scriptsize(300/300) & 83.7\% \scriptsize(300/300) & 78.0\% \scriptsize(300/300) & 72.7\% \scriptsize(300/300) \\
+GLM-5.4 & 66.0\% \scriptsize(300/300) & 85.0\% \scriptsize(300/300) & 76.7\% \scriptsize(300/300) & 67.7\% \scriptsize(300/300) \\
+Seed-2.1-Pro-0915 & 67.7\% \scriptsize(300/300) & 91.7\% \scriptsize(300/300) & 88.3\% \scriptsize(300/300) & 85.3\% \scriptsize(300/300) \\
+BioCLIP & 76.0\% \scriptsize(300/300) & 94.3\% \scriptsize(300/300) & 89.7\% \scriptsize(300/300) & 87.7\% \scriptsize(300/300) \\
 \midrule
 Random guess & --- & 50.0\% & 25.0\% & 12.5\% \\
 \bottomrule
@@ -28,41 +28,45 @@ Random guess & --- & 50.0\% & 25.0\% & 12.5\% \\
 \toprule
 Model & Species & Genus & Family & Order \\
 \midrule
-GPT-6.1-Sol & 84.1\% \scriptsize(88/100) & 90.9\% \scriptsize(88/100) & 95.5\% \scriptsize(88/100) & 94.3\% \scriptsize(88/100) \\
-GPT-5.6-Sol & 86.4\% \scriptsize(88/100) & 88.6\% \scriptsize(88/100) & 95.5\% \scriptsize(89/100) & 92.1\% \scriptsize(89/100) \\
-DeepSeek-V4.1-Flash & 83.7\% \scriptsize(92/100) & 85.9\% \scriptsize(92/100) & 96.7\% \scriptsize(92/100) & 94.6\% \scriptsize(92/100) \\
-GLM-5.4 & 75.0\% \scriptsize(88/100) & 78.4\% \scriptsize(88/100) & 81.8\% \scriptsize(88/100) & 93.2\% \scriptsize(88/100) \\
-Seed-2.1-Pro-0915 & 92.4\% \scriptsize(92/100) & 93.5\% \scriptsize(92/100) & 97.8\% \scriptsize(92/100) & 98.9\% \scriptsize(93/100) \\
-BioCLIP & 91.8\% \scriptsize(85/100) & 82.4\% \scriptsize(85/100) & 65.9\% \scriptsize(85/100) & 76.5\% \scriptsize(85/100) \\
+GPT-6.1-Sol & 82.0\% \scriptsize(100/100) & 89.0\% \scriptsize(100/100) & 94.0\% \scriptsize(100/100) & 94.0\% \scriptsize(100/100) \\
+GPT-5.6-Sol & 84.0\% \scriptsize(100/100) & 87.0\% \scriptsize(100/100) & 93.0\% \scriptsize(100/100) & 91.0\% \scriptsize(100/100) \\
+DeepSeek-V4.1-Flash & 83.0\% \scriptsize(100/100) & 87.0\% \scriptsize(100/100) & 95.0\% \scriptsize(100/100) & 94.0\% \scriptsize(100/100) \\
+GLM-5.4 & 76.0\% \scriptsize(100/100) & 78.0\% \scriptsize(100/100) & 81.0\% \scriptsize(100/100) & 92.0\% \scriptsize(100/100) \\
+Seed-2.1-Pro-0915 & 90.0\% \scriptsize(100/100) & 93.0\% \scriptsize(100/100) & 97.0\% \scriptsize(100/100) & 99.0\% \scriptsize(100/100) \\
+BioCLIP & 90.0\% \scriptsize(100/100) & 81.0\% \scriptsize(100/100) & 67.0\% \scriptsize(100/100) & 76.0\% \scriptsize(100/100) \\
 \midrule
 Random guess & 25.0\% & 25.0\% & 25.0\% & 25.0\% \\
 \bottomrule
 \end{tabular}
 \end{table*}
-\begin{figure}[ht]\centering\includegraphics[width=\linewidth]{figures/question_formats.pdf}\caption{Measured response-format results. The dashed curve denotes theoretical random guessing for the choice conditions. Missing conditions remain unplotted; an interim bar does not imply full-dataset performance.}\label{fig:formats}\end{figure}
-\begin{figure}[ht]\centering\includegraphics[width=\linewidth]{figures/clades.pdf}\caption{Group-specific species accuracy in the four-choice condition. Equal group sizes in the complete benchmark make the group macro-average equal to overall accuracy.}\label{fig:groups}\end{figure}
-\begin{figure}[ht]\centering\includegraphics[width=\linewidth]{figures/taxonomic_ranks.pdf}\caption{The independent four-choice taxonomic-rank experiment. Candidate semantics and taxonomic distances vary with rank even though choice count is fixed.}\label{fig:ranks}\end{figure}
+\subsection{Taxonomic specificity and label interfaces}
+All five general-purpose models achieve higher order accuracy than species accuracy on the matched 100-image rank subset, with differences of 7.0--16.0 percentage points. Intermediate changes are not universally monotonic: GPT-5.6-Sol and DeepSeek both score slightly lower at order than at family. Candidate names and biological distances differ across ranks, so these observations describe the constructed tasks.
+BioCLIP obtains 90.0\% at species, 81.0\% at genus, 67.0\%, and 76.0\% at order. The fixed baseline directly compares the photograph with texts naming candidates at the requested rank. Coarser labels therefore change the text queries as well as the recognition target. This pattern highlights the importance of the label interface when interpreting a specialized encoder; it does not isolate the information present in its image representation.
+\begin{figure*}[t]\centering\includegraphics[width=\linewidth]{figures/question_formats.pdf}\caption{Measured response-format results. The dashed curve denotes theoretical random guessing for the choice conditions. All six systems are evaluated on the full frozen image set.}\label{fig:formats}\end{figure*}
+\begin{figure*}[t]\centering\includegraphics[width=\linewidth]{figures/clades.pdf}\caption{Group-specific species accuracy in the four-choice condition. Equal group sizes in the complete benchmark make the group macro-average equal to overall accuracy.}\label{fig:groups}\end{figure*}
+\begin{figure*}[t]\centering\includegraphics[width=\linewidth]{figures/taxonomic_ranks.pdf}\caption{The independent four-choice taxonomic-rank experiment. Candidate semantics and taxonomic distances vary with rank even though choice count is fixed.}\label{fig:ranks}\end{figure*}
 \subsection{Matched-image comparisons}
 Table~\ref{tab:paired} compares response formats on the same photographs. Each entry is the accuracy of the right condition minus the left condition, in percentage points. Only pairs with two delivered responses enter the scientific contrast. This keeps image composition fixed within each comparison; partial rows still describe the observed subset.
 \begin{table*}[t]\centering\small\caption{Matched format differences, with species-cluster 95\% bootstrap intervals. Positive values favor the right condition. Parentheses give the number of paired photographs.}\label{tab:paired}\begin{tabular}{lrrr}\toprule Model & Free $\to$ four choices & Two $\to$ four choices & Four $\to$ eight choices \\\midrule
-GPT-6.1-Sol & +33.7 [+25.2, +42.4] (258) & -6.8 [-10.2, -3.8] (265) & -3.8 [-7.9, +0.0] (265) \\
-GPT-5.6-Sol & +31.3 [+22.6, +40.2] (259) & -6.8 [-10.1, -3.8] (266) & -4.1 [-7.8, -0.4] (266) \\
-DeepSeek-V4.1-Flash & +36.2 [+28.0, +44.3] (260) & -4.4 [-9.2, +0.4] (272) & -6.2 [-11.7, -1.1] (272) \\
-GLM-5.4 & +11.7 [+2.7, +19.9] (256) & -8.0 [-12.3, -3.8] (262) & -10.3 [-15.4, -5.0] (262) \\
-Seed-2.1-Pro-0915 & +20.3 [+13.4, +26.5] (261) & -2.9 [-7.7, +1.5] (273) & -3.7 [-7.2, -0.4] (273) \\
-BioCLIP & +14.5 [+10.5, +18.4] (256) & -3.1 [-5.1, -1.2] (256) & -2.0 [-3.9, -0.4] (256) \\
+GPT-6.1-Sol & +32.0 [+24.0, +40.0] (300) & -7.0 [-10.7, -3.7] (300) & -3.0 [-6.7, +0.3] (300) \\
+GPT-5.6-Sol & +30.3 [+22.0, +39.0] (300) & -5.7 [-8.7, -3.0] (300) & -5.0 [-8.7, -1.3] (300) \\
+DeepSeek-V4.1-Flash & +35.0 [+27.0, +43.3] (300) & -5.7 [-10.3, -1.3] (300) & -5.3 [-10.3, -0.3] (300) \\
+GLM-5.4 & +10.7 [+3.0, +18.3] (300) & -8.3 [-13.0, -4.0] (300) & -9.0 [-14.0, -4.3] (300) \\
+Seed-2.1-Pro-0915 & +20.7 [+14.7, +26.3] (300) & -3.3 [-8.0, +0.7] (300) & -3.0 [-6.3, +0.3] (300) \\
+BioCLIP & +13.7 [+10.0, +17.3] (300) & -4.7 [-8.0, -2.0] (300) & -2.0 [-3.7, -0.7] (300) \\
 \bottomrule\end{tabular}\end{table*}
-On the observed paired photographs, all six tested systems score higher with four candidates than with free naming, with gains of 11.7--36.2 percentage points. The candidate list supplies information as well as constraining the answer vocabulary, so this gain does not isolate visual recognition alone. The two-to-four and four-to-eight comparisons in Table~\ref{tab:paired} quantify the additional distractor burden; their intervals should be used when assessing differences close to zero.
+On the observed paired photographs, all six tested systems score higher with four candidates than with free naming, with gains of 10.7--35.0 percentage points. The candidate list supplies information as well as constraining the answer vocabulary, so this gain does not isolate visual recognition alone. The two-to-four and four-to-eight comparisons in Table~\ref{tab:paired} quantify the additional distractor burden; their intervals should be used when assessing differences close to zero.
 \subsection{Response delivery and latency}
-Table~\ref{tab:delivery} separates answer validity from API delivery and scientific correctness. Latency includes network and provider waiting; BioCLIP timing includes reusable encoder work and is not an API latency measurement.
-\begin{table*}[t]\centering\small\caption{Operational outcomes across all 1,600 planned tasks per model. Validity is conditioned on recorded outcomes; missing tasks remain separate.}\label{tab:delivery}\begin{tabular}{lrrrr}\toprule Model & Recorded & Delivered & Valid outputs & Mean latency (s) \\\midrule
-GPT-6.1-Sol & 1405/1600 & 1405 & 92.7\% & 4.92 \\
-GPT-5.6-Sol & 1411/1600 & 1411 & 93.2\% & 7.79 \\
-DeepSeek-V4.1-Flash & 1444/1600 & 1444 & 93.8\% & 10.87 \\
-GLM-5.4 & 1394/1600 & 1394 & 87.9\% & 3.71 \\
-Seed-2.1-Pro-0915 & 1449/1600 & 1449 & 96.4\% & 7.82 \\
-BioCLIP & 1364/1600 & 1364 & 98.1\% & 0.11 \\
+Table~\ref{tab:delivery} separates answer parsing from API delivery and scientific correctness. Free-name parsing requires resolution in the frozen alias dictionary, whereas choice parsing requires a valid option letter. A plausible but unrecognized binomial can therefore fail name parsing; this column does not measure formatting compliance alone. Latency includes network and provider waiting; BioCLIP timing includes reusable encoder work and is not an API latency measurement.
+\begin{table*}[t]\centering\small\caption{Operational outcomes across all 1,600 planned tasks per model. Parsing rate is conditioned on recorded outcomes; missing tasks remain separate.}\label{tab:delivery}\begin{tabular}{lrrrr}\toprule Model & Recorded & Delivered & Parsed outputs & Mean latency (s) \\\midrule
+GPT-6.1-Sol & 1600/1600 & 1600 & 92.9\% & 4.89 \\
+GPT-5.6-Sol & 1600/1600 & 1600 & 93.2\% & 7.56 \\
+DeepSeek-V4.1-Flash & 1600/1600 & 1600 & 93.4\% & 11.11 \\
+GLM-5.4 & 1600/1600 & 1600 & 88.8\% & 3.68 \\
+Seed-2.1-Pro-0915 & 1600/1600 & 1600 & 96.0\% & 7.97 \\
+BioCLIP & 1600/1600 & 1600 & 98.3\% & 0.11 \\
 \bottomrule\end{tabular}\end{table*}
+Among recorded choice responses, 115 fail the strict letter-only rule. For example, GLM-5.4 returns \texttt{H. Actaea rubra} on main-IMG-0006-species-mc8. Such responses are retained and graded under the frozen rule, even when their wording may indicate a taxonomic preference. Scientific-name generation and instruction compliance should therefore be considered alongside strict choice accuracy.
 \subsection{Illustrative identification errors}
 Table~\ref{tab:errors} reports exact observed replies. These examples document disagreement with the frozen labels, not an expert diagnosis of whether every photograph is visually sufficient. They are examples from the retained full outcome records rather than a failure-selected evaluation subset.
 \begin{table*}[t]\centering\scriptsize\caption{Examples of retained free-name errors.}\label{tab:errors}\begin{tabular}{llll}\toprule Image & Model & Reference species & Raw reply \\\midrule

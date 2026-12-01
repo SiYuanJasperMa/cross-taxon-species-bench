@@ -16,7 +16,7 @@
 \icmltitlerunning{Cross-Taxon Species Identification}
 \begin{document}
 \twocolumn[
-\icmltitle{Cross-Taxon Species Identification:\\Evaluating Vision--Language Models Across Question Formats and Taxonomic Ranks}
+\icmltitle{Cross-Taxon Species Identification:\\Evaluating Question Formats and Taxonomic Granularity}
 \begin{icmlauthorlist}
 \icmlauthor{Course Project}{course}
 \end{icmlauthorlist}
@@ -73,7 +73,7 @@ A balanced subset of 100 photographs contains ten photographs from each group an
 
 \section{Experimental Protocol}
 \subsection{Models and independent calls}
-The intended VLM panel consists of the TRAEX catalog routes GPT-6.1-Sol, GPT-5.6-Sol, DeepSeek-V4.1-Flash, GLM-5.4, and Seed-2.1-Pro-0915. These identifiers describe the exact owner-accessible API routes, not immutable public weight releases or a claim to use an OpenAI official provider. Each request contains one image and one question. No tool, previous answer, source filename, location, date, or hidden answer mapping is supplied to the model.
+The VLM panel consists of the TRAEX catalog routes GPT-6.1-Sol, GPT-5.6-Sol, DeepSeek-V4.1-Flash, GLM-5.4, and Seed-2.1-Pro-0915. These identifiers describe the exact owner-accessible API routes, not immutable public weight releases or a claim to use an OpenAI official provider. Each request contains one image and one question. No tool, previous answer, source filename, location, date, or hidden answer mapping is supplied to the model.
 
 VLM inputs are RGB JPEGs with EXIF removed, a maximum dimension of 800 pixels, and JPEG quality 95. The shared request settings use low reasoning effort and a nominal 2,048 output-token request limit. Requests are independent across formats, ranks, and models. One delivered completion is retained per logical task; wrong scientific answers are not rerolled. Network or service failures are logged separately.
 
@@ -125,7 +125,7 @@ Taxonomy and synonym normalization depend on a frozen reference snapshot. Unreco
 Finally, the original release terms prohibit redistribution of source photographs. Public artifacts therefore contain the frozen identities, labels, questions, replies, and acquisition code rather than another hosted copy of the images. This access constraint does not justify replacing selected photographs or concealing incomplete extraction.
 
 \section{Conclusion}
-This project provides a reproducible small-scale protocol for cross-taxon image species identification with existing models. Its matched task variants separate free naming from candidate selection and examine taxonomic specificity at a fixed choice count. The report combines a non-generative baseline, explicit chance references, archived API outcomes, and methodological limitations. Conclusions are restricted to the selected iNaturalist photographs and the measured API configurations; no new recognition model or general unseen-species discovery capability is claimed.
+\input{conclusion}
 
 \section*{Code, Data, and AI Assistance}
 Code is available at \url{https://github.com/SiYuanJasperMa/cross-taxon-species-bench}. Frozen metadata and outputs are available at \url{https://huggingface.co/datasets/HuggingFriends/inat2017-cross-taxon-300}. Model replies, failures, and source hashes support deterministic rescoring of archived results. Fresh API replies may differ because remote model deployments and sampling are not immutable.

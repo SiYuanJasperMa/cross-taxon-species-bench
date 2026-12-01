@@ -32,6 +32,7 @@ Python 3.11，Linux 或其他支持 Python/Pillow 的系统。VLM 调用无需 G
 ```bash
 UV_CACHE_DIR=/tmp/species-vision-uv uv venv --python 3.11 .venv
 UV_CACHE_DIR=/tmp/species-vision-uv uv pip install --python .venv/bin/python -r requirements.lock.txt
+.venv/bin/python -m src.fetch_benchmark
 .venv/bin/python -m src.fetch
 .venv/bin/python -m src.prepare
 .venv/bin/python -m src.taxonomy
@@ -84,6 +85,7 @@ UV_CACHE_DIR=/tmp/species-vision-uv uv pip install --python .venv/bin/python -r 
 ```bash
 .venv/bin/python -m src.paired --cohort my-run
 .venv/bin/python -m src.paper --output /path/to/paper-source
+tectonic -X compile /path/to/paper-source/main.tex
 .venv/bin/python -m src.sync_overleaf --checkout /path/to/overleaf-checkout --source /path/to/paper-source
 ```
 

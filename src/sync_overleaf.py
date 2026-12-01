@@ -37,20 +37,21 @@ def main():
                     file.unlink()
     dest = checkout / 'species_report'
     dest.mkdir(exist_ok=True)
-    for name in ['abstract.tex', 'results.tex', 'inventory.tex', 'references.bib']:
+    for name in ['abstract.tex', 'results.tex', 'inventory.tex', 'conclusion.tex', 'references.bib']:
         shutil.copyfile(source / name, dest / name)
     results = (dest / 'results.tex').read_text()
     (dest / 'results.tex').write_text(results.replace('{figures/', '{species_report/figures/'))
     shutil.copytree(source / 'figures', dest / 'figures', dirs_exist_ok=True)
     text = (source / 'main.tex').read_text()
-    for name in ['abstract', 'results', 'inventory']:
+    for name in ['abstract', 'results', 'inventory', 'conclusion']:
         text = text.replace('\\input{' + name + '}', '\\input{species_report/' + name + '}')
     text = text.replace('\\bibliography{references}', '\\bibliography{species_report/references}')
     (checkout / 'main.tex').write_text(text)
     for name in ['example_paper.tex', 'species_report.tex']:
         (checkout / name).write_text('\\input{main.tex}\n')
-    # Retain old custom entry paths as aliases, without a second manuscript.
-    (dest / 'main.tex').write_text('\\input{main.tex}\n')
+    legacy_main = dest / 'main.tex'
+    if legacy_main.exists():
+        legacy_main.unlink()
     for file in source.glob('*'):
         if file.suffix in ['.sty', '.bst']:
             shutil.copyfile(file, checkout / file.name)
