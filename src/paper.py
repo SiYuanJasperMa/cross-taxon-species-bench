@@ -9,29 +9,64 @@ def main():
  p=argparse.ArgumentParser();p.add_argument('--output',type=Path,default=ROOT.parent/'species-vision-paper-draft');a=p.parse_args();out=a.output;out.mkdir(parents=True,exist_ok=True);fig=out/'figures';fig.mkdir(exist_ok=True)
  metrics=read(ROOT/'results/metrics.json');plan=read(ROOT/'data/private/source_plan.json');taxonomy=read(ROOT/'data/private/taxonomy.json');models=list(metrics['metrics']);records=metrics['records'];total=len(records);expected=len(models)*1600
  for file in (ROOT/'results/figures').glob('*.pdf'):shutil.copyfile(file,fig/file.name)
+ for file in (ROOT/'docs/latex').glob('*'):
+  if file.suffix in ['.sty','.bst']:shutil.copyfile(file,out/file.name)
  complete=metrics['status']=='complete';state='complete' if complete else 'interim'
  abstract=(r'This report studies single-image species identification across biological groups using a fixed subset of the iNaturalist 2017 validation split. The benchmark contains 300 photographs from 60 species in ten groups. We compare free-name generation with nested two-, four-, and eight-choice questions, and independently examine species, genus, family, and order identification with four-choice questions on 100 balanced images. Five TRAEX vision--language API routes are evaluated alongside a fixed pretrained BioCLIP encoder, without training new model weights. Scientific-name normalization, randomized answer positions, image-only inputs, and archived model outputs support reproducible evaluation. ')
- if complete:abstract+=r'The completed evaluation quantifies differences in question format, biological group, and taxonomic rank; the tables report measured accuracy rather than extrapolating to unseen species. '
+ if complete:
+  vlms=[m for m in models if m!='bioclip'];free=[metrics['metrics'][m]['main/species/free']['accuracy'] for m in vlms];four=[metrics['metrics'][m]['main/species/mc4']['accuracy'] for m in vlms]
+  abstract+=f'Across the five general-purpose models, species accuracy ranges from {100*min(free):.1f}'+r'\%'+f' to {100*max(free):.1f}'+r'\%'+f' for free naming and from {100*min(four):.1f}'+r'\%'+f' to {100*max(four):.1f}'+r'\%'+f" for four-choice identification. BioCLIP achieves {100*metrics['metrics']['bioclip']['main/species/mc4']['accuracy']:.1f}"+r'\%'+r' on the same four-choice questions. '
  else:abstract+=r'The present document is an explicitly marked interim execution snapshot containing '+str(total)+r' archived predictions out of '+str(expected)+r' planned predictions across the reported model panel. Final model rankings are not inferred from incomplete coverage. '
  abstract+=r'The conclusions are restricted to this convenience sample of public photographs. Community labels, single-image information limits, potential pretraining overlap, and differing free-answer spaces constrain broader claims.'
  (out/'abstract.tex').write_text(abstract+'\n')
  lines=[r'\section{Results}',r'\label{sec:results}',r'This section is generated from the archived outputs and the deterministic scoring pipeline. The current matrix is \textbf{'+state+r'}: '+str(total)+r' predictions are available. Unrun tasks are not represented as completed errors. Tables distinguish the observed denominator from the planned denominator; only a complete matrix supports the final cross-model comparison.']
  for block,cols,caption,label in [('main',['free','mc2','mc4','mc8'],'Species-level identification by response format. Entries are strict normalized accuracy and observed/expected task count.','tab:formats'),('taxonomy',['species','genus','family','order'],'Taxonomic-granularity experiment. All questions have four choices and use the same balanced 100-image subset.','tab:ranks')]:
   titles=['Free name','2 choices','4 choices','8 choices'] if block=='main' else ['Species','Genus','Family','Order']
-  lines += [r'\begin{table}[ht]',r'\centering\small',r'\caption{'+caption+r'}',r'\label{'+label+r'}',r'\begin{tabular}{lrrrr}',r'\toprule',r'Model & '+' & '.join(titles)+r' \\',r'\midrule']
+  lines += [r'\begin{table*}[t]',r'\centering\small',r'\caption{'+caption+r'}',r'\label{'+label+r'}',r'\begin{tabular}{lrrrr}',r'\toprule',r'Model & '+' & '.join(titles)+r' \\',r'\midrule']
   for model in models:
    cells=[]
    for c in cols:
     key='main/species/'+c if block=='main' else 'taxonomy/'+c+'/mc4';s=metrics['metrics'][model][key]
     cells.append(r'---' if s['accuracy'] is None else f"{100*s['accuracy']:.1f}\\% "+r'\scriptsize('+f"{s['attempted']}/{s['planned']}"+r')')
    lines.append(tex(NAMES.get(model,model))+' & '+' & '.join(cells)+r' \\')
-  lines += [r'\midrule',r'Random guess & '+('--- & 50.0\% & 25.0\% & 12.5\%' if block=='main' else '25.0\% & 25.0\% & 25.0\% & 25.0\%')+r' \\',r'\bottomrule',r'\end{tabular}',r'\end{table}']
+  lines += [r'\midrule',r'Random guess & '+('--- & 50.0\% & 25.0\% & 12.5\%' if block=='main' else '25.0\% & 25.0\% & 25.0\% & 25.0\%')+r' \\',r'\bottomrule',r'\end{tabular}',r'\end{table*}']
  lines += [r'\begin{figure}[ht]\centering\includegraphics[width=\linewidth]{figures/question_formats.pdf}\caption{Measured response-format results. The dashed curve denotes theoretical random guessing for the choice conditions. Missing conditions remain unplotted; an interim bar does not imply full-dataset performance.}\label{fig:formats}\end{figure}',r'\begin{figure}[ht]\centering\includegraphics[width=\linewidth]{figures/clades.pdf}\caption{Group-specific species accuracy in the four-choice condition. Equal group sizes in the complete benchmark make the group macro-average equal to overall accuracy.}\label{fig:groups}\end{figure}',r'\begin{figure}[ht]\centering\includegraphics[width=\linewidth]{figures/taxonomic_ranks.pdf}\caption{The independent four-choice taxonomic-rank experiment. Candidate semantics and taxonomic distances vary with rank even though choice count is fixed.}\label{fig:ranks}\end{figure}']
- errors=[r for r in records if r['block']=='main' and r['kind']=='free' and r['status']=='completed' and not r['scores']['correct']][:6]
+ paired_path=ROOT/'results/paired_comparisons.json'
+ if paired_path.exists():
+  paired=read(paired_path)['comparisons']
+  lines += [r'\subsection{Matched-image comparisons}',r'Table~\ref{tab:paired} compares response formats on the same photographs. Each entry is the accuracy of the right condition minus the left condition, in percentage points. Only pairs with two delivered responses enter the scientific contrast. This keeps image composition fixed within each comparison; partial rows still describe the observed subset.',r'\begin{table*}[t]\centering\small\caption{Matched format differences, with species-cluster 95\% bootstrap intervals. Positive values favor the right condition. Parentheses give the number of paired photographs.}\label{tab:paired}\begin{tabular}{lrrr}\toprule Model & Free $\to$ four choices & Two $\to$ four choices & Four $\to$ eight choices \\\midrule']
+  for model in models:
+   cells=[]
+   for key in ['main/species-free_to_species-mc4','main/species-mc2_to_species-mc4','main/species-mc4_to_species-mc8']:
+    value=paired.get(model,{}).get(key,{})
+    delta=value.get('right_minus_left_accuracy');ci=value.get('species_cluster_95_ci')
+    cell='---' if delta is None else f'{100*delta:+.1f}'
+    if ci:cell+=f' [{100*ci[0]:+.1f}, {100*ci[1]:+.1f}]'
+    if delta is not None:cell+=f" ({value['complete_response_pairs']})"
+    cells.append(cell)
+   lines.append(tex(NAMES.get(model,model))+' & '+' & '.join(cells)+r' \\')
+  lines += [r'\bottomrule\end{tabular}\end{table*}']
+  changes=[paired[m]['main/species-free_to_species-mc4']['right_minus_left_accuracy'] for m in models if paired.get(m,{}).get('main/species-free_to_species-mc4',{}).get('right_minus_left_accuracy') is not None]
+  if changes and all(x>0 for x in changes):
+   lines.append(f'On the observed paired photographs, all six tested systems score higher with four candidates than with free naming, with gains of {100*min(changes):.1f}--{100*max(changes):.1f} percentage points. The candidate list supplies information as well as constraining the answer vocabulary, so this gain does not isolate visual recognition alone. The two-to-four and four-to-eight comparisons in Table~'+r'\ref{tab:paired}'+r' quantify the additional distractor burden; their intervals should be used when assessing differences close to zero.')
+ lines += [r'\subsection{Response delivery and latency}',r'Table~\ref{tab:delivery} separates answer validity from API delivery and scientific correctness. Latency includes network and provider waiting; BioCLIP timing includes reusable encoder work and is not an API latency measurement.',r'\begin{table*}[t]\centering\small\caption{Operational outcomes across all 1,600 planned tasks per model. Validity is conditioned on recorded outcomes; missing tasks remain separate.}\label{tab:delivery}\begin{tabular}{lrrrr}\toprule Model & Recorded & Delivered & Valid outputs & Mean latency (s) \\\midrule']
+ for model in models:
+  rows=[r for r in records if r['model_key']==model];delivered=sum(r['status']=='completed' for r in rows);times=[r['runtime_s'] for r in rows if r.get('runtime_s') is not None]
+  # Use the same validity definition already computed in the metric pipeline.
+  summaries=list(metrics['metrics'][model].values());valid_weight=sum((s.get('valid_output_rate') or 0)*s['attempted'] for s in summaries)
+  validity='---' if not rows else f'{100*valid_weight/len(rows):.1f}'+r'\%'
+  latency='---' if not times else f'{sum(times)/len(times):.2f}'
+  lines.append(tex(NAMES.get(model,model))+f' & {len(rows)}/1600 & {delivered} & '+validity+' & '+latency+r' \\')
+ lines += [r'\bottomrule\end{tabular}\end{table*}']
+ errors=[];seen=set()
+ for r in records:
+  if r['block']=='main' and r['kind']=='free' and r['status']=='completed' and not r['scores']['correct'] and r['group'] not in seen:
+   errors.append(r);seen.add(r['group'])
+   if len(errors)==6:break
  if errors:
-  lines += [r'\subsection{Illustrative identification errors}',r'Table~\ref{tab:errors} reports exact observed replies. These examples document disagreement with the frozen labels, not an expert diagnosis of whether every photograph is visually sufficient. They are examples from the retained full outcome records rather than a failure-selected evaluation subset.',r'\begin{table}[ht]\centering\scriptsize\caption{Examples of retained free-name errors.}\label{tab:errors}\begin{tabular}{llll}\toprule Image & Model & Reference species & Raw reply \\\midrule']
+  lines += [r'\subsection{Illustrative identification errors}',r'Table~\ref{tab:errors} reports exact observed replies. These examples document disagreement with the frozen labels, not an expert diagnosis of whether every photograph is visually sufficient. They are examples from the retained full outcome records rather than a failure-selected evaluation subset.',r'\begin{table*}[t]\centering\scriptsize\caption{Examples of retained free-name errors.}\label{tab:errors}\begin{tabular}{llll}\toprule Image & Model & Reference species & Raw reply \\\midrule']
   for r in errors:lines.append(tex(r['case_id'])+' & '+tex(NAMES.get(r['model_key'],r['model_key']))+' & '+tex(r['answer_name'])+' & '+tex(r['text'][:65])+r' \\')
-  lines += [r'\bottomrule\end{tabular}\end{table}']
+  lines += [r'\bottomrule\end{tabular}\end{table*}']
  (out/'results.tex').write_text('\n'.join(lines)+'\n')
  selected=[r for r in taxonomy['records'] if r['status']=='resolved' and r['original_category_id'] in {s['category_id'] for s in plan['species']}]
  appendix=[r'\section{Frozen species inventory}',r'The fixed source identifiers, image attribution, taxonomy snapshots, aliases, questions, and answer keys are published with the benchmark metadata. No new image is substituted because a tested model was incorrect.',r'\begin{longtable}{lll}\toprule Group & Species & Images \\\midrule\endhead']
@@ -40,30 +75,53 @@ def main():
  appendix += [r'\bottomrule\end{longtable}'];(out/'inventory.tex').write_text('\n'.join(appendix)+'\n')
  (out/'main.tex').write_text(MAIN);(out/'references.bib').write_text(BIB)
  dump(ROOT/'results/paper_build.json',{'source_dir':str(out),'status':state,'measured_predictions':total,'planned_predictions':expected,'overleaf_synced':False});print('Academic report source generated:',out,'state',state)
-MAIN=r'''\documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
+MAIN=r'''\documentclass{article}
 \usepackage[T1]{fontenc}
-\usepackage{amsmath,amssymb,booktabs,longtable,graphicx}
-\usepackage[hidelinks]{hyperref}
-\usepackage[numbers]{natbib}
-\title{Evaluating Vision--Language Models for Cross-Taxon Species Identification\\\large A Reproducible Course Project Report}
-\author{Course Project}
-\date{December 2026}
+\usepackage{microtype,graphicx,booktabs,longtable}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{hyperref}
+\usepackage{lmodern}
+\usepackage[preprint]{icml2026}
+\makeatletter
+\renewcommand{\printAffiliationsAndNotice}[1]{%
+\global\icml@noticeprintedtrue
+{\let\thefootnote\relax\footnotetext{\hspace*{-\footnotesep}%
+\textsuperscript{1}Course project report. December 2026.}}}
+\makeatother
+\newcommand{\prt}[1]{#1}
+\renewcommand{\ttdefault}{lmtt}
+\icmltitlerunning{Cross-Taxon Species Identification}
 \begin{document}
-\maketitle
+\twocolumn[
+\icmltitle{Cross-Taxon Species Identification:\\Evaluating Vision--Language Models Across Question Formats and Taxonomic Ranks}
+\begin{icmlauthorlist}
+\icmlauthor{Course Project}{course}
+\end{icmlauthorlist}
+\icmlaffiliation{course}{Course Project Report}
+\icmlkeywords{species identification, biological vision, multimodal evaluation, taxonomy}
+\vskip 0.3in
+]
+\printAffiliationsAndNotice{}
 \begin{abstract}\input{abstract}\end{abstract}
 
 \section{Introduction}
 Identifying organisms from photographs is a useful application of visual recognition, but species-level decisions require more than recognizing a broad object category. Closely related species may share coloration, shape, and habitat, while individual photographs show only a particular pose, life stage, or view. A model can therefore recognize an organism's broad biological group while failing to retrieve the correct species name. In addition, a useful evaluation must distinguish the information contained in the photograph from information introduced by a list of candidate names.
 
-This course project evaluates existing vision--language model APIs on a fixed cross-taxon subset of iNaturalist 2017~\citep{inat2018}. We do not propose a new recognition algorithm or train a new neural network. Instead, we construct matched question variants over the same photographs and use an explicit naming and scoring protocol. The study asks how identification accuracy changes with response format, candidate-set size, biological group, and target taxonomic rank. A fixed pretrained BioCLIP encoder provides a non-generative learned-vision comparison~\citep{bioclip2024}, and theoretical random guessing provides a lower reference for the choice tasks.
+We evaluate existing vision--language models on a fixed cross-taxon subset of iNaturalist 2017~\citep{inat2018}. Our study uses matched question variants over the same photographs to examine how identification accuracy changes with response format, candidate-set size, biological group, and target taxonomic rank. Five general-purpose model routes are compared with a fixed pretrained BioCLIP encoder~\citep{bioclip2024} and theoretical random guessing, without task-specific training.
 
 The central contribution is an auditable evaluation design: frozen image identities, balanced group sampling, nested candidate sets, balanced answer positions, independent model calls, archived replies, and transparent handling of taxonomy and infrastructure limitations. The resulting evidence concerns the selected public photographs and the tested API routes. It does not establish unseen-species generalization or a universal ranking of model families.
+
+Our contributions are threefold:
+\begin{itemize}
+\item We construct a frozen 300-image, 60-species benchmark spanning ten biological groups, with matched free-name and nested multiple-choice questions.
+\item We compare five general-purpose vision--language models with a fixed biological vision encoder under independent, image-only inference and deterministic scoring.
+\item We analyze question format and taxonomic granularity using matched-image comparisons, species-cluster uncertainty estimates, and archived examples of identification errors.
+\end{itemize}
 
 \section{Related Work}
 The iNaturalist dataset was introduced to support fine-grained species classification and detection under naturally imbalanced observations~\citep{inat2018}. Its photographs were contributed by a community of observers rather than captured exclusively for a machine-learning evaluation. This makes the dataset valuable for realistic visual diversity, but the original classification benchmark and the question-format study in this report have different scopes. Our 300-image subset does not reproduce the full 5,089-category competition.
 
-RealBirdID emphasizes a separate issue: some organism identifications cannot be resolved from a single image, even when an observation has a credible label~\citep{realbirdid2026}. Necessary information may be non-visual, or relevant features may be obscured. We adopt this concern as a limitation on interpreting label-based accuracy. The present project does not include RealBirdID's separately curated abstention challenge. At the user's explicit instruction, it also omits additional human screening of image answerability and evaluates the preselected photographs directly against the official labels.
+RealBirdID emphasizes a separate issue: some organism identifications cannot be resolved from a single image, even when an observation has a credible label~\citep{realbirdid2026}. Necessary information may be non-visual, or relevant features may be obscured. We adopt this concern as a limitation on interpreting label-based accuracy. The present study evaluates official validation labels directly, without an additional expert image-answerability audit or a separately curated abstention challenge.
 
 BioCLIP learns a contrastive representation aligned with biological names and taxonomy~\citep{bioclip2024}. It is a relevant existing baseline because organism recognition can be performed by matching fixed image and text embeddings rather than generating an answer with a large language model. However, a full-name-pool BioCLIP search and unrestricted VLM name generation are different answer spaces. We therefore interpret their free-name results separately and compare their choice results using the same candidate names.
 
@@ -137,7 +195,7 @@ The non-generative baseline addresses whether the task requires a generative mod
 \section{Limitations}
 The photographs are public, and pretraining overlap cannot be excluded for proprietary models or BioCLIP. The experiment is not a test of strictly unseen species. Its convenience sample contains only six species per group and cannot support general claims that an entire biological group, or a particular species, is intrinsically easier or harder to identify.
 
-Community-supported labels can use context that is absent from a single frame. Additional human answerability screening was explicitly waived, and no separately labeled unanswerable challenge set is included. Label-based errors can therefore reflect missing visual information as well as recognition or naming failures. Visible text or other image cues are also part of the unfiltered source photographs.
+Community-supported labels can use context that is absent from a single frame. No additional expert answerability screening or separately labeled unanswerable challenge set is included. Label-based errors can therefore reflect missing visual information as well as recognition or naming failures. Visible text or other image cues are also part of the unfiltered source photographs.
 
 Taxonomy and synonym normalization depend on a frozen reference snapshot. Unrecognized alternative names and output-format failures can affect strict accuracy. The raw replies and source references are published to make those decisions auditable. Provider-side model versions, presets, sampling defaults, and queue conditions are not fully controlled by the experiment, and one delivered completion per task does not quantify all response variability.
 
@@ -151,9 +209,9 @@ Code is available at \url{https://github.com/SiYuanJasperMa/cross-taxon-species-
 
 TRAE assisted with implementation, verification, experiment execution, and drafting. The evaluated model replies are archived independently of the assistant used to construct the project. The student should review the final claims and report their actual contribution when submitting the coursework.
 
-\bibliographystyle{plainnat}
+\bibliographystyle{icml2026}
 \bibliography{references}
-\clearpage\appendix\input{inventory}
+\clearpage\onecolumn\appendix\input{inventory}
 \end{document}
 '''
 BIB=r'''@inproceedings{inat2018,

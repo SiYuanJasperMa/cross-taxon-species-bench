@@ -8,17 +8,19 @@ def package(key,token):
   if (ROOT/n).exists():files.append(ROOT/n)
  for folder in ['src','tests','scripts']:
   files.extend(p for p in (ROOT/folder).rglob('*') if p.is_file() and p.suffix in ['.py','.sh','.cjs'] and '__pycache__' not in p.parts)
+ for folder in ['docs/latex','docs/report']:
+  files.extend(p for p in (ROOT/folder).rglob('*') if p.is_file() and p.suffix in ['.tex','.bib','.sty','.bst','.pdf'])
  for n in ['configs/models.example.json','data/provenance.json','data/manifest.json','data/manifest.csv','data/questions.public.json','data/private/source_plan.json','data/private/questions.json','data/private/taxonomy.json','results/report.md','results/predictions.csv','results/metrics.json','results/question_audit.json','results/data_validation.json','results/taxonomy_audit.json','results/bioclip_audit.json','results/api_probe.json']:
   if (ROOT/n).exists():files.append(ROOT/n)
  files.extend(p for p in (ROOT/'results/figures').glob('*') if p.suffix in ['.png','.pdf'])
  # Raw API replies have text/status/usage, never input image bytes or credentials.
- cohort=json.loads((ROOT/'results/metrics.json').read_text())['cohort']
- files.extend((ROOT/'runs'/cohort).glob('*/*.json'))
+ snapshot=json.loads((ROOT/'results/metrics.json').read_text());cohort=snapshot['cohort']
+ files.extend(ROOT/'runs'/cohort/r['model_key']/(r['task_id']+'.json') for r in snapshot['records'])
  output=ROOT/'submission/species-vision-course.zip'
  with zipfile.ZipFile(output,'w',zipfile.ZIP_DEFLATED) as archive:
   for p in files:
    b=p.read_bytes()
-   if p.suffix in ['.json','.py','.md','.txt','.sh','.cjs','.csv']:
+   if p.suffix in ['.json','.py','.md','.txt','.sh','.cjs','.csv','.tex','.bib','.sty','.bst']:
     if key.encode() in b or token.encode() in b:raise RuntimeError('Credential found in proposed public package')
     b=b.replace(str(ROOT).encode(),b'$PROJECT')
    archive.writestr('species-vision-bench/'+str(p.relative_to(ROOT)),b)

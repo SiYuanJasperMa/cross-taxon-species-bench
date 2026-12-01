@@ -1,27 +1,50 @@
-\documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
+\documentclass{article}
 \usepackage[T1]{fontenc}
-\usepackage{amsmath,amssymb,booktabs,longtable,graphicx}
-\usepackage[hidelinks]{hyperref}
-\usepackage[numbers]{natbib}
-\title{Evaluating Vision--Language Models for Cross-Taxon Species Identification\\\large A Reproducible Course Project Report}
-\author{Course Project}
-\date{December 2026}
+\usepackage{microtype,graphicx,booktabs,longtable}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{hyperref}
+\usepackage{lmodern}
+\usepackage[preprint]{icml2026}
+\makeatletter
+\renewcommand{\printAffiliationsAndNotice}[1]{%
+\global\icml@noticeprintedtrue
+{\let\thefootnote\relax\footnotetext{\hspace*{-\footnotesep}%
+\textsuperscript{1}Course project report. December 2026.}}}
+\makeatother
+\newcommand{\prt}[1]{#1}
+\renewcommand{\ttdefault}{lmtt}
+\icmltitlerunning{Cross-Taxon Species Identification}
 \begin{document}
-\maketitle
+\twocolumn[
+\icmltitle{Cross-Taxon Species Identification:\\Evaluating Vision--Language Models Across Question Formats and Taxonomic Ranks}
+\begin{icmlauthorlist}
+\icmlauthor{Course Project}{course}
+\end{icmlauthorlist}
+\icmlaffiliation{course}{Course Project Report}
+\icmlkeywords{species identification, biological vision, multimodal evaluation, taxonomy}
+\vskip 0.3in
+]
+\printAffiliationsAndNotice{}
 \begin{abstract}\input{abstract}\end{abstract}
 
 \section{Introduction}
 Identifying organisms from photographs is a useful application of visual recognition, but species-level decisions require more than recognizing a broad object category. Closely related species may share coloration, shape, and habitat, while individual photographs show only a particular pose, life stage, or view. A model can therefore recognize an organism's broad biological group while failing to retrieve the correct species name. In addition, a useful evaluation must distinguish the information contained in the photograph from information introduced by a list of candidate names.
 
-This course project evaluates existing vision--language model APIs on a fixed cross-taxon subset of iNaturalist 2017~\citep{inat2018}. We do not propose a new recognition algorithm or train a new neural network. Instead, we construct matched question variants over the same photographs and use an explicit naming and scoring protocol. The study asks how identification accuracy changes with response format, candidate-set size, biological group, and target taxonomic rank. A fixed pretrained BioCLIP encoder provides a non-generative learned-vision comparison~\citep{bioclip2024}, and theoretical random guessing provides a lower reference for the choice tasks.
+We evaluate existing vision--language models on a fixed cross-taxon subset of iNaturalist 2017~\citep{inat2018}. Our study uses matched question variants over the same photographs to examine how identification accuracy changes with response format, candidate-set size, biological group, and target taxonomic rank. Five general-purpose model routes are compared with a fixed pretrained BioCLIP encoder~\citep{bioclip2024} and theoretical random guessing, without task-specific training.
 
 The central contribution is an auditable evaluation design: frozen image identities, balanced group sampling, nested candidate sets, balanced answer positions, independent model calls, archived replies, and transparent handling of taxonomy and infrastructure limitations. The resulting evidence concerns the selected public photographs and the tested API routes. It does not establish unseen-species generalization or a universal ranking of model families.
+
+Our contributions are threefold:
+\begin{itemize}
+\item We construct a frozen 300-image, 60-species benchmark spanning ten biological groups, with matched free-name and nested multiple-choice questions.
+\item We compare five general-purpose vision--language models with a fixed biological vision encoder under independent, image-only inference and deterministic scoring.
+\item We analyze question format and taxonomic granularity using matched-image comparisons, species-cluster uncertainty estimates, and archived examples of identification errors.
+\end{itemize}
 
 \section{Related Work}
 The iNaturalist dataset was introduced to support fine-grained species classification and detection under naturally imbalanced observations~\citep{inat2018}. Its photographs were contributed by a community of observers rather than captured exclusively for a machine-learning evaluation. This makes the dataset valuable for realistic visual diversity, but the original classification benchmark and the question-format study in this report have different scopes. Our 300-image subset does not reproduce the full 5,089-category competition.
 
-RealBirdID emphasizes a separate issue: some organism identifications cannot be resolved from a single image, even when an observation has a credible label~\citep{realbirdid2026}. Necessary information may be non-visual, or relevant features may be obscured. We adopt this concern as a limitation on interpreting label-based accuracy. The present project does not include RealBirdID's separately curated abstention challenge. At the user's explicit instruction, it also omits additional human screening of image answerability and evaluates the preselected photographs directly against the official labels.
+RealBirdID emphasizes a separate issue: some organism identifications cannot be resolved from a single image, even when an observation has a credible label~\citep{realbirdid2026}. Necessary information may be non-visual, or relevant features may be obscured. We adopt this concern as a limitation on interpreting label-based accuracy. The present study evaluates official validation labels directly, without an additional expert image-answerability audit or a separately curated abstention challenge.
 
 BioCLIP learns a contrastive representation aligned with biological names and taxonomy~\citep{bioclip2024}. It is a relevant existing baseline because organism recognition can be performed by matching fixed image and text embeddings rather than generating an answer with a large language model. However, a full-name-pool BioCLIP search and unrestricted VLM name generation are different answer spaces. We therefore interpret their free-name results separately and compare their choice results using the same candidate names.
 
@@ -95,7 +118,7 @@ The non-generative baseline addresses whether the task requires a generative mod
 \section{Limitations}
 The photographs are public, and pretraining overlap cannot be excluded for proprietary models or BioCLIP. The experiment is not a test of strictly unseen species. Its convenience sample contains only six species per group and cannot support general claims that an entire biological group, or a particular species, is intrinsically easier or harder to identify.
 
-Community-supported labels can use context that is absent from a single frame. Additional human answerability screening was explicitly waived, and no separately labeled unanswerable challenge set is included. Label-based errors can therefore reflect missing visual information as well as recognition or naming failures. Visible text or other image cues are also part of the unfiltered source photographs.
+Community-supported labels can use context that is absent from a single frame. No additional expert answerability screening or separately labeled unanswerable challenge set is included. Label-based errors can therefore reflect missing visual information as well as recognition or naming failures. Visible text or other image cues are also part of the unfiltered source photographs.
 
 Taxonomy and synonym normalization depend on a frozen reference snapshot. Unrecognized alternative names and output-format failures can affect strict accuracy. The raw replies and source references are published to make those decisions auditable. Provider-side model versions, presets, sampling defaults, and queue conditions are not fully controlled by the experiment, and one delivered completion per task does not quantify all response variability.
 
@@ -109,7 +132,7 @@ Code is available at \url{https://github.com/SiYuanJasperMa/cross-taxon-species-
 
 TRAE assisted with implementation, verification, experiment execution, and drafting. The evaluated model replies are archived independently of the assistant used to construct the project. The student should review the final claims and report their actual contribution when submitting the coursework.
 
-\bibliographystyle{plainnat}
+\bibliographystyle{icml2026}
 \bibliography{references}
-\clearpage\appendix\input{inventory}
+\clearpage\onecolumn\appendix\input{inventory}
 \end{document}

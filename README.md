@@ -79,6 +79,16 @@ UV_CACHE_DIR=/tmp/species-vision-uv uv pip install --python .venv/bin/python -r 
 
 输出包括 `results/metrics.json`、`predictions.csv`、`report.md`、三组独立 PNG/PDF 图表，以及支持 scope/case/model/kind/rank 深链接的网页。原始模型回复和请求状态在 `runs/<cohort>/<model>/*.json`，所有失败保留。API 返回的 token 与耗时保存，货币成本不可获取。接口请求输出上限不等于已经验证的精确计费上限。
 
+论文采用原 Overleaf 项目的 ICML 双栏模板，正文、实验表格和图表均属于本物种识别项目。`docs/latex/` 保存模板依赖，`docs/report/` 提供当前论文源文件和 PDF；未完成的结果会明确标为 interim。生成与同步命令如下：
+
+```bash
+.venv/bin/python -m src.paired --cohort my-run
+.venv/bin/python -m src.paper --output /path/to/paper-source
+.venv/bin/python -m src.sync_overleaf --checkout /path/to/overleaf-checkout --source /path/to/paper-source
+```
+
+同步脚本把论文写入 Overleaf 根目录的 `main.tex`，`example_paper.tex` 也指向该主论文。`--replace-original` 仅用于首次替换已有模板正文；它先在仓库外备份原项目，再移除原正文与图表并保留样式。默认同步只更新本项目论文。Git 推送需使用 Overleaf 自己的认证，凭据不进入公开仓库。
+
 官方条款禁止再分发图片。公开页面与代码包提供图片出处、作者、许可、固定标签与获取脚本，不复制原图；原图在本地 `data/images`。网页可选择本地图片目录，直接在浏览器中查看对应样本，不向服务器上传。完整本地素材与公开课程包分开保存。
 
 结论限定为这组 iNaturalist 公开图片上的实际识别表现，不代表未见物种泛化，也不能排除模型预训练图片重叠。每物种五张图只用于观察错误分布，不作普遍物种难度判断。

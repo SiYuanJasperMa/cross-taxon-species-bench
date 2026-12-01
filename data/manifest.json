@@ -102,8 +102,8 @@
       "genus": "Arctium",
       "family": "Asteraceae",
       "order": "Asterales",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "1416e0ffd177b05870b51e6704d194851b1790356c1696a7bcae1258bbe9aeaf"
     },
     {
       "case_id": "IMG-0005",
@@ -258,8 +258,8 @@
       "genus": "Actaea",
       "family": "Ranunculaceae",
       "order": "Ranunculales",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "a5ff6cd73bc655841040c90d8e40331cb9f6e36103e3a82f75ce4e28eefbad4d"
     },
     {
       "case_id": "IMG-0011",
@@ -284,8 +284,8 @@
       "genus": "Viola",
       "family": "Violaceae",
       "order": "Malpighiales",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "a41a7bc36c1fd322dabb6deafbfb80d1533a622b75f32a6be4e62b7a6be7ff41"
     },
     {
       "case_id": "IMG-0012",
@@ -310,8 +310,8 @@
       "genus": "Viola",
       "family": "Violaceae",
       "order": "Malpighiales",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "f76fb9a9e979a074ff932206fde2a5aac7d1e0a729ca78f421ccc75e5e81ba93"
     },
     {
       "case_id": "IMG-0013",
@@ -336,8 +336,8 @@
       "genus": "Viola",
       "family": "Violaceae",
       "order": "Malpighiales",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "273ba0aa435050abab5a318ec39dff14b06ef0c2626c39232f962f408a2b1a7c"
     },
     {
       "case_id": "IMG-0014",
@@ -440,8 +440,8 @@
       "genus": "Pinus",
       "family": "Pinaceae",
       "order": "Pinales",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "530c8a5780460d4ad080336a4f7db5a18a7bd0841c2457c5750def36b4fd5a5b"
     },
     {
       "case_id": "IMG-0018",
@@ -570,8 +570,8 @@
       "genus": "Nuttallanthus",
       "family": "Plantaginaceae",
       "order": "Lamiales",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "3dca244bec1caeaf684513f4d429310baa56ffbadce658e96d348cf2742b7803"
     },
     {
       "case_id": "IMG-0023",
@@ -596,8 +596,8 @@
       "genus": "Nuttallanthus",
       "family": "Plantaginaceae",
       "order": "Lamiales",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "83f767f2ced2fa44e7d5f8d00b504b5f3fcaaf0249e7da26957e17dc336f57e2"
     },
     {
       "case_id": "IMG-0024",
@@ -622,8 +622,8 @@
       "genus": "Nuttallanthus",
       "family": "Plantaginaceae",
       "order": "Lamiales",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "9a90a6de5362fbfc1dca3cf682d2212f8ffba8ca779876c0eb209807f33535ba"
     },
     {
       "case_id": "IMG-0025",
@@ -674,8 +674,8 @@
       "genus": "Metrosideros",
       "family": "Myrtaceae",
       "order": "Myrtales",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "f5a40851aa466dd697bd2478cae6272c83bce4af761b36bead4bdd63c551afd0"
     },
     {
       "case_id": "IMG-0027",
@@ -726,8 +726,8 @@
       "genus": "Metrosideros",
       "family": "Myrtaceae",
       "order": "Myrtales",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "82c00569d1b5273f6a3a4b953ff59f7d8cae2c48e1eff18d7540897b46fba06e"
     },
     {
       "case_id": "IMG-0029",
@@ -882,8 +882,8 @@
       "genus": "Coleomegilla",
       "family": "Coccinellidae",
       "order": "Coleoptera",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "77f68ea7d731cdd860870af2c8121cd79707cdb3cc40a04a8797a504abfd7eee"
     },
     {
       "case_id": "IMG-0035",
@@ -986,8 +986,8 @@
       "genus": "Trimerotropis",
       "family": "Acrididae",
       "order": "Orthoptera",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "36681b044b7bc53d83d068ef69aa13db2879cf2d006c9f3b1e3b4a5078e48e83"
     },
     {
       "case_id": "IMG-0039",
@@ -1064,8 +1064,8 @@
       "genus": "Trichodes",
       "family": "Cleridae",
       "order": "Coleoptera",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "574a06406cdb77834136a659b5bf78a849b7611f15040f15694dcb60a5f9fb4a"
     },
     {
       "case_id": "IMG-0042",
@@ -1090,8 +1090,8 @@
       "genus": "Trichodes",
       "family": "Cleridae",
       "order": "Coleoptera",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "d164150de6b57fca79e867007902d204594abe685b9df25638d398e9974534ad"
     },
     {
       "case_id": "IMG-0043",
@@ -1116,8 +1116,8 @@
       "genus": "Trichodes",
       "family": "Cleridae",
       "order": "Coleoptera",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "358275c3fbd49b09a254bd3e57299aa41f1c4d2949dc21d40da42dd3e8b6cbfe"
     },
     {
       "case_id": "IMG-0044",
@@ -1142,8 +1142,8 @@
       "genus": "Trichodes",
       "family": "Cleridae",
       "order": "Coleoptera",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "6f084f8f13eb9447a0bba0807b316da7c64bae6f1c7e36b11f598063e3aae110"
     },
     {
       "case_id": "IMG-0045",
@@ -1168,8 +1168,8 @@
       "genus": "Trichodes",
       "family": "Cleridae",
       "order": "Coleoptera",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "d679fc33313a8dea2def72c1d35e42edcb83624acdb3b3fa5ba8a650171651b6"
     },
     {
       "case_id": "IMG-0046",
@@ -1194,8 +1194,8 @@
       "genus": "Coccinella",
       "family": "Coccinellidae",
       "order": "Coleoptera",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "dc3efe7f43f95fef5eb1923f5ab5d9b5676395aa410b54929fd99af5ab79a926"
     },
     {
       "case_id": "IMG-0047",
@@ -1220,8 +1220,8 @@
       "genus": "Coccinella",
       "family": "Coccinellidae",
       "order": "Coleoptera",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "0e4e050f4a6ded0e307c6a6fa4d50f50a32f4131dbecfe54b23814fbde93a9c5"
     },
     {
       "case_id": "IMG-0048",
@@ -1246,8 +1246,8 @@
       "genus": "Coccinella",
       "family": "Coccinellidae",
       "order": "Coleoptera",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "fe9a59a7aa64decd9a4a9c4352c974a4bf2d8b1f9143fb7ef769be5f0d8e61b7"
     },
     {
       "case_id": "IMG-0049",
@@ -1272,8 +1272,8 @@
       "genus": "Coccinella",
       "family": "Coccinellidae",
       "order": "Coleoptera",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "fb8e65091d59a6721380ef7d4b8afc36b97a9e9e5237612ac6de5c8027d6218d"
     },
     {
       "case_id": "IMG-0050",
@@ -1298,8 +1298,8 @@
       "genus": "Coccinella",
       "family": "Coccinellidae",
       "order": "Coleoptera",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "67b52912ac98a7d8041544f682bd9c473f406e4aba1781d8b4025b3b80daeec5"
     },
     {
       "case_id": "IMG-0051",
@@ -1324,8 +1324,8 @@
       "genus": "Texola",
       "family": "Nymphalidae",
       "order": "Lepidoptera",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "ce2c8803ea6423a630beb69a7cc647cd2d216d7c5528223b9ce6cb3a6bba1f46"
     },
     {
       "case_id": "IMG-0052",
@@ -1350,8 +1350,8 @@
       "genus": "Texola",
       "family": "Nymphalidae",
       "order": "Lepidoptera",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "10319c9ad7a3db2aeeec0fc03ad130e2f4c1f0f2a86d8ae62570faa5ee63d2ea"
     },
     {
       "case_id": "IMG-0053",
@@ -1376,8 +1376,8 @@
       "genus": "Texola",
       "family": "Nymphalidae",
       "order": "Lepidoptera",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "8cfad306e9138575cf94ef752c5384fd18d41ab32509c370e71fd723e176c85a"
     },
     {
       "case_id": "IMG-0054",
@@ -1402,8 +1402,8 @@
       "genus": "Texola",
       "family": "Nymphalidae",
       "order": "Lepidoptera",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "b206da25d556b3d1f9365a71700dfbd6103f2c5853793ae897e63a07780e8d6f"
     },
     {
       "case_id": "IMG-0055",
@@ -1428,8 +1428,8 @@
       "genus": "Texola",
       "family": "Nymphalidae",
       "order": "Lepidoptera",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "6fa25455f5e98600cdd8f5d0765a2c05924f80ba6c3f5d18f1e113eb21f24b7b"
     },
     {
       "case_id": "IMG-0056",
@@ -1454,8 +1454,8 @@
       "genus": "Carabus",
       "family": "Carabidae",
       "order": "Coleoptera",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "70424b6ff2d094acde791d65da01f8b062492eadb1dc65676648fbde92a6b3cb"
     },
     {
       "case_id": "IMG-0057",
@@ -1480,8 +1480,8 @@
       "genus": "Carabus",
       "family": "Carabidae",
       "order": "Coleoptera",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "789fb787e40fc0d478dc5415db30cb7660e78602ea7bf733082e09d3e2940216"
     },
     {
       "case_id": "IMG-0058",
@@ -1506,8 +1506,8 @@
       "genus": "Carabus",
       "family": "Carabidae",
       "order": "Coleoptera",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "c54accbab837a300aab877e2448843d5bc16dfe3916d3a513797e96571c9ed58"
     },
     {
       "case_id": "IMG-0059",
@@ -1532,8 +1532,8 @@
       "genus": "Carabus",
       "family": "Carabidae",
       "order": "Coleoptera",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "982616f8e05d5f63d778a6fc12ba30bcd2ca2782d566a45b70e485e7a3aa9645"
     },
     {
       "case_id": "IMG-0060",
@@ -1558,8 +1558,8 @@
       "genus": "Carabus",
       "family": "Carabidae",
       "order": "Coleoptera",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "3868e0df10762b125334c15577d8662766ecc0f570769d98fb838bbe5f975ecc"
     },
     {
       "case_id": "IMG-0061",
@@ -1610,8 +1610,8 @@
       "genus": "Zonotrichia",
       "family": "Passerellidae",
       "order": "Passeriformes",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "15a70c8eb9c863ca95a40c3fce6a02918706256f8285707ad9940a1d3d88069e"
     },
     {
       "case_id": "IMG-0063",
@@ -1948,8 +1948,8 @@
       "genus": "Loxia",
       "family": "Fringillidae",
       "order": "Passeriformes",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "877fcc08e54d26ccef414d4311ee5f6657be0f3332527fd56bb0559eefc10863"
     },
     {
       "case_id": "IMG-0076",
@@ -1974,8 +1974,8 @@
       "genus": "Dryobates",
       "family": "Picidae",
       "order": "Piciformes",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "cdb300c90918fb786ecaaa3d4fb74f60e1d3385ea2add43c09be7f196825c52f"
     },
     {
       "case_id": "IMG-0077",
@@ -2026,8 +2026,8 @@
       "genus": "Dryobates",
       "family": "Picidae",
       "order": "Piciformes",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "401d83c59cc44dfe3ddcf6d6245e8b88ed9e69d2c58872263f53163ce6a4d969"
     },
     {
       "case_id": "IMG-0079",
@@ -2104,8 +2104,8 @@
       "genus": "Dryobates",
       "family": "Picidae",
       "order": "Piciformes",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "e12c8f7fb7d6ccc539b9d5f4750096c4b8d468c47d7d79497dee73be44836c3b"
     },
     {
       "case_id": "IMG-0082",
@@ -2130,8 +2130,8 @@
       "genus": "Dryobates",
       "family": "Picidae",
       "order": "Piciformes",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "130b08c5d9133279280c26883a011ac281f365b776f216d5d1dd8eb39ce16360"
     },
     {
       "case_id": "IMG-0083",
@@ -2156,8 +2156,8 @@
       "genus": "Dryobates",
       "family": "Picidae",
       "order": "Piciformes",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "53c22bf11d8cbc1b02990729688f5a1e8fce59de85642aad67d0eff856aa0a01"
     },
     {
       "case_id": "IMG-0084",
@@ -2182,8 +2182,8 @@
       "genus": "Dryobates",
       "family": "Picidae",
       "order": "Piciformes",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "32e970fe3b503d69722a0990a1bd9013418339d322953f9bfc17db1f963d70f7"
     },
     {
       "case_id": "IMG-0085",
@@ -2208,8 +2208,8 @@
       "genus": "Dryobates",
       "family": "Picidae",
       "order": "Piciformes",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "65ada8437fcdb73324dcf4e762f0d23a0bec79341b83eff21bec186109a5fea3"
     },
     {
       "case_id": "IMG-0086",
@@ -2234,8 +2234,8 @@
       "genus": "Setophaga",
       "family": "Parulidae",
       "order": "Passeriformes",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "958ab97a897a2c9e8014c489acc362ed591e4588c26b72c24a33e2122cb0d793"
     },
     {
       "case_id": "IMG-0087",
@@ -2260,8 +2260,8 @@
       "genus": "Setophaga",
       "family": "Parulidae",
       "order": "Passeriformes",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "8774d4f5c33b8f987e36f69ff4fbafaa2a6d4cfcbf9a88c33c37a6e00dabe9c8"
     },
     {
       "case_id": "IMG-0088",
@@ -2286,8 +2286,8 @@
       "genus": "Setophaga",
       "family": "Parulidae",
       "order": "Passeriformes",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "48f331d22be953270707da274a6d3dff84dd0c2b0c3c5e8dcf5e8f538b8846de"
     },
     {
       "case_id": "IMG-0089",
@@ -2312,8 +2312,8 @@
       "genus": "Setophaga",
       "family": "Parulidae",
       "order": "Passeriformes",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "80618fed915a55c1d53d3b3c30f47d3d97eccf476688dd7b082afe020d7cc681"
     },
     {
       "case_id": "IMG-0090",
@@ -2338,8 +2338,8 @@
       "genus": "Setophaga",
       "family": "Parulidae",
       "order": "Passeriformes",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "c2b2d7735fc56a002cf9325c1e83d36575ce12c0eff395d71059f2f456520b2c"
     },
     {
       "case_id": "IMG-0091",
@@ -2442,8 +2442,8 @@
       "genus": "Nerodia",
       "family": "Colubridae",
       "order": "Squamata",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "18b70dbe649db79f62ee7493b7ac065c9a463d15f8b3f27abd9a26d7ee9f7ce3"
     },
     {
       "case_id": "IMG-0095",
@@ -2520,8 +2520,8 @@
       "genus": "Sceloporus",
       "family": "Phrynosomatidae",
       "order": "Squamata",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "7a9262c499f088a42eab68e2ca41aef44093e0cded1fce36b4bf10e04b888ff1"
     },
     {
       "case_id": "IMG-0098",
@@ -2572,8 +2572,8 @@
       "genus": "Sceloporus",
       "family": "Phrynosomatidae",
       "order": "Squamata",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "84355aeebddb7f6cc3bf6b94970f47cecc474b971c13d3000cff3678f2fb822b"
     },
     {
       "case_id": "IMG-0100",
@@ -2624,8 +2624,8 @@
       "genus": "Eretmochelys",
       "family": "Cheloniidae",
       "order": "Testudines",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "29f212b6e364f3e6d76842a71fbff8ea632aa9c3ff8279bbc38e78616e54c9d4"
     },
     {
       "case_id": "IMG-0102",
@@ -2650,8 +2650,8 @@
       "genus": "Eretmochelys",
       "family": "Cheloniidae",
       "order": "Testudines",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "c9a4324f279edbb4bebb2d9e8b0cbb0f03cbdfde8f418946ab72e0e6e04a0b62"
     },
     {
       "case_id": "IMG-0103",
@@ -2676,8 +2676,8 @@
       "genus": "Eretmochelys",
       "family": "Cheloniidae",
       "order": "Testudines",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "2f99760348ad7c2b3d0409ac3d9f348c17f74f1cb6b8896c6d5369ff9ed1aba3"
     },
     {
       "case_id": "IMG-0104",
@@ -2702,8 +2702,8 @@
       "genus": "Eretmochelys",
       "family": "Cheloniidae",
       "order": "Testudines",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "e800ee2fa16163a2acadb2246c3ff4f4a99028a66a2e1f97d6e00d7b44f866c3"
     },
     {
       "case_id": "IMG-0105",
@@ -2728,8 +2728,8 @@
       "genus": "Eretmochelys",
       "family": "Cheloniidae",
       "order": "Testudines",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "f56250ec3be4553aa69fc411cff4be99e008a9c803048f2e62683943c4448776"
     },
     {
       "case_id": "IMG-0106",
@@ -2754,8 +2754,8 @@
       "genus": "Rena",
       "family": "Leptotyphlopidae",
       "order": "Squamata",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "949d02d9ba71947c38c70d2db32db10da7c02d7548c20f46c7ca4f0329f4b6b3"
     },
     {
       "case_id": "IMG-0107",
@@ -2780,8 +2780,8 @@
       "genus": "Rena",
       "family": "Leptotyphlopidae",
       "order": "Squamata",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "88e0bc114216a626172a1e8e78812e3d92fce1b5ca213906b3685ed652461645"
     },
     {
       "case_id": "IMG-0108",
@@ -2806,8 +2806,8 @@
       "genus": "Rena",
       "family": "Leptotyphlopidae",
       "order": "Squamata",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "30400c165fc918421a3171b03e04cf89ad60ea12dae1725fec8b039739095792"
     },
     {
       "case_id": "IMG-0109",
@@ -2832,8 +2832,8 @@
       "genus": "Rena",
       "family": "Leptotyphlopidae",
       "order": "Squamata",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "f24994c696fa0ca57a88ca4e6950334cd5f73ee890f271320b48d3188f034329"
     },
     {
       "case_id": "IMG-0110",
@@ -2858,8 +2858,8 @@
       "genus": "Rena",
       "family": "Leptotyphlopidae",
       "order": "Squamata",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "b7471fa2346efc9dbc8c73c73febdf7b4858b7a32a1e5a6cc66eba6467776ba1"
     },
     {
       "case_id": "IMG-0111",
@@ -2884,8 +2884,8 @@
       "genus": "Sonora",
       "family": "Colubridae",
       "order": "Squamata",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "4b86228c52b4829d611ac80f9a58e27ca72f5eab3753a37fadf34e1a507525fc"
     },
     {
       "case_id": "IMG-0112",
@@ -2910,8 +2910,8 @@
       "genus": "Sonora",
       "family": "Colubridae",
       "order": "Squamata",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "b67d52e50f774181b385df54aa336b502b292dfb6fbe5fa03ba69e5719b79263"
     },
     {
       "case_id": "IMG-0113",
@@ -2936,8 +2936,8 @@
       "genus": "Sonora",
       "family": "Colubridae",
       "order": "Squamata",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "a8d254d1caf4ddcba383ed844b1e8034b39995513a68ae0bcf062a03e8fa30bb"
     },
     {
       "case_id": "IMG-0114",
@@ -2962,8 +2962,8 @@
       "genus": "Sonora",
       "family": "Colubridae",
       "order": "Squamata",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "07f1b7dddb5d544f377918c5fc5b4052ce46be4d1365df66a7a8a47cb7c9529e"
     },
     {
       "case_id": "IMG-0115",
@@ -2988,8 +2988,8 @@
       "genus": "Sonora",
       "family": "Colubridae",
       "order": "Squamata",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "99aaaac3904800fb3a272fafc6d3e4a93adbc0a96bae7f3976121e598f683621"
     },
     {
       "case_id": "IMG-0116",
@@ -3014,8 +3014,8 @@
       "genus": "Crotaphytus",
       "family": "Crotaphytidae",
       "order": "Squamata",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "5fb9b6233ac76a357ab428c60c1b1bd62ee8cde8e838c366fa09637e253dc6ae"
     },
     {
       "case_id": "IMG-0117",
@@ -3040,8 +3040,8 @@
       "genus": "Crotaphytus",
       "family": "Crotaphytidae",
       "order": "Squamata",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "184ad0a65d2889e0543b022f2995155b51162a0d1ab7127f620031c54a84f5fb"
     },
     {
       "case_id": "IMG-0118",
@@ -3066,8 +3066,8 @@
       "genus": "Crotaphytus",
       "family": "Crotaphytidae",
       "order": "Squamata",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "c0d6a956bbf636cdbd12d801ba2796e90632082c93e4e4f9533ea7fa2c3f7ca1"
     },
     {
       "case_id": "IMG-0119",
@@ -3092,8 +3092,8 @@
       "genus": "Crotaphytus",
       "family": "Crotaphytidae",
       "order": "Squamata",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "087b6d69383b674a19092584fc650267893effcf3806b93d6bee74a94681157b"
     },
     {
       "case_id": "IMG-0120",
@@ -3118,8 +3118,8 @@
       "genus": "Crotaphytus",
       "family": "Crotaphytidae",
       "order": "Squamata",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "924ef1a16b7b969b540ea28aaae8b37199b777628f4ce25807584ed5fddb9d13"
     },
     {
       "case_id": "IMG-0121",
@@ -3196,8 +3196,8 @@
       "genus": "Marmota",
       "family": "Sciuridae",
       "order": "Rodentia",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "b01142dfd410d9ad65cfa3fcb57b2fd2b61a032be58cb92313adfc7353b1408d"
     },
     {
       "case_id": "IMG-0124",
@@ -3274,8 +3274,8 @@
       "genus": "Ursus",
       "family": "Ursidae",
       "order": "Carnivora",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "737eb10ca80b1052484dd6ba0cfc3b00c9aedc9cec35868f33f73ffbfd3414dc"
     },
     {
       "case_id": "IMG-0127",
@@ -3430,8 +3430,8 @@
       "genus": "Ondatra",
       "family": "Cricetidae",
       "order": "Rodentia",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "9c8987a5e44cf5878349cc0fec6d5fe81b14c0579ba976a68fc18e0997f9ca62"
     },
     {
       "case_id": "IMG-0133",
@@ -3508,8 +3508,8 @@
       "genus": "Ondatra",
       "family": "Cricetidae",
       "order": "Rodentia",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "6d3521acd75ffbfffedaf1f2d0032f523d74ef4d35ea96fd21c12975ca891fb0"
     },
     {
       "case_id": "IMG-0136",
@@ -3534,8 +3534,8 @@
       "genus": "Leopardus",
       "family": "Felidae",
       "order": "Carnivora",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "4670b45128fb0f848533d048914c6b834408a0e2db66b3b31dd53e665d74c895"
     },
     {
       "case_id": "IMG-0137",
@@ -3560,8 +3560,8 @@
       "genus": "Leopardus",
       "family": "Felidae",
       "order": "Carnivora",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "e1ab34603f1ca14626406dffb8753661798d2ff85406fead63237919f135f306"
     },
     {
       "case_id": "IMG-0138",
@@ -3586,8 +3586,8 @@
       "genus": "Leopardus",
       "family": "Felidae",
       "order": "Carnivora",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "aa9234dfc4e171cfcb9d5cf5ba5ee115c14a7c41a81bad32bb72850b48c1f816"
     },
     {
       "case_id": "IMG-0139",
@@ -3612,8 +3612,8 @@
       "genus": "Leopardus",
       "family": "Felidae",
       "order": "Carnivora",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "1a02050e06bece3a0dae97f132c24730a7195999ebdbf6b15fa90fe928075093"
     },
     {
       "case_id": "IMG-0140",
@@ -3638,8 +3638,8 @@
       "genus": "Leopardus",
       "family": "Felidae",
       "order": "Carnivora",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "9c005dacd685de71b0e8f76202a70c675672bf681e6f06493b98ead3fa6d86f4"
     },
     {
       "case_id": "IMG-0141",
@@ -3664,8 +3664,8 @@
       "genus": "Eschrichtius",
       "family": "Eschrichtiidae",
       "order": "Cetacea",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "93fcdd552dd9e6574c621c01409b451bafa7b86a9b9e9423276f86b6c0403703"
     },
     {
       "case_id": "IMG-0142",
@@ -3690,8 +3690,8 @@
       "genus": "Eschrichtius",
       "family": "Eschrichtiidae",
       "order": "Cetacea",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "a343c995547c116c31eac79567a6c612b59df019a818450f662057de1ad93585"
     },
     {
       "case_id": "IMG-0143",
@@ -3716,8 +3716,8 @@
       "genus": "Eschrichtius",
       "family": "Eschrichtiidae",
       "order": "Cetacea",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "537fc7fd832569a6d5aadc7be857e38ba0ccf0b459751d4ab87cb2cb572e9209"
     },
     {
       "case_id": "IMG-0144",
@@ -3742,8 +3742,8 @@
       "genus": "Eschrichtius",
       "family": "Eschrichtiidae",
       "order": "Cetacea",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "72772139d17ec979ea661e7d8f1fab8a00ad852472c08adabff5204ae77edb26"
     },
     {
       "case_id": "IMG-0145",
@@ -3768,8 +3768,8 @@
       "genus": "Eschrichtius",
       "family": "Eschrichtiidae",
       "order": "Cetacea",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "1276a649da819ba2a699690bced2056075e9fcc0792c6bcebebff59496190fe9"
     },
     {
       "case_id": "IMG-0146",
@@ -3794,8 +3794,8 @@
       "genus": "Odocoileus",
       "family": "Cervidae",
       "order": "Artiodactyla",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "9e12eba37dcd07ff88e62d622750a35f0341cd9d7004e9a9976269550fc4448b"
     },
     {
       "case_id": "IMG-0147",
@@ -3820,8 +3820,8 @@
       "genus": "Odocoileus",
       "family": "Cervidae",
       "order": "Artiodactyla",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "ff5a2341c13e8ef4dae8f8205ee43e4febbe07232ff246018673126bd0054028"
     },
     {
       "case_id": "IMG-0148",
@@ -3846,8 +3846,8 @@
       "genus": "Odocoileus",
       "family": "Cervidae",
       "order": "Artiodactyla",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "6c25c77e23d9ba814371adeca682929c69340ca83ac76eb6c64adc7d14b12c17"
     },
     {
       "case_id": "IMG-0149",
@@ -3872,8 +3872,8 @@
       "genus": "Odocoileus",
       "family": "Cervidae",
       "order": "Artiodactyla",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "f28b575918ae5983c9488eec72902afe0d773cd46dcdb97665b781e99db99c5d"
     },
     {
       "case_id": "IMG-0150",
@@ -3898,8 +3898,8 @@
       "genus": "Odocoileus",
       "family": "Cervidae",
       "order": "Artiodactyla",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "fcdf76e6823f8445988bc573d88eaffdb0bb9f9a8dff9921b6eba07c75b6cc1c"
     },
     {
       "case_id": "IMG-0151",
@@ -4028,8 +4028,8 @@
       "genus": "Leratiomyces",
       "family": "Strophariaceae",
       "order": "Agaricales",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "d46783799adfcc762b3a9f3c57883ad728652b55d2e2c3e399de6037a6053a65"
     },
     {
       "case_id": "IMG-0156",
@@ -4054,8 +4054,8 @@
       "genus": "Astraeus",
       "family": "Diplocystidiaceae",
       "order": "Boletales",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "7ce75d63e71d3800ba3f7391c9dd05077330de496fc6c370042496b98bad4d4b"
     },
     {
       "case_id": "IMG-0157",
@@ -4080,8 +4080,8 @@
       "genus": "Astraeus",
       "family": "Diplocystidiaceae",
       "order": "Boletales",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "ae457e3e37d101190fbe4136a7d461f1f1455405105889ceae8f164e0ec032e4"
     },
     {
       "case_id": "IMG-0158",
@@ -4106,8 +4106,8 @@
       "genus": "Astraeus",
       "family": "Diplocystidiaceae",
       "order": "Boletales",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "76e2a2bd26a079c20ed992acd0ed88d2c9de58497c1ea27477a802e4cac6f547"
     },
     {
       "case_id": "IMG-0159",
@@ -4132,8 +4132,8 @@
       "genus": "Astraeus",
       "family": "Diplocystidiaceae",
       "order": "Boletales",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "cd6e3d8cad17c80b9bef235ccccffc0383aa302d18e2641b16bea34a2fe5b2e2"
     },
     {
       "case_id": "IMG-0160",
@@ -4158,8 +4158,8 @@
       "genus": "Astraeus",
       "family": "Diplocystidiaceae",
       "order": "Boletales",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "55241b3608212d3a8d446f6d30dfb78456540d3e54af5bcdb5ffe88c36839399"
     },
     {
       "case_id": "IMG-0161",
@@ -4184,8 +4184,8 @@
       "genus": "Lactarius",
       "family": "Russulaceae",
       "order": "Russulales",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "780c41d558f88b0ea7b0ee1726f64ac65e1905f7e30a0bf38250bcb3cea41f76"
     },
     {
       "case_id": "IMG-0162",
@@ -4210,8 +4210,8 @@
       "genus": "Lactarius",
       "family": "Russulaceae",
       "order": "Russulales",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "8ebf36c86c9a6e901aae16101c68c7beee4933f777e5426522d0a90b8bc4e8ae"
     },
     {
       "case_id": "IMG-0163",
@@ -4236,8 +4236,8 @@
       "genus": "Lactarius",
       "family": "Russulaceae",
       "order": "Russulales",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "6db0cdcd0df261dcd4df0205473cdc29621d4f3f1271f3682d91dfaf8d1e214d"
     },
     {
       "case_id": "IMG-0164",
@@ -4262,8 +4262,8 @@
       "genus": "Lactarius",
       "family": "Russulaceae",
       "order": "Russulales",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "9cc22ebd89781ccd971dba31e970744b14ea4f5d67893d4dc54b99e057a287c9"
     },
     {
       "case_id": "IMG-0165",
@@ -4288,8 +4288,8 @@
       "genus": "Lactarius",
       "family": "Russulaceae",
       "order": "Russulales",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "8632d1459a703f7c6b8f822884658f575aa2be1cea275159ef840557ad03cf03"
     },
     {
       "case_id": "IMG-0166",
@@ -4314,8 +4314,8 @@
       "genus": "Clavaria",
       "family": "Clavariaceae",
       "order": "Agaricales",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "df92a5c75e04e5b8cdfe0aa05366f9c34e8ac5476dbd30029e355e2d73d38ce8"
     },
     {
       "case_id": "IMG-0167",
@@ -4340,8 +4340,8 @@
       "genus": "Clavaria",
       "family": "Clavariaceae",
       "order": "Agaricales",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "ab77183f8ae99dd065ffd41b177b24f6f12edf20b521df7de466c57d70f9c0d5"
     },
     {
       "case_id": "IMG-0168",
@@ -4366,8 +4366,8 @@
       "genus": "Clavaria",
       "family": "Clavariaceae",
       "order": "Agaricales",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "1a00be6e8eb350c2d313a95e79bc4ba6e25adb6cc223c283ec764f47e8c58732"
     },
     {
       "case_id": "IMG-0169",
@@ -4392,8 +4392,8 @@
       "genus": "Clavaria",
       "family": "Clavariaceae",
       "order": "Agaricales",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "5354cd4cca8d11b82c2dc32ef30b1ecd93e45e2d11a73af955f88b5240683880"
     },
     {
       "case_id": "IMG-0170",
@@ -4418,8 +4418,8 @@
       "genus": "Clavaria",
       "family": "Clavariaceae",
       "order": "Agaricales",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "2a44b8901bf28c6f59d5edd72b9630de86af78d10aa561f9a5dedbc6e67317fa"
     },
     {
       "case_id": "IMG-0171",
@@ -4444,8 +4444,8 @@
       "genus": "Hericium",
       "family": "Hericiaceae",
       "order": "Russulales",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "a83cd65f2bb49e5b9fda69a00264abf2ba249fced16bf527099c47b4500975e1"
     },
     {
       "case_id": "IMG-0172",
@@ -4470,8 +4470,8 @@
       "genus": "Hericium",
       "family": "Hericiaceae",
       "order": "Russulales",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "1df98829730aedfcaf4eaf87b9b3e9a947209a1ed8b8116ca0c9cd4e25f1e237"
     },
     {
       "case_id": "IMG-0173",
@@ -4496,8 +4496,8 @@
       "genus": "Hericium",
       "family": "Hericiaceae",
       "order": "Russulales",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "0b6dfb04eac7831d15e3f9ab63cd76d17c2b04a2bf9db27aff21016890ee235b"
     },
     {
       "case_id": "IMG-0174",
@@ -4522,8 +4522,8 @@
       "genus": "Hericium",
       "family": "Hericiaceae",
       "order": "Russulales",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "f5294d384bcfeb99a3a481d0cbaf34d5f088f701c8d12934e416d538074eb55d"
     },
     {
       "case_id": "IMG-0175",
@@ -4548,8 +4548,8 @@
       "genus": "Hericium",
       "family": "Hericiaceae",
       "order": "Russulales",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "888fc2868fe92a9d974aa8da84b92eb5463211e816b6a12ccbe3f8af04fd8dac"
     },
     {
       "case_id": "IMG-0176",
@@ -4574,8 +4574,8 @@
       "genus": "Boletus",
       "family": "Boletaceae",
       "order": "Boletales",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "3241bbdcdcd539380e0e95dfd34f7cb1945f7ba4840cdf8fcb2bdcf6e4a9c45f"
     },
     {
       "case_id": "IMG-0177",
@@ -4600,8 +4600,8 @@
       "genus": "Boletus",
       "family": "Boletaceae",
       "order": "Boletales",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "205b612136501973b6dd792dbe0e2899e1895a795062662d853c19efa1c3abbf"
     },
     {
       "case_id": "IMG-0178",
@@ -4626,8 +4626,8 @@
       "genus": "Boletus",
       "family": "Boletaceae",
       "order": "Boletales",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "52b3c7c8a8c853ddad01a23ea226c0d06d856e9443c2af3f44734ddcd73dd345"
     },
     {
       "case_id": "IMG-0179",
@@ -4652,8 +4652,8 @@
       "genus": "Boletus",
       "family": "Boletaceae",
       "order": "Boletales",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "050bc72b6218713dea6f6ae1664e42ec31f247e46fdc98f1f7b66a0d7cc0bfe9"
     },
     {
       "case_id": "IMG-0180",
@@ -4678,8 +4678,8 @@
       "genus": "Boletus",
       "family": "Boletaceae",
       "order": "Boletales",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "e3addbff67f9103f991b987fbc0fa72ab0bce7b7312390c025704ffefa185fae"
     },
     {
       "case_id": "IMG-0181",
@@ -4756,8 +4756,8 @@
       "genus": "Agalychnis",
       "family": "Phyllomedusidae",
       "order": "Anura",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "5a9565767477d1b375ed371a74391d1167a114ccb38a6aede8e05a1dafa0e4d0"
     },
     {
       "case_id": "IMG-0184",
@@ -4782,8 +4782,8 @@
       "genus": "Agalychnis",
       "family": "Phyllomedusidae",
       "order": "Anura",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "ecdb1b71f852a1a3d1de6d4f4f15ddf192ab5594a63ddebec883910564f2e0c7"
     },
     {
       "case_id": "IMG-0185",
@@ -4834,8 +4834,8 @@
       "genus": "Plethodon",
       "family": "Plethodontidae",
       "order": "Caudata",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "c10c630bb9056ff0b1695ba52e0a72745221c5261c179bb4dda197760715fe1a"
     },
     {
       "case_id": "IMG-0187",
@@ -4860,8 +4860,8 @@
       "genus": "Plethodon",
       "family": "Plethodontidae",
       "order": "Caudata",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "fc1ce4cca0abff61449f8ce8eec6ea87b71e1a3283401b8ffe49445f1911624e"
     },
     {
       "case_id": "IMG-0188",
@@ -4886,8 +4886,8 @@
       "genus": "Plethodon",
       "family": "Plethodontidae",
       "order": "Caudata",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "3e853235219be800072ea5979a49a52f7a9956d5c439d22b417044cdbbbddcde"
     },
     {
       "case_id": "IMG-0189",
@@ -4912,8 +4912,8 @@
       "genus": "Plethodon",
       "family": "Plethodontidae",
       "order": "Caudata",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "30ea6afe17512c0c1f65f80a46866df41279e91c27f3cb11361cd5924099bf8b"
     },
     {
       "case_id": "IMG-0190",
@@ -4938,8 +4938,8 @@
       "genus": "Plethodon",
       "family": "Plethodontidae",
       "order": "Caudata",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "4eea8339ab505bf086ce2fc0c05bbbf61367a751787371516b93840fdc79a9a7"
     },
     {
       "case_id": "IMG-0191",
@@ -4964,8 +4964,8 @@
       "genus": "Pseudacris",
       "family": "Hylidae",
       "order": "Anura",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "5813ebc9bed27e454f40ec0f7939509fc14cff67cafbeb8c86f0f87c839a350c"
     },
     {
       "case_id": "IMG-0192",
@@ -4990,8 +4990,8 @@
       "genus": "Pseudacris",
       "family": "Hylidae",
       "order": "Anura",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "077a9bcdbdb2ffa9008ee36fb9751f1fd49aa924705e31840e554a6155292cb2"
     },
     {
       "case_id": "IMG-0193",
@@ -5016,8 +5016,8 @@
       "genus": "Pseudacris",
       "family": "Hylidae",
       "order": "Anura",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "fd6a73e56fb8fefd8e10cc447249cab6dbae4de78574025ae1a8c050ea8395a1"
     },
     {
       "case_id": "IMG-0194",
@@ -5042,8 +5042,8 @@
       "genus": "Pseudacris",
       "family": "Hylidae",
       "order": "Anura",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "d9c423009c40793b46aab38b63253fbfee1ebbaedbc972a8b3e3d5d1ebf039a2"
     },
     {
       "case_id": "IMG-0195",
@@ -5068,8 +5068,8 @@
       "genus": "Pseudacris",
       "family": "Hylidae",
       "order": "Anura",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "5f7501c1fb296045f2d7a3f5c4bce678624b5ec5808ebdeae68011698d00dd88"
     },
     {
       "case_id": "IMG-0196",
@@ -5094,8 +5094,8 @@
       "genus": "Acris",
       "family": "Hylidae",
       "order": "Anura",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "2c311a1e5cc16c8e508d81ba030d3fcf6b3631bac5eb4362d1d517ceb3577378"
     },
     {
       "case_id": "IMG-0197",
@@ -5120,8 +5120,8 @@
       "genus": "Acris",
       "family": "Hylidae",
       "order": "Anura",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "62161d72e03aa7dc6e046c6812b8761731bc5bfd5d6153df7157b2c58f3d7806"
     },
     {
       "case_id": "IMG-0198",
@@ -5146,8 +5146,8 @@
       "genus": "Acris",
       "family": "Hylidae",
       "order": "Anura",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "7104af442a377e7d9389a191e8397e045d5885559b2086a92c4c405962b8eccb"
     },
     {
       "case_id": "IMG-0199",
@@ -5172,8 +5172,8 @@
       "genus": "Acris",
       "family": "Hylidae",
       "order": "Anura",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "c5201390ff9ab9bbecec7e8a2db3587cd0a59f568b5b25e2d6a0398a95317a3b"
     },
     {
       "case_id": "IMG-0200",
@@ -5198,8 +5198,8 @@
       "genus": "Acris",
       "family": "Hylidae",
       "order": "Anura",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "f2c4e20b58baefec7caf5794e8af99f0362f579f861d30caf26af853d93056dd"
     },
     {
       "case_id": "IMG-0201",
@@ -5224,8 +5224,8 @@
       "genus": "Dendrobates",
       "family": "Dendrobatidae",
       "order": "Anura",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "5e20b899a033056b11bc45e0406623fbd0c94f48cafa0e91f23a0c775f9ac961"
     },
     {
       "case_id": "IMG-0202",
@@ -5250,8 +5250,8 @@
       "genus": "Dendrobates",
       "family": "Dendrobatidae",
       "order": "Anura",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "35abd445227ba500747d39df8c12ff0acac433da600b96ad5e2a76b2f7d58195"
     },
     {
       "case_id": "IMG-0203",
@@ -5276,8 +5276,8 @@
       "genus": "Dendrobates",
       "family": "Dendrobatidae",
       "order": "Anura",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "389f8883c53a9ddf6bc5bdddb1af763152cac9fba92d09a4b14836758bc7aa9f"
     },
     {
       "case_id": "IMG-0204",
@@ -5302,8 +5302,8 @@
       "genus": "Dendrobates",
       "family": "Dendrobatidae",
       "order": "Anura",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "796995cd56bb5687ffecc4bb35e8816dfda4c4ece93f1fdf1e36c9f2b7c972ee"
     },
     {
       "case_id": "IMG-0205",
@@ -5328,8 +5328,8 @@
       "genus": "Dendrobates",
       "family": "Dendrobatidae",
       "order": "Anura",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "0ef8bc7c09deef9d08d5a727ff858a5dbde2edb436369aa887865c600fd7f348"
     },
     {
       "case_id": "IMG-0206",
@@ -5406,8 +5406,8 @@
       "genus": "Lithobates",
       "family": "Ranidae",
       "order": "Anura",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "20ad5e15f93c7f17fcadba5c0384dd6e945d29466104421f0ba52bcc2a560cd7"
     },
     {
       "case_id": "IMG-0209",
@@ -5536,8 +5536,8 @@
       "genus": "Callianax",
       "family": "Olividae",
       "order": "Neogastropoda",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "03d37dbb3b1894beb23be30bbbe61cc4c3ba799231b331cfefb30e3e13ac5925"
     },
     {
       "case_id": "IMG-0214",
@@ -6316,8 +6316,8 @@
       "genus": "Parasteatoda",
       "family": "Theridiidae",
       "order": "Araneae",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "e10e4a5c27656e377751a521a0f3c8e6e1fc68f8790836fe2e823a56616fb7c5"
     },
     {
       "case_id": "IMG-0244",
@@ -7382,8 +7382,8 @@
       "genus": "Haemulon",
       "family": "Haemulidae",
       "order": "Perciformes",
-      "downloaded": false,
-      "sha256": null
+      "downloaded": true,
+      "sha256": "bc61dca27314418b1f2a3a4190a07c9a8dda671ba1078ba4423b1821708deb7d"
     },
     {
       "case_id": "IMG-0285",
