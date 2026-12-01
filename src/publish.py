@@ -56,7 +56,8 @@ redistributed; the dashboard can display user-selected browser-local images.
  api=HfApi(endpoint='https://hf-mirror.com',token=token)
  if api.whoami()['name']!=a.repo.split('/')[0]:raise RuntimeError('Unexpected publishing owner')
  api.create_repo(repo_id=a.repo,repo_type='space',space_sdk='static',exist_ok=True)
- commit=api.upload_folder(repo_id=a.repo,repo_type='space',folder_path=site,commit_message='Publish measured cross-taxon recognition results')
+ final=json.loads((ROOT/'results/metrics.json').read_text())['status']=='complete'
+ commit=api.upload_folder(repo_id=a.repo,repo_type='space',folder_path=site,delete_patterns=['overleaf-project-interim.zip'] if final else None,commit_message='Publish measured cross-taxon recognition results')
  receipt={'repo':a.repo,'url':'https://'+a.repo.replace('/','-').lower()+'.static.hf.space/index.html','commit':str(commit),'files':sorted(str(p.relative_to(site)) for p in site.rglob('*') if p.is_file())}
  (ROOT/'results/publication.json').write_text(json.dumps(receipt,indent=2)+'\n');print(json.dumps(receipt,indent=2))
 if __name__=='__main__':main()

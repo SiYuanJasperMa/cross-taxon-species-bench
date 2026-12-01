@@ -1,6 +1,7 @@
 \documentclass{article}
 \usepackage[T1]{fontenc}
 \usepackage{microtype,graphicx,booktabs,longtable}
+\usepackage{placeins}
 \usepackage{amsmath,amssymb,mathtools}
 \usepackage{hyperref}
 \usepackage{lmodern}
@@ -107,6 +108,7 @@ Uniform random guessing yields expected choice accuracy $1/K$: 50\%, 25\%, and 1
 Confidence intervals use 2,000 bootstrap replicates, resampling species clusters within biological groups. This recognizes that five photographs of the same species are not five independent sampled species. The matched-image structure is retained when comparing formats and ranks. An incomplete matrix is explicitly marked and is not used to manufacture a final population-level comparison.
 
 \input{results}
+\FloatBarrier
 
 \section{Discussion}
 The response-format comparison jointly reflects visual discrimination, retrieval of a species name, and the information supplied by candidates. A choice list can reveal the relevant taxonomic neighborhood and reduce the answer space, so an improvement over free-name generation does not establish an equivalent improvement in unrestricted field identification. Conversely, adding candidates introduces distractors, but individual outcomes need not be monotonic because name comparisons and sampled model replies can change.
