@@ -1,0 +1,26 @@
+{
+  "status": "confirmed_by_user",
+  "grading_reference_only": true,
+  "members": [
+    {
+      "name": "Siyuan Ma",
+      "contribution": "Led and conducted the experiments",
+      "status": "completed",
+      "confirmed_by_user": true
+    },
+    {
+      "name": "Yiru Wang",
+      "contribution": "Discussion and presentation preparation",
+      "status": "completed",
+      "confirmed_by_user": true
+    },
+    {
+      "name": "Yaohui Han",
+      "contribution": "Discussion and presentation preparation",
+      "status": "completed",
+      "confirmed_by_user": true
+    }
+  ],
+  "note": "Broad contribution statement confirmed by the team representative.",
+  "ai_assistance": "TRAE assisted with implementation, experiment execution, analysis, verification, and drafting."
+}

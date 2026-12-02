@@ -112,7 +112,7 @@ Course project report. December 2026.}}}
 \begin{abstract}\input{abstract}\end{abstract}
 
 \section{Introduction}
-Species identification from photographs is a traditional biological-vision task. General-purpose vision--language models can return organism names through a flexible language interface, while specialized biological encoders already provide strong recognition tools. A useful benchmark should therefore measure VLM performance against an existing baseline before interpreting a high accuracy as progress on the task.
+Species identification from photographs supports biodiversity monitoring, ecological surveys and the organization of biological observations. General-purpose vision--language models can return organism names through a flexible language interface, while specialized biological encoders already provide strong recognition tools. A useful benchmark should therefore measure VLM performance against an existing baseline before interpreting a high accuracy as progress on the task.
 
 We construct a frozen 300-photo subset of iNaturalist 2017~\citep{inat2018}, containing 60 species in ten balanced groups, and evaluate five VLM API routes against fixed pretrained BioCLIP~\citep{bioclip2024}. BioCLIP is the principal non-generative baseline: it scores candidate scientific names through image--text cosine similarity without task-specific training. Figure~\ref{fig:overview} shows the shared input and scoring workflow.
 
@@ -199,11 +199,11 @@ Confidence intervals use 2,000 bootstrap replicates, resampling species clusters
 \input{results}
 
 \section{Discussion}
-BioCLIP establishes the main reference level for this task. Its 89.7\% four-choice score exceeds each observed VLM score, while Seed-2.1-Pro is close at 88.3\% and the paired difference interval spans zero. This comparison is more informative than treating a high VLM accuracy alone as improvement over an existing biological recognition system.
+BioCLIP's 89.7\% four-choice score exceeds each observed VLM score, while Seed-2.1-Pro is close at 88.3\% and the paired difference interval spans zero. This baseline comparison is more informative than treating a high VLM accuracy alone as progress on biological recognition.
 
 Candidate information explains part of VLM performance variation. The 10.7--35.0-point free-to-four-choice gain compares two interfaces of the same VLM, not a VLM with BioCLIP. Names supplied in a candidate set narrow the lexical answer space and cue a taxonomic neighborhood. Such gains combine recognition with reduced naming uncertainty. BioCLIP's closed-pool free retrieval is correspondingly kept separate from unrestricted VLM naming.
 
-Group and rank results provide supporting interpretation. Coarser targets help the VLMs on the constructed questions, but candidate semantics vary by rank. BioCLIP's direct family/order name queries use a different text interface from its primary species classifier and cannot establish that its image representation lacks coarse biological information. A taxonomy-projection baseline would be a separate experiment. Strict letter parsing and official-label agreement also differ from underlying visual discrimination, particularly for GLM's verbose choice replies.
+Group and rank results provide supporting interpretation. Coarser targets help the VLMs on the constructed questions, but candidate semantics vary by rank. BioCLIP's direct family/order name queries use a different text interface from its primary species classifier and cannot establish that its image representation lacks coarse biological information. Future work should project BioCLIP species predictions to ancestors and test recent expert-labeled photographs, abstention and predefined output formats. Strict letter parsing and official-label agreement also differ from underlying visual discrimination, particularly for GLM's verbose choice replies.
 
 \section{Limitations}
 The sample contains six species per group and is selected by a deterministic availability rule, so it represents a convenience subset rather than the full dataset. Five photographs per species support descriptive error analysis but limited species-level generalization. Public-photo overlap with proprietary pretraining or BioCLIP's training data cannot be excluded; this is not an unseen-species evaluation.

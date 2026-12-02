@@ -1,9 +1,13 @@
-# Presentation
+# Project presentation
 
 Editable PowerPoint: **cross-taxon-species-presentation.pptx**.
 
-The baseline-centered main talk has 14 English slides, planned for about 12 minutes, followed by two backup slides. Chinese speaker notes are embedded in PowerPoint and provided in speaker-notes.md. presentation-preview.pdf and previews/ are visual previews generated from the same layout; they are not a PowerPoint-engine export. Text and diagram elements remain editable in PPTX; photographic and scientific figure panels are images.
+16 English slides: slides 1–14 form a 13-minute main talk, slide 15 is a two-minute Q&A, and slide 16 is the contribution statement for the grader only. Total team slot: 15 minutes. The polished English script is embedded in PowerPoint speaker view and exported as speaker-notes.md.
 
-All numbers come from the completed frozen 9,600-outcome cohort. No model calls or scoring rules are changed when rebuilding these slides. Commons photographs are task illustrations, not original benchmark inputs. Credits appear on the last slide and in ../../assets/illustrations/credits.json; source licences apply to photographs and adapted visuals.
+The team-confirmed contribution statement credits Siyuan Ma with leading and conducting the experiments, and Yiru Wang and Yaohui Han with discussion and presentation preparation. See team-contributions.json.
 
-Rebuild with Python 3.11, python-pptx==1.0.2, qrcode==8.2, Pillow and PyMuPDF: `python -m src.presentation`. The presentation build uses an isolated .venv-presentation; experiment dependencies are unchanged.
+The deck includes the scientific question and its biological relevance, the fixed BioCLIP baseline, controlled comparisons, figures/tables, discussion and concrete future work. source-credits.md provides references and photographic attribution; these details are also in the final slide notes.
+
+PDF/PNG previews are generated from the same layout, not a PowerPoint-engine export. Text, tables and most diagrams are editable; photographs and scientific panels are images. Results remain the frozen 9,600-outcome cohort.
+
+Rebuild with the isolated presentation environment: `python -m src.presentation`. Both report and slides must be submitted to the course by **December 4, 11:59pm HKT**. Repository publication does not perform course-platform submission.
