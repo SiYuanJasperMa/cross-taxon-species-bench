@@ -16,5 +16,9 @@
     "pptx": "https://www.cuhk.edu.hk/cpr/restricted/staff/60th_doc/CUHK60_PPT_Template_16-9.pptx",
     "application_period": "January 2023 to June 2024",
     "used_in_course_deck": false
+  },
+  "course": {
+    "full_name": "2026R1 PhysAI and GenAI for Natural Science (AIST5040)",
+    "short_name": "AI for Science"
   }
 }

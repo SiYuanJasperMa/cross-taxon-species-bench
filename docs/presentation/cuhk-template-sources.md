@@ -1,5 +1,7 @@
 # CUHK course-presentation theme
 
+Course: **2026R1 PhysAI and GenAI for Natural Science (AIST5040)**; short label: **AI for Science**.
+
 The project deck and `cuhk-course-template.pptx` use an adapted CUHK course theme with a white background, the regular university wordmark, purple headings and gold rules. This adaptation is not an official university-issued template.
 
 - Regular university wordmark: [CUHK Communications and Public Relations Office](https://www.cpr.cuhk.edu.hk/en/), [original PNG](https://www.cpr.cuhk.edu.hk/wp-content/uploads/logoR_CUHK-1.png).

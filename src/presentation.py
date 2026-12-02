@@ -17,6 +17,8 @@ W,H,SCALE=13.333333,7.5,120
 CUHK_PURPLE='#750F6D'; CUHK_GOLD='#DDA300'
 ACCENT=CUHK_PURPLE; PALE='#f5f0f6'; GREEN='#009E73'; AMBER=CUHK_GOLD
 CUHK_WORDMARK=OUT/'branding/cuhk-wordmark.png'
+COURSE_FULL='2026R1 PhysAI and GenAI for Natural Science (AIST5040)'
+COURSE_SHORT='AI for Science'
 AUTHORS=[('Siyuan Ma','siyuan.ma@link.cuhk.edu.hk'),('Yiru Wang','yrwang25@cse.cuhk.edu.hk'),('Yaohui Han','yhhan25@cse.cuhk.edu.hk')]
 DASH='https://huggingfriends-species-vision-bench-demo.static.hf.space/index.html'
 FONT='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
@@ -32,7 +34,7 @@ class Deck:
         self.prs=Presentation();self.prs.slide_width=Inches(W);self.prs.slide_height=Inches(H)
         self.prs.core_properties.title='Cross-Taxon Species Identification'
         self.prs.core_properties.author='; '.join(a[0] for a in AUTHORS)
-        self.prs.core_properties.subject='The Chinese University of Hong Kong · AI for Biology course project'
+        self.prs.core_properties.subject='The Chinese University of Hong Kong · '+COURSE_FULL
         self.prs.core_properties.keywords='biology; VLM; iNaturalist; BioCLIP; evaluation'
         self.images=[];self.notes=[];self.titles=[]
 
@@ -47,7 +49,7 @@ class Deck:
         self.line(.68,1.86,12.64,1.86,CUHK_GOLD,1.3)
         n=len(self.prs.slides)
         self.line(.68,6.99,12.64,6.99,CUHK_GOLD,.6)
-        self.text(.68,7.11,11.8,.22,'The Chinese University of Hong Kong  |  AI for Biology  |  Course Project',10,color=MUTED)
+        self.text(.68,7.11,11.8,.22,'The Chinese University of Hong Kong  |  '+COURSE_SHORT+'  |  AIST5040',10,color=MUTED)
         self.text(12.1,7.08,.6,.28,str(n),12,True,MUTED,align='right')
         seconds=TALK_SECONDS[n-1] if n<=14 else 120 if n==15 else 0
         phase='talk' if n<=14 else 'qa' if n==15 else 'grader_reference'
@@ -153,7 +155,7 @@ def main():
     metrics=json.loads((ROOT/'results/metrics.json').read_text());paired=json.loads((ROOT/'results/paired_comparisons.json').read_text())['comparisons'];rows=metrics['records'];deck=Deck()
     deck.new('Cross-Taxon Species Identification', 'BioCLIP baseline · five VLMs under test', ENGLISH_NOTES[0])
     deck.text(.8,2.08,8.1,1.1,'VLMs measured against a fixed\nBioCLIP species-identification baseline',26,True)
-    deck.text(.83,3.25,7.2,.31,'CUHK course project · AI for Biology',15,True,ACCENT)
+    deck.text(.83,3.25,8.1,.31,COURSE_FULL,14,True,ACCENT)
     for i,(name,email) in enumerate(AUTHORS):deck.text(.83,3.62+i*.65,7,.5,name+(' *' if i==0 else '')+'  |  '+email,17,bold=i==0)
     deck.text(.85,5.72,7.4,.27,'* Corresponding author: Siyuan Ma',12,color=MUTED)
     deck.photo('bird',9.2,2,3.25,3.4);deck.text(9.2,5.55,3.25,.4,'Licensed task illustration',12,color=MUTED)
@@ -284,6 +286,8 @@ def main():
 
 Editable PowerPoint: **cross-taxon-species-presentation.pptx**.
 
+Course: **2026R1 PhysAI and GenAI for Natural Science (AIST5040)**. The short course label is **AI for Science**.
+
 The course deck uses CUHK purple (RGB 117, 15, 109), gold (RGB 221, 163, 0), and the regular university wordmark from the CUHK Communications and Public Relations Office. This is an adapted course-presentation theme, not an official university-issued template. See branding/sources.json and cuhk-template-sources.md. The reusable blank deck is cuhk-course-template.pptx.
 
 16 English slides: slides 1–14 form a 13-minute main talk, slide 15 is a two-minute Q&A, and slide 16 is the contribution statement for the grader only. Total team slot: 15 minutes. The polished English script is embedded in PowerPoint speaker view and exported as speaker-notes.md.
@@ -309,8 +313,8 @@ def write_course_template():
     template.prs.core_properties.author=''
     template.prs.core_properties.keywords='CUHK; course presentation; adapted template'
     layouts=[
-        ('Course Project Title','Course name · team members',
-         ['Scientific question and why it matters','Team members and contact details','Course name and presentation date']),
+        ('Course Project Title',COURSE_FULL,
+         ['Scientific question and why it matters','Team members and contact details','2026R1 · AIST5040 · presentation date']),
         ('Scientific question and method','Introduction and approach',
          ['State the scientific question in one sentence.','Explain its relevance to chemistry, biology or materials science.','Add a task example or method diagram.']),
         ('Results and discussion','Evidence and interpretation',
