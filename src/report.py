@@ -35,7 +35,7 @@ def main():
   writer=csv.DictWriter(f,fieldnames=fields,lineterminator='\n');writer.writeheader()
   for r in rows:
    entry={k:r.get(k) for k in fields};entry.update(correct=r['scores']['correct'],format_valid=r['scores']['format_valid'],input_tokens=(r.get('usage') or {}).get('input_tokens'),output_tokens=(r.get('usage') or {}).get('output_tokens'));writer.writerow(entry)
- lines=['# 跨类群图像物种识别 Benchmark','',f"当前矩阵状态：**{output['status']}**。以下数值来自保存的真实输出；未运行题目不被当成已经答错。",'','## 数据与方法','', '主数据来自 iNaturalist 2017 官方 validation：十类群、每类六个物种、每种五图，共 300 图。每图分别独立调用填空、2/4/8 选项题；另取每类群十图，共 100 图，对物种/属/科/目分别做四选一。', '', '题目和候选库在模型生成前冻结。2→4→8 候选嵌套，正确位置全局平衡。干扰项优先同属、同科、同目；部分类群不足四个目时，按预先规则扩展到同门或同界，具体距离保留。', '', '用户明确省略额外人工筛图，直接以官方标签评分。自动检查图片格式、维度和来源；每个物种尽量使用不同署名摄影者。原始元数据没有 observation ID，因此不能宣称已验证观察记录互异。', '', '属、科、目及名称同义关系来自冻结的 GBIF 记录；GBIF 未赋予中间分类级别的精确物种，使用 iNaturalist 的精确匹配祖先记录补全。', '', 'VLM 每题独立、仅见图片与该题文本，不见文件名中的物种、拍摄地点、日期、评分答案或其他题型的回答。共同设置：low reasoning、2048 请求输出上限、120 秒客户端超时。仅网络/服务错误重试，科学答错不重试。', '', 'BioCLIP 使用固定公开 ViT-B/16 权重和标准 224px 预处理，无新增训练、无生成式 LLM 调用。选择题比较相同候选；填空对照从完整 2017 名称池检索，属于闭词表分类，需与自由生成区别解读。', '', '## 物种级结果','', '| 模型 | 题型 | 已运行/计划 | 正确 | 准确率 | 随机猜测 |','|---|---|---:|---:|---:|---:|']
+ lines=['# 跨类群图像物种识别 Benchmark','',f"当前矩阵状态：**{output['status']}**。以下数值来自保存的真实输出；未运行题目不被当成已经答错。",'','## 数据与方法','', '主数据来自 iNaturalist 2017 官方 validation：十类群、每类六个物种、每种五图，共 300 图。每图分别独立调用填空、2/4/8 选项题；另取每类群十图，共 100 图，对物种/属/科/目分别做四选一。', '', '题目和候选库在模型生成前冻结。2→4→8 候选嵌套，正确位置全局平衡。干扰项优先同属、同科、同目；部分类群不足四个目时，按预先规则扩展到同门或同界，具体距离保留。', '', '用户明确省略额外人工筛图，直接以官方标签评分。自动检查图片格式、维度和来源；每个物种尽量使用不同署名摄影者。原始元数据没有 observation ID，因此不能宣称已验证观察记录互异。', '', '属、科、目及名称同义关系来自冻结的 GBIF 记录；GBIF 未赋予中间分类级别的精确物种，使用 iNaturalist 的精确匹配祖先记录补全。', '', 'VLM 每题独立、仅见图片与该题文本，不见文件名中的物种、拍摄地点、日期、评分答案或其他题型的回答。共同设置：low reasoning、2048 请求输出上限、300 秒 socket 无活动超时。仅网络/服务错误重试，科学答错不重试。', '', 'BioCLIP 使用固定公开 ViT-B/16 权重和标准 224px 预处理，无新增训练、无生成式 LLM 调用。选择题比较相同候选；填空对照从完整 2017 名称池检索，属于闭词表分类，需与自由生成区别解读。', '', '## 物种级结果','', '| 模型 | 题型 | 已运行/计划 | 正确 | 准确率 | 随机猜测 |','|---|---|---:|---:|---:|---:|']
  for key in models:
   for kind in ['free','mc2','mc4','mc8']:
    s=metrics[key]['main/species/'+kind];acc='待运行' if s['accuracy'] is None else f"{s['accuracy']:.1%}";chance='不适用' if s['random_guess_accuracy'] is None else f"{s['random_guess_accuracy']:.1%}";lines.append(f"| {key} | {kind} | {s['attempted']}/{s['planned']} | {s['correct']} | {acc} | {chance} |")
@@ -49,19 +49,38 @@ def main():
 def plots(data):
  import matplotlib;matplotlib.use('Agg')
  import matplotlib.pyplot as plt
- dest=ROOT/'results/figures';dest.mkdir(exist_ok=True);models=list(data['metrics']);colors=['#2563eb','#6366f1','#f59e0b','#ef4444','#14b8a6','#16a34a'];labels={'gpt61sol':'GPT-6.1-Sol','gpt56sol':'GPT-5.6-Sol','deepseek':'DeepSeek-V4.1-Flash','glm54':'GLM-5.4','seed21':'Seed-2.1-Pro-0915','bioclip':'BioCLIP'}
+ from matplotlib.ticker import PercentFormatter
+ from .visual_style import MODEL_ORDER,SHORT_NAMES,MODEL_COLORS,GROUP_LABELS,INK,MUTED
+ plt.rcParams.update({'font.family':'DejaVu Sans','font.size':10,'axes.spines.top':False,'axes.spines.right':False,'axes.labelcolor':INK,'text.color':INK,'xtick.color':MUTED,'ytick.color':INK,'pdf.fonttype':42})
+ dest=ROOT/'results/figures';dest.mkdir(exist_ok=True);models=[m for m in MODEL_ORDER if m in data['metrics']]
  for name,conditions,titles in [('question_formats',['main/species/'+k for k in ['free','mc2','mc4','mc8']],['Free name','2 choices','4 choices','8 choices']),('taxonomic_ranks',['taxonomy/'+r+'/mc4' for r in ['species','genus','family','order']],['Species','Genus','Family','Order'])]:
-  fig,ax=plt.subplots(figsize=(9,4.8));x=np.arange(4);width=.75/max(1,len(models))
-  for i,m in enumerate(models):
-   vals=[data['metrics'][m][c]['accuracy'] for c in conditions];ax.bar(x-.375+width/2+i*width,[v if v is not None else np.nan for v in vals],width,label=labels.get(m,m),color=colors[i%len(colors)])
-  chance=[np.nan,.5,.25,.125] if name=='question_formats' else [.25]*4;ax.plot(x,chance,'k--o',label='Random guess');ax.set_xticks(x,titles);ax.set_ylim(0,1.05);ax.set_ylabel('Accuracy');ax.set_title('Measured '+name.replace('_',' ')+' ('+data['status']+')');ax.legend(fontsize=8);fig.tight_layout()
-  for ext in ['png','pdf']:fig.savefig(dest/(name+'.'+ext),dpi=200)
+  fig,axes=plt.subplots(1,4,figsize=(10.5,3.6),sharey=True)
+  y=np.arange(len(models))[::-1]
+  for j,(ax,key,title) in enumerate(zip(axes,conditions,titles)):
+   ax.set_title(title,fontweight='bold',fontsize=11,pad=13)
+   for i,model in enumerate(models):
+    v=data['metrics'][model][key];point=v['accuracy']
+    if point is None:continue
+    ci=v.get('species_cluster_bootstrap_95_ci');err=None if not ci else np.asarray([[max(0,point-ci[0])],[max(0,ci[1]-point)]])
+    ax.errorbar(point,y[i],xerr=err,fmt='o',color=MODEL_COLORS[model],markersize=6.5,capsize=2,elinewidth=1.25,zorder=3)
+    ax.text(1.08,y[i],f'{point*100:.1f}',ha='right',va='center',fontsize=9,color=INK)
+   chance=None if name=='question_formats' and j==0 else ([None,.5,.25,.125][j] if name=='question_formats' else .25)
+   if chance is not None:ax.axvline(chance,color='#9caab5',ls=(0,(3,3)),lw=1,zorder=1)
+   ax.set_xlim(0,1.11);ax.set_ylim(-.6,len(models)-.4);ax.set_xticks([0,.5,1],['0','50','100']);ax.grid(axis='x',color='#e7edf2',lw=.7);ax.set_axisbelow(True)
+   ax.spines['left'].set_visible(False);ax.tick_params(axis='y',length=0);ax.set_xlabel('Accuracy (%)',fontsize=9)
+  axes[0].set_yticks(y,[SHORT_NAMES[m] for m in models]);fig.subplots_adjust(left=.105,right=.99,bottom=.24,top=.83,wspace=.2)
+  fig.text(.105,.055,'Dots: observed accuracy    Whiskers: 95% species-cluster bootstrap intervals    Dashed lines: random guessing',fontsize=8.5,color=MUTED)
+  for ext in ['png','pdf']:fig.savefig(dest/(name+'.'+ext),dpi=220,bbox_inches='tight',facecolor='white')
   plt.close(fig)
- fig,ax=plt.subplots(figsize=(12,3.7));arr=np.array([[data['by_clade'][m]['main/species/mc4'][g]['accuracy'] if data['by_clade'][m]['main/species/mc4'][g]['accuracy'] is not None else np.nan for g in GROUPS] for m in models]);im=ax.imshow(arr,vmin=0,vmax=1,cmap='YlGnBu',aspect='auto');ax.set_xticks(range(10),GROUPS,rotation=35,ha='right');ax.set_yticks(range(len(models)),[labels.get(m,m) for m in models]);ax.set_title('Species identification, 4 choices ('+data['status']+')');fig.colorbar(im,ax=ax,label='Accuracy')
+ fig,ax=plt.subplots(figsize=(10.5,3.8));arr=np.array([[data['by_clade'][m]['main/species/mc4'][g]['accuracy'] if data['by_clade'][m]['main/species/mc4'][g]['accuracy'] is not None else np.nan for g in GROUPS] for m in models]);im=ax.imshow(arr,vmin=0,vmax=1,cmap='YlGnBu',aspect='auto')
+ ax.set_xticks(range(10),GROUP_LABELS,rotation=32,ha='right',fontsize=10);ax.set_yticks(range(len(models)),[SHORT_NAMES[m] for m in models],fontsize=10)
+ ax.tick_params(length=0);ax.set_title('Species identification by biological group · four choices',fontsize=12,fontweight='bold',pad=14)
+ for spine in ax.spines.values():spine.set_visible(False)
  for i in range(len(models)):
   for j in range(10):
-   if np.isfinite(arr[i,j]):ax.text(j,i,f'{arr[i,j]:.0%}',ha='center',va='center',color='white' if arr[i,j]>.6 else 'black')
+   if np.isfinite(arr[i,j]):ax.text(j,i,f'{arr[i,j]*100:.0f}%',ha='center',va='center',fontsize=11,color='white' if arr[i,j]>.65 else INK)
+ cb=fig.colorbar(im,ax=ax,fraction=.027,pad=.02);cb.ax.yaxis.set_major_formatter(PercentFormatter(1));cb.ax.tick_params(labelsize=9);cb.set_label('Accuracy',fontsize=10)
  fig.tight_layout()
- for ext in ['png','pdf']:fig.savefig(dest/('clades.'+ext),dpi=200)
+ for ext in ['png','pdf']:fig.savefig(dest/('clades.'+ext),dpi=220,bbox_inches='tight',facecolor='white')
  plt.close(fig)
 if __name__=='__main__':main()

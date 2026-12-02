@@ -4,12 +4,13 @@ import argparse,json,os,re,shutil,zipfile
 ROOT=Path(__file__).resolve().parents[1]
 def package(key,token):
  files=[]
- for n in ['README.md','DECISIONS.md','requirements.txt','requirements.lock.txt','requirements-bioclip.txt']:
+ for n in ['README.md','DECISIONS.md','requirements.txt','requirements.lock.txt','requirements-bioclip.txt','requirements-presentation.txt']:
   if (ROOT/n).exists():files.append(ROOT/n)
  for folder in ['src','tests','scripts']:
   files.extend(p for p in (ROOT/folder).rglob('*') if p.is_file() and p.suffix in ['.py','.sh','.cjs'] and '__pycache__' not in p.parts)
  for folder in ['docs/latex','docs/report']:
   files.extend(p for p in (ROOT/folder).rglob('*') if p.is_file() and p.suffix in ['.tex','.bib','.sty','.bst','.pdf'])
+ files.extend(p for p in (ROOT/'docs/presentation').rglob('*') if p.is_file() and p.suffix in ['.pptx','.pdf','.md','.json','.png'])
  files.extend(p for p in (ROOT/'assets/illustrations').glob('*') if p.suffix in ['.png','.json','.md'])
  for n in ['configs/models.example.json','data/provenance.json','data/manifest.json','data/manifest.csv','data/questions.public.json','data/private/source_plan.json','data/private/questions.json','data/private/taxonomy.json','results/report.md','results/predictions.csv','results/metrics.json','results/question_audit.json','results/data_validation.json','results/taxonomy_audit.json','results/bioclip_audit.json','results/api_probe.json']:
   if (ROOT/n).exists():files.append(ROOT/n)

@@ -1,0 +1,7 @@
+python-pptx==1.0.2
+qrcode==8.2
+Pillow==13.0.0
+PyMuPDF==1.26.7
+lxml==6.2.1
+XlsxWriter==3.3.5
+typing-extensions==4.16.0

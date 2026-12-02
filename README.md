@@ -104,3 +104,17 @@ tectonic -X compile /path/to/paper-source/main.tex
 TRAE 辅助进行工程、实验执行、校验和报告起草；被测模型输出单独保存。课程提交时请如实描述学生贡献与 AI 使用。
 
 论文第一页含照片、任务流程与数据构成示意图；另有填空／四选一及分类粒度的具体例子。示意照片来自许可明确的 Wikimedia Commons，独立于正式测试图片。出处、作者与许可保存在 assets/illustrations/credits.json，论文附录也给出署名。图表可用 `.venv/bin/python -m src.intro_figures` 重建，不重新调用模型或改变评分。
+
+## Presentation
+
+可编辑演示稿和预览保存在 `docs/presentation/`：16页，其中14页主讲约12分钟、2页备用页。英文幻灯片配有中文演讲者备注，另附 `speaker-notes.md`。三位作者及邮箱已加入论文与PPT。
+
+使用独立环境构建，不改变实验依赖：
+
+```bash
+uv venv --python 3.11 .venv-presentation
+uv pip install --python .venv-presentation/bin/python -r requirements-presentation.txt
+.venv-presentation/bin/python -m src.presentation
+```
+
+PPTX 的文字、表格和大部分示意元素可编辑；照片及科研图表为图片。PDF预览由同一布局生成，用于快速浏览；实际PowerPoint字体替换可能影响少量排版。摄影图仅用于示意，原始测试图、题目和9600条结果保持冻结。

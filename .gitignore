@@ -1,4 +1,5 @@
 .venv/
+.venv-presentation/
 __pycache__/
 data/raw/
 data/images/

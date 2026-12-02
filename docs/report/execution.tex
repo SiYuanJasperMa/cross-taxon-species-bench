@@ -1,0 +1,13 @@
+\section{Execution and reproducibility details}
+\label{app:execution}
+The archived cohort contains 1,600 completed outcomes per system and no missing tasks or terminal API failures. The input audit checks VLM image, prompt and route identities and BioCLIP cached source-image and checkpoint hashes. Delivered scientific errors are retained; retries address infrastructure failures rather than answer correctness.
+\begin{table}[h]\centering\small\caption{Operational records across all tasks. Parsed-output rate includes name resolution for free answers and valid-letter parsing for choices. Latency includes provider waiting; BioCLIP reuses per-image encoder work.}\label{tab:delivery}\begin{tabular}{lrrr}\toprule Model & Delivered & Parsed outputs & Mean latency (s) \\\midrule
+GPT-6.1-Sol & 1600 & 92.9\% & 4.89 \\
+GPT-5.6-Sol & 1600 & 93.2\% & 7.56 \\
+DeepSeek-V4.1-Flash & 1600 & 93.4\% & 11.11 \\
+GLM-5.4 & 1600 & 88.8\% & 3.68 \\
+Seed-2.1-Pro-0915 & 1600 & 96.0\% & 7.97 \\
+BioCLIP & 1600 & 98.3\% & 0.11 \\
+\bottomrule\end{tabular}\end{table}
+In the GPT-5.6 preflight, approximately 275 of 277 seconds were attributed to provider queuing, compared with approximately 1.4 seconds to the first model token. The client preserves accepted requests through queue-aware Responses streaming with a 300-second socket-inactivity timeout. A transport contract check verifies that streaming does not change the native image, question or generation settings. Monetary cost is unavailable; API-reported token usage and wall latency are archived.
+Uniform VLM preprocessing uses RGB JPEG, EXIF removal, maximum dimension 800 pixels and quality 95. BioCLIP uses its standard 224-pixel preprocessing and a fixed text template. The source library is pinned to the recorded checkpoint revision and SHA-256. Source photographs are validated against official validation annotations, dimensions and content hashes.

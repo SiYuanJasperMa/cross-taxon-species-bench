@@ -19,7 +19,7 @@ def main():
     checkout, source = args.checkout.resolve(), args.source.resolve()
     if not (checkout / '.git').exists():
         raise RuntimeError('The target must be the authenticated Overleaf checkout')
-    required = ['main.tex', 'abstract.tex', 'results.tex', 'inventory.tex', 'conclusion.tex', 'references.bib', 'photo_credits.tex']
+    required = ['main.tex', 'abstract.tex', 'results.tex', 'inventory.tex', 'conclusion.tex', 'references.bib', 'photo_credits.tex', 'execution.tex']
     missing = [name for name in required if not (source / name).exists()]
     if missing:
         raise RuntimeError('Manuscript source is incomplete: '+', '.join(missing))
@@ -41,17 +41,18 @@ def main():
                     file.unlink()
     dest = checkout / 'species_report'
     dest.mkdir(exist_ok=True)
-    for name in ['abstract.tex', 'results.tex', 'inventory.tex', 'conclusion.tex', 'references.bib', 'photo_credits.tex']:
+    for name in ['abstract.tex', 'results.tex', 'inventory.tex', 'conclusion.tex', 'references.bib', 'photo_credits.tex', 'execution.tex']:
         shutil.copyfile(source / name, dest / name)
     results = (dest / 'results.tex').read_text()
     (dest / 'results.tex').write_text(results.replace('{figures/', '{species_report/figures/'))
     shutil.copytree(source / 'figures', dest / 'figures', dirs_exist_ok=True)
     text = (source / 'main.tex').read_text()
-    for name in ['abstract', 'results', 'inventory', 'conclusion', 'photo_credits']:
+    for name in ['abstract', 'results', 'inventory', 'conclusion', 'photo_credits', 'execution']:
         text = text.replace('\\input{' + name + '}', '\\input{species_report/' + name + '}')
     text = text.replace('\\bibliography{references}', '\\bibliography{species_report/references}')
     text = text.replace('{figures/', '{species_report/figures/')
     text = text.replace('{photo_credits.tex}', '{species_report/photo_credits.tex}')
+    text = text.replace('{execution.tex}', '{species_report/execution.tex}')
     (checkout / 'main.tex').write_text(text)
     for name in ['example_paper.tex', 'species_report.tex']:
         (checkout / name).write_text('\\input{main.tex}\n')
