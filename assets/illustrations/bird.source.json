@@ -1,0 +1,15 @@
+{
+  "key": "bird",
+  "species": "Zonotrichia capensis",
+  "title": "File:Rufous-collared sparrow (Zonotrichia capensis costaricensis) 2.jpg",
+  "source_page": "https://commons.wikimedia.org/wiki/File:Rufous-collared_sparrow_(Zonotrichia_capensis_costaricensis)_2.jpg",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/50/Rufous-collared_sparrow_%28Zonotrichia_capensis_costaricensis%29_2.jpg",
+  "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Rufous-collared_sparrow_%28Zonotrichia_capensis_costaricensis%29_2.jpg/960px-Rufous-collared_sparrow_%28Zonotrichia_capensis_costaricensis%29_2.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "artist": "Charles J. Sharp",
+  "illustrative_only": true,
+  "is_benchmark_input": false,
+  "file": "bird.png",
+  "sha256": "e84b46ee120d41e8408c82944ca94fe65cfbead17bbe65cefd011b098fb23750"
+}

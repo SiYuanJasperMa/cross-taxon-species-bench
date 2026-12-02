@@ -1,12 +1,17 @@
 """Typeset an academic project report from frozen definitions and measured results."""
 from .common import *
-import argparse,shutil
+import argparse,shutil,subprocess,sys
 NAMES={'gpt61sol':'GPT-6.1-Sol','gpt56sol':'GPT-5.6-Sol','deepseek':'DeepSeek-V4.1-Flash','glm54':'GLM-5.4','seed21':'Seed-2.1-Pro-0915','bioclip':'BioCLIP'}
 def tex(value):
  table={'\\':r'\textbackslash{}','&':r'\&','%':r'\%','$':r'\$','#':r'\#','_':r'\_','{':r'\{','}':r'\}','~':r'\textasciitilde{}','^':r'\textasciicircum{}'}
  return ''.join(table.get(c,c) for c in str(value))
 def main():
  p=argparse.ArgumentParser();p.add_argument('--output',type=Path,default=ROOT.parent/'species-vision-paper-draft');a=p.parse_args();out=a.output;out.mkdir(parents=True,exist_ok=True);fig=out/'figures';fig.mkdir(exist_ok=True)
+ if (ROOT/'assets/illustrations/bird.png').exists():
+  sources=[ROOT/'src/intro_figures.py']+list((ROOT/'assets/illustrations').glob('*.png'))+list((ROOT/'assets/illustrations').glob('*.source.json'))
+  figures=[ROOT/'results/figures/overview.pdf',ROOT/'results/figures/task_example.pdf',ROOT/'assets/illustrations/credits.json']
+  if any(not p.exists() for p in figures) or max(p.stat().st_mtime for p in sources)>min(p.stat().st_mtime for p in figures):
+   subprocess.run([sys.executable,'-m','src.intro_figures'],cwd=ROOT,check=True)
  metrics=read(ROOT/'results/metrics.json');plan=read(ROOT/'data/private/source_plan.json');taxonomy=read(ROOT/'data/private/taxonomy.json');models=list(metrics['metrics']);records=metrics['records'];total=len(records);expected=len(models)*1600
  for file in (ROOT/'results/figures').glob('*.pdf'):shutil.copyfile(file,fig/file.name)
  for file in (ROOT/'docs/latex').glob('*'):
@@ -84,6 +89,15 @@ def main():
  for group in GROUPS:
   for r in sorted([r for r in selected if r['group']==group],key=lambda x:x['original_category_id']):appendix.append(tex(group)+' & '+r'\emph{'+tex(r['species'])+r'} & 5 \\')
  appendix += [r'\bottomrule\end{longtable}'];(out/'inventory.tex').write_text('\n'.join(appendix)+'\n')
+ credits_path=ROOT/'assets/illustrations/credits.json'
+ if credits_path.exists():
+  credits=read(credits_path)
+  credit_lines=[r'\section{Illustration sources}',r'\label{app:photo-credits}',r'The photographs in Figures~\ref{fig:overview} and~\ref{fig:task-example} are openly licensed task illustrations, separate from the 300 original evaluation images. Photographs are resized and cropped for the annotated diagrams. These photographic figures are distributed under CC BY-SA 4.0; individual source licences and creators are listed below.',r'\begin{longtable}{p{3cm}p{5cm}p{2.7cm}p{3cm}}\toprule Taxon illustrated & Creator(s) & Source licence & Attribution link \\\midrule\endhead']
+  for source in credits['photos']:
+   url=source['source_page'].replace('%',r'\%').replace('#',r'\#')
+   credit_lines.append(tex(source['species'])+' & '+tex(source['artist'])+' & '+tex(source['license'])+r' & \href{'+url+r'}{Commons source} \\')
+  credit_lines += [r'\bottomrule\end{longtable}',r'Figure licence: \url{https://creativecommons.org/licenses/by-sa/4.0/}.']
+  (out/'photo_credits.tex').write_text('\n'.join(credit_lines)+'\n')
  conclusion=r'The matched question design makes candidate information measurable separately from unrestricted naming. '
  if complete:
   conclusion+=f'Across the five general-purpose models, free-name accuracy spans {100*min(free):.1f}'+r'\%'+f'--{100*max(free):.1f}'+r'\%'+f', while four-choice accuracy spans {100*min(four):.1f}'+r'\%'+f'--{100*max(four):.1f}'+r'\%'+'. '
@@ -113,6 +127,17 @@ MAIN=r'''\documentclass{article}
 \newcommand{\prt}[1]{#1}
 \renewcommand{\ttdefault}{lmtt}
 \icmltitlerunning{Cross-Taxon Species Identification}
+\newcommand{\benchmarkintro}{%
+\IfFileExists{figures/overview.pdf}{%
+\begin{minipage}{\textwidth}
+\centering
+\includegraphics[width=\textwidth]{figures/overview.pdf}
+\captionsetup{font=footnotesize}
+\captionof{figure}{\textbf{The task at a glance.} Given one organism photograph, each model returns a species name or selects a candidate. We vary response format and taxonomic rank, then score against the frozen reference labels. The 300-image set contains 30 photographs from each of ten biological groups. Photographs shown here are licensed illustrations, separate from the scored inputs; credits appear in Appendix~\ref{app:photo-credits}.}
+\label{fig:overview}
+\end{minipage}
+}{}%
+}
 \begin{document}
 \twocolumn[
 \icmltitle{Cross-Taxon Species Identification:\\Evaluating Question Formats and Taxonomic Granularity}
@@ -121,12 +146,16 @@ MAIN=r'''\documentclass{article}
 \end{icmlauthorlist}
 \icmlaffiliation{course}{Course Project Report}
 \icmlkeywords{species identification, biological vision, multimodal evaluation, taxonomy}
-\vskip 0.3in
+\vskip 0.1in
+\benchmarkintro
+\vskip 0.1in
 ]
 \printAffiliationsAndNotice{}
 \begin{abstract}\input{abstract}\end{abstract}
 
 \section{Introduction}
+Figure~\ref{fig:overview} summarizes the task: a model sees a natural photograph and identifies the organism by name or by selecting a supplied candidate. A bird can be recognized broadly as a sparrow while its precise species name remains uncertain. We use matched questions to measure how providing candidate names or requesting a broader taxonomic rank changes identification.
+
 Identifying organisms from photographs is a useful application of visual recognition, but species-level decisions require more than recognizing a broad object category. Closely related species may share coloration, shape, and habitat, while individual photographs show only a particular pose, life stage, or view. A model can therefore recognize an organism's broad biological group while failing to retrieve the correct species name. In addition, a useful evaluation must distinguish the information contained in the photograph from information introduced by a list of candidate names.
 
 We evaluate existing vision--language models on a fixed cross-taxon subset of iNaturalist 2017~\citep{inat2018}. Our study uses matched question variants over the same photographs to examine how identification accuracy changes with response format, candidate-set size, biological group, and target taxonomic rank. Five general-purpose model routes are compared with a fixed pretrained BioCLIP encoder~\citep{bioclip2024} and theoretical random guessing, without task-specific training.
@@ -148,6 +177,13 @@ RealBirdID emphasizes a separate issue: some organism identifications cannot be 
 BioCLIP learns a contrastive representation aligned with biological names and taxonomy~\citep{bioclip2024}. It is a relevant existing baseline because organism recognition can be performed by matching fixed image and text embeddings rather than generating an answer with a large language model. However, a full-name-pool BioCLIP search and unrestricted VLM name generation are different answer spaces. We therefore interpret their free-name results separately and compare their choice results using the same candidate names.
 
 \section{Benchmark Construction}
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{figures/task_example.pdf}
+\caption{\textbf{A concrete identification example.} The same organism can be queried through free naming, a candidate list, or different taxonomic targets. The four-choice list is copied from the frozen question construction; the photograph is a licensed illustration rather than a scored query. Expected labels explain the grading rule and are supplied only to the evaluator during experiments. Each rank is queried independently with four candidates.}
+\label{fig:task-example}
+\end{figure*}
+Figure~\ref{fig:task-example} illustrates the question forms with a rufous-collared sparrow. A species answer specifies \emph{Zonotrichia capensis}; a genus answer specifies \emph{Zonotrichia}. Family and order are progressively broader labels. In a choice question, the model returns the letter associated with the selected taxon. The figure shows expected answers for explanation; quantitative evaluation uses the original frozen photographs.
+
 \subsection{Source data and fixed subset}
 The source is the official iNaturalist 2017 validation split, which contains 95,986 photographs with labels drawn from 5,089 categories. We select ten official biological supercategories: Plantae, Insecta, Aves, Reptilia, Mammalia, Fungi, Amphibia, Mollusca, Arachnida, and Actinopterygii. These are dataset groups rather than a set of uniformly ranked taxonomic classes.
 
@@ -223,6 +259,7 @@ Community-supported labels can use context that is absent from a single frame. N
 Taxonomy and synonym normalization depend on a frozen reference snapshot. Unrecognized alternative names and output-format failures can affect strict accuracy. The raw replies and source references are published to make those decisions auditable. Provider-side model versions, presets, sampling defaults, and queue conditions are not fully controlled by the experiment, and one delivered completion per task does not quantify all response variability.
 
 Finally, the original release terms prohibit redistribution of source photographs. Public artifacts therefore contain the frozen identities, labels, questions, replies, and acquisition code rather than another hosted copy of the images. This access constraint does not justify replacing selected photographs or concealing incomplete extraction.
+The photographs in the introductory diagrams are separately licensed Commons illustrations. They explain the task and taxon coverage and do not enter the evaluated query set or the reported accuracy denominators.
 
 \section{Conclusion}
 \input{conclusion}
@@ -235,6 +272,7 @@ TRAE assisted with implementation, verification, experiment execution, and draft
 \bibliographystyle{icml2026}
 \bibliography{references}
 \clearpage\onecolumn\appendix\input{inventory}
+\IfFileExists{photo_credits.tex}{\input{photo_credits}}{}
 \end{document}
 '''
 BIB=r'''@inproceedings{inat2018,

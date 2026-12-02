@@ -102,3 +102,5 @@ tectonic -X compile /path/to/paper-source/main.tex
 - BioCLIP, <https://huggingface.co/imageomics/bioclip>。
 
 TRAE 辅助进行工程、实验执行、校验和报告起草；被测模型输出单独保存。课程提交时请如实描述学生贡献与 AI 使用。
+
+论文第一页含照片、任务流程与数据构成示意图；另有填空／四选一及分类粒度的具体例子。示意照片来自许可明确的 Wikimedia Commons，独立于正式测试图片。出处、作者与许可保存在 assets/illustrations/credits.json，论文附录也给出署名。图表可用 `.venv/bin/python -m src.intro_figures` 重建，不重新调用模型或改变评分。

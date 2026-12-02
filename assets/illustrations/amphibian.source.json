@@ -1,0 +1,15 @@
+{
+  "key": "amphibian",
+  "species": "Dendrobates auratus",
+  "title": "File:Dendrobates-auratus-goldbaumsteiger.jpg",
+  "source_page": "https://commons.wikimedia.org/wiki/File:Dendrobates-auratus-goldbaumsteiger.jpg",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/7/72/Dendrobates-auratus-goldbaumsteiger.jpg",
+  "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Dendrobates-auratus-goldbaumsteiger.jpg/960px-Dendrobates-auratus-goldbaumsteiger.jpg",
+  "license": "CC BY 3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0",
+  "artist": "Holger Krisp",
+  "illustrative_only": true,
+  "is_benchmark_input": false,
+  "file": "amphibian.png",
+  "sha256": "7a4636607866b3460be0da4e59584dabf646b749e1218f3f6945bdd2d2099ca7"
+}

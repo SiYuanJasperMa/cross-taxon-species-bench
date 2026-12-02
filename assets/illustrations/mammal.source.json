@@ -1,0 +1,15 @@
+{
+  "key": "mammal",
+  "species": "Marmota flaviventris",
+  "title": "File:Marmot-edit1.jpg",
+  "source_page": "https://commons.wikimedia.org/wiki/File:Marmot-edit1.jpg",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Marmot-edit1.jpg",
+  "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Marmot-edit1.jpg/960px-Marmot-edit1.jpg",
+  "license": "CC BY-SA 3.0",
+  "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "artist": "Original:  Inklein (talk · contribs)\nDerivative work:  jjron (talk · contribs)",
+  "illustrative_only": true,
+  "is_benchmark_input": false,
+  "file": "mammal.png",
+  "sha256": "a9fabf3674a560314f870aadcee788704eb0b94cf482db2522fb9fb604813148"
+}

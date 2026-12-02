@@ -10,6 +10,7 @@ def package(key,token):
   files.extend(p for p in (ROOT/folder).rglob('*') if p.is_file() and p.suffix in ['.py','.sh','.cjs'] and '__pycache__' not in p.parts)
  for folder in ['docs/latex','docs/report']:
   files.extend(p for p in (ROOT/folder).rglob('*') if p.is_file() and p.suffix in ['.tex','.bib','.sty','.bst','.pdf'])
+ files.extend(p for p in (ROOT/'assets/illustrations').glob('*') if p.suffix in ['.png','.json','.md'])
  for n in ['configs/models.example.json','data/provenance.json','data/manifest.json','data/manifest.csv','data/questions.public.json','data/private/source_plan.json','data/private/questions.json','data/private/taxonomy.json','results/report.md','results/predictions.csv','results/metrics.json','results/question_audit.json','results/data_validation.json','results/taxonomy_audit.json','results/bioclip_audit.json','results/api_probe.json']:
   if (ROOT/n).exists():files.append(ROOT/n)
  files.extend(p for p in (ROOT/'results/figures').glob('*') if p.suffix in ['.png','.pdf'])
@@ -45,8 +46,10 @@ pinned: false
 
 Measured iNaturalist 2017 image species recognition with actual VLM APIs and
 fixed pretrained BioCLIP. Independent question formats, taxonomic ranks, source
-metadata, raw answers, and explicit progress. Original photographs are not
-redistributed; the dashboard can display user-selected browser-local images.
+metadata, raw answers, and explicit progress. Original benchmark photographs
+are not redistributed; the dashboard can display user-selected browser-local
+images. Introductory figures use separately credited, openly licensed Commons
+photographs as illustrations, outside the frozen evaluation set.
 ''')
  for file in site.rglob('*'):
   if file.is_file():

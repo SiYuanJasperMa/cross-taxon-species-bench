@@ -20,6 +20,9 @@ def main():
  if paper.exists():shutil.copyfile(paper,site/'species-report.pdf')
  page=PAGE
  if metrics['status']=='complete':page=page.replace('overleaf-project-interim.zip','overleaf-project.zip').replace('Overleaf 项目 ZIP（阶段版）','Overleaf 项目 ZIP')
+ page=page.replace('<div id="cards" class="cards"></div>', '<section class="panel" style="margin:20px 0"><h2>我们在测什么？</h2><p>给模型一张生物照片，要求它填写物种学名或从 2／4／8 个候选中选择，再与标准标签评分。另在 100 张图上比较物种、属、科、目的识别。图中的照片是有独立许可的任务示意图；正式结果仍来自固定的 300 张 iNaturalist 原图。</p><img src="assets/overview.png" alt="生物照片识别任务流程与十类群数据构成" style="display:block;width:100%;height:auto"><details style="margin-top:14px"><summary>看一张照片怎样变成具体题目</summary><img src="assets/task_example.png" alt="鸟类物种识别的填空、四选一和分类层级例子" style="width:100%;height:auto"></details><p class="small muted">照片来源与许可：<a href="assets/illustrations/credits.json">Wikimedia Commons 署名记录</a>；示意图 CC BY-SA 4.0。</p></section><div id="cards" class="cards"></div>')
+ illustrations=assets/'illustrations';illustrations.mkdir(exist_ok=True)
+ for file in (ROOT/'assets/illustrations').glob('*.json'):shutil.copyfile(file,illustrations/file.name)
  (site/'index.html').write_text(page)
  print('Site generated:',len(cases),'cases,',len(records),'real predictions; status',metrics['status'])
 PAGE='''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>跨类群图像物种识别 Benchmark</title><style>
