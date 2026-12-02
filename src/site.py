@@ -18,12 +18,12 @@ def main():
   shutil.copyfile(ROOT/'results'/n,site/n)
  paper=ROOT/'docs/report'/('final-report.pdf' if metrics['status']=='complete' else 'interim-report.pdf')
  if paper.exists():shutil.copyfile(paper,site/'species-report.pdf')
- for source,target in [('cross-taxon-species-presentation.pptx','presentation.pptx'),('presentation-preview.pdf','presentation-preview.pdf'),('speaker-notes.md','presentation-notes.md'),('slide-overview.png','presentation-overview.png')]:
+ for source,target in [('cross-taxon-species-presentation.pptx','presentation.pptx'),('presentation-preview.pdf','presentation-preview.pdf'),('speaker-notes.md','presentation-notes.md'),('slide-overview.png','presentation-overview.png'),('cuhk-course-template.pptx','cuhk-course-template.pptx')]:
   path=ROOT/'docs/presentation'/source
   if path.exists():shutil.copyfile(path,site/target)
  page=PAGE
  if metrics['status']=='complete':page=page.replace('overleaf-project-interim.zip','overleaf-project.zip').replace('Overleaf 项目 ZIP（阶段版）','Overleaf 项目 ZIP')
- page=page.replace('<a href="species-report.pdf">论文 PDF</a>','<a href="species-report.pdf">论文 PDF</a><a href="presentation.pptx" download>展示 PPTX</a><a href="presentation-preview.pdf">PPT 预览</a><a href="presentation-notes.md">英文讲稿</a>')
+ page=page.replace('<a href="species-report.pdf">论文 PDF</a>','<a href="species-report.pdf">论文 PDF</a><a href="presentation.pptx" download>展示 PPTX</a><a href="presentation-preview.pdf">PPT 预览</a><a href="presentation-notes.md">英文讲稿</a><a href="cuhk-course-template.pptx" download>CUHK 课程模板</a>')
  page=page.replace('<div id="cards" class="cards"></div>', '<section class="panel" style="margin:20px 0"><h2>我们在测什么？</h2><p>以固定预训练 BioCLIP 为主要基线，评估五个通用 VLM 的物种识别表现。同图、同候选、同评分的四选一是主要比较；填空、2／8 选项、类群和分类粒度用于解释差异。图中的照片是有独立许可的任务示意图；正式结果仍来自固定的 300 张 iNaturalist 原图。</p><img src="assets/overview.png" alt="生物照片识别任务流程与十类群数据构成" style="display:block;width:100%;height:auto"><details style="margin-top:14px"><summary>看一张照片怎样变成具体题目</summary><img src="assets/task_example.png" alt="鸟类物种识别的填空、四选一和分类层级例子" style="width:100%;height:auto"></details><p class="small muted">照片来源与许可：<a href="assets/illustrations/credits.json">Wikimedia Commons 署名记录</a>；示意图 CC BY-SA 4.0。</p></section><div id="cards" class="cards"></div>')
  page=page.replace('<div id="cards" class="cards"></div>', '<section class="panel" style="margin:20px 0"><h2>主要比较：VLM 对 BioCLIP baseline</h2><p>BioCLIP 269/300（89.7%）；Seed 265/300（88.3%），按原始数量计算相差 1.3 个百分点。Seed 的配对区间跨零，表示观测分数接近，不能宣称已超过基线。各模型均使用相同照片、候选和评分；默认预处理有差异。</p><img src="assets/baseline_comparison.png" alt="五个 VLM 与固定 BioCLIP 基线的四选一准确率比较" style="width:100%;height:auto"></section><div id="cards" class="cards"></div>')
  illustrations=assets/'illustrations';illustrations.mkdir(exist_ok=True)

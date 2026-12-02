@@ -1,0 +1,20 @@
+{
+  "wordmark": {
+    "source": "https://www.cpr.cuhk.edu.hk/wp-content/uploads/logoR_CUHK-1.png",
+    "source_page": "https://www.cpr.cuhk.edu.hk/en/",
+    "sha256": "5de3038c14c99e48bf4cc09a9f158c7433ec9a8e6bcd534e699f96547a99342d"
+  },
+  "deck_style": "Adapted course-presentation theme; not an official university template",
+  "university": "The Chinese University of Hong Kong",
+  "colors": {
+    "purple": "#750F6D",
+    "gold": "#DDA300",
+    "source": "https://www.50.cuhk.edu.hk/zh_tw/logo"
+  },
+  "official_template_reference": {
+    "page": "https://60.cuhk.edu.hk/60th-anniversary-logo/",
+    "pptx": "https://www.cuhk.edu.hk/cpr/restricted/staff/60th_doc/CUHK60_PPT_Template_16-9.pptx",
+    "application_period": "January 2023 to June 2024",
+    "used_in_course_deck": false
+  }
+}

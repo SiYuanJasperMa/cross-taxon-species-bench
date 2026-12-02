@@ -2,6 +2,8 @@
 
 Editable PowerPoint: **cross-taxon-species-presentation.pptx**.
 
+The course deck uses CUHK purple (RGB 117, 15, 109), gold (RGB 221, 163, 0), and the regular university wordmark from the CUHK Communications and Public Relations Office. This is an adapted course-presentation theme, not an official university-issued template. See branding/sources.json and cuhk-template-sources.md. The reusable blank deck is cuhk-course-template.pptx.
+
 16 English slides: slides 1–14 form a 13-minute main talk, slide 15 is a two-minute Q&A, and slide 16 is the contribution statement for the grader only. Total team slot: 15 minutes. The polished English script is embedded in PowerPoint speaker view and exported as speaker-notes.md.
 
 The team-confirmed contribution statement credits Siyuan Ma with leading and conducting the experiments, and Yiru Wang and Yaohui Han with discussion and presentation preparation. See team-contributions.json.

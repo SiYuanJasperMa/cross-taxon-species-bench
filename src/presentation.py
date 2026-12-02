@@ -14,7 +14,9 @@ from .visual_style import MODEL_ORDER, MODEL_NAMES, SHORT_NAMES, MODEL_COLORS, I
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'docs/presentation'
 W,H,SCALE=13.333333,7.5,120
-ACCENT='#0072B2'; PALE='#eef4f8'; GREEN='#009E73'; AMBER='#E69F00'
+CUHK_PURPLE='#750F6D'; CUHK_GOLD='#DDA300'
+ACCENT=CUHK_PURPLE; PALE='#f5f0f6'; GREEN='#009E73'; AMBER=CUHK_GOLD
+CUHK_WORDMARK=OUT/'branding/cuhk-wordmark.png'
 AUTHORS=[('Siyuan Ma','siyuan.ma@link.cuhk.edu.hk'),('Yiru Wang','yrwang25@cse.cuhk.edu.hk'),('Yaohui Han','yhhan25@cse.cuhk.edu.hk')]
 DASH='https://huggingfriends-species-vision-bench-demo.static.hf.space/index.html'
 FONT='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
@@ -30,18 +32,22 @@ class Deck:
         self.prs=Presentation();self.prs.slide_width=Inches(W);self.prs.slide_height=Inches(H)
         self.prs.core_properties.title='Cross-Taxon Species Identification'
         self.prs.core_properties.author='; '.join(a[0] for a in AUTHORS)
-        self.prs.core_properties.subject='iNaturalist 2017 benchmark: question formats and taxonomic ranks'
+        self.prs.core_properties.subject='The Chinese University of Hong Kong · AI for Biology course project'
         self.prs.core_properties.keywords='biology; VLM; iNaturalist; BioCLIP; evaluation'
         self.images=[];self.notes=[];self.titles=[]
 
     def new(self,title,kicker,notes):
         self.slide=self.prs.slides.add_slide(self.prs.slide_layouts[6])
         self.img=Image.new('RGB',(px(W),px(H)),'white');self.draw=ImageDraw.Draw(self.img)
+        self.rect(0,0,W,.055,CUHK_PURPLE)
         self.rect(.45,.35,.08,.7,ACCENT)
-        self.text(.68,.35,12,.28,kicker.upper(),13,True,MUTED)
+        self.text(.68,.35,8.9,.28,kicker.upper(),13,True,MUTED)
+        self.image(CUHK_WORDMARK,10.12,.17,2.5,.53)
         self.text(.68,.83,12,.92,title,30,True)
+        self.line(.68,1.86,12.64,1.86,CUHK_GOLD,1.3)
         n=len(self.prs.slides)
-        self.text(.68,7.11,11.8,.22,'Cross-Taxon Species Identification  |  iNaturalist 2017  |  frozen v1.0',10,color=MUTED)
+        self.line(.68,6.99,12.64,6.99,CUHK_GOLD,.6)
+        self.text(.68,7.11,11.8,.22,'The Chinese University of Hong Kong  |  AI for Biology  |  Course Project',10,color=MUTED)
         self.text(12.1,7.08,.6,.28,str(n),12,True,MUTED,align='right')
         seconds=TALK_SECONDS[n-1] if n<=14 else 120 if n==15 else 0
         phase='talk' if n<=14 else 'qa' if n==15 else 'grader_reference'
@@ -90,7 +96,9 @@ class Deck:
 
     def image(self,path,x,y,w,h,crop=False):
         with Image.open(path) as source:
-            source=source.convert('RGB')
+            if 'A' in source.getbands():
+                rgba=source.convert('RGBA');source=Image.new('RGB',rgba.size,'white');source.paste(rgba,mask=rgba.getchannel('A'))
+            else:source=source.convert('RGB')
             if crop and Path(path).name=='insect.png':
                 image_width,image_height=source.size
                 source=source.crop((int(image_width*.3),int(image_height*.23),int(image_width*.7),int(image_height*.63)))
@@ -134,7 +142,7 @@ def table(deck,headers,rows,y=2.05,footer='',widths=None):
     pos=left
     for label,width in zip(headers,widths):deck.text(pos+.12,y+.08,width-.2,.33,label,16,True,'white');pos+=width
     for i,row in enumerate(rows):
-        yy=y+row_h*(i+1);deck.rect(left,yy,sum(widths),row_h,'#f1f5f8' if i%2==0 else 'white');pos=left
+        yy=y+row_h*(i+1);deck.rect(left,yy,sum(widths),row_h,'#f7f3f7' if i%2==0 else 'white');pos=left
         for j,(label,width) in enumerate(zip(row,widths)):
             deck.text(pos+.12,yy+.09,width-.2,.31,label,16,j==0);pos+=width
     if footer:deck.text(left,y+row_h*(len(rows)+1)+.25,11.7,.65,footer,14,color=MUTED)
@@ -144,7 +152,8 @@ def main():
     OUT.mkdir(parents=True,exist_ok=True);(OUT/'previews').mkdir(exist_ok=True)
     metrics=json.loads((ROOT/'results/metrics.json').read_text());paired=json.loads((ROOT/'results/paired_comparisons.json').read_text())['comparisons'];rows=metrics['records'];deck=Deck()
     deck.new('Cross-Taxon Species Identification', 'BioCLIP baseline · five VLMs under test', ENGLISH_NOTES[0])
-    deck.text(.8,2.08,7.3,1.1,'VLMs measured against a fixed\nBioCLIP species-identification baseline',27,True)
+    deck.text(.8,2.08,8.1,1.1,'VLMs measured against a fixed\nBioCLIP species-identification baseline',26,True)
+    deck.text(.83,3.25,7.2,.31,'CUHK course project · AI for Biology',15,True,ACCENT)
     for i,(name,email) in enumerate(AUTHORS):deck.text(.83,3.62+i*.65,7,.5,name+(' *' if i==0 else '')+'  |  '+email,17,bold=i==0)
     deck.text(.85,5.72,7.4,.27,'* Corresponding author: Siyuan Ma',12,color=MUTED)
     deck.photo('bird',9.2,2,3.25,3.4);deck.text(9.2,5.55,3.25,.4,'Licensed task illustration',12,color=MUTED)
@@ -275,6 +284,8 @@ def main():
 
 Editable PowerPoint: **cross-taxon-species-presentation.pptx**.
 
+The course deck uses CUHK purple (RGB 117, 15, 109), gold (RGB 221, 163, 0), and the regular university wordmark from the CUHK Communications and Public Relations Office. This is an adapted course-presentation theme, not an official university-issued template. See branding/sources.json and cuhk-template-sources.md. The reusable blank deck is cuhk-course-template.pptx.
+
 16 English slides: slides 1–14 form a 13-minute main talk, slide 15 is a two-minute Q&A, and slide 16 is the contribution statement for the grader only. Total team slot: 15 minutes. The polished English script is embedded in PowerPoint speaker view and exported as speaker-notes.md.
 
 The team-confirmed contribution statement credits Siyuan Ma with leading and conducting the experiments, and Yiru Wang and Yaohui Han with discussion and presentation preparation. See team-contributions.json.
@@ -288,6 +299,32 @@ Rebuild with the isolated presentation environment: `python -m src.presentation`
     credit_lines=['# Sources and credits','','References: Van Horn et al., CVPR 2018, https://arxiv.org/abs/1707.06642; Stevens et al., CVPR 2024, https://arxiv.org/abs/2311.18803; Lawrence et al., arXiv 2026, https://arxiv.org/abs/2603.27033.','','Photographs are licensed task illustrations, outside the frozen evaluation set. Adapted photographic figures use CC BY-SA 4.0.','']
     for x in credits:credit_lines.append('- '+x['species']+': '+x['artist']+'; '+x['license']+'; '+x['source_page'])
     (OUT/'source-credits.md').write_text('\n'.join(credit_lines)+'\n')
+    write_course_template()
+
+
+def write_course_template():
+    """Provide an editable blank version of the adapted CUHK course theme."""
+    template=Deck()
+    template.prs.core_properties.title='CUHK Course Presentation Template (Adapted)'
+    template.prs.core_properties.author=''
+    template.prs.core_properties.keywords='CUHK; course presentation; adapted template'
+    layouts=[
+        ('Course Project Title','Course name · team members',
+         ['Scientific question and why it matters','Team members and contact details','Course name and presentation date']),
+        ('Scientific question and method','Introduction and approach',
+         ['State the scientific question in one sentence.','Explain its relevance to chemistry, biology or materials science.','Add a task example or method diagram.']),
+        ('Results and discussion','Evidence and interpretation',
+         ['Replace this area with a readable figure or table.','State the key finding and compare with an existing baseline.','Discuss limitations and concrete future work.']),
+        ('Q&A','Questions and discussion',
+         ['Thank you. Questions and discussion?']),
+        ('Team contribution statement','Grader reference only · do not present',
+         ['Team member 1 — contribution','Team member 2 — contribution','Team member 3 — contribution'])
+    ]
+    for title,kicker,items in layouts:
+        template.new(title,kicker,'')
+        template.bullets(items,y=2.5,size=24,step=1.0)
+        template.slide.notes_slide.notes_text_frame.text='Replace this sample content with your own course project. This is an adapted CUHK course theme; official identity assets remain university property. Theme sources accompany the file.'
+    template.prs.save(OUT/'cuhk-course-template.pptx')
 
 
 if __name__=='__main__':main()
