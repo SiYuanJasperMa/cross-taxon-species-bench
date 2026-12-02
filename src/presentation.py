@@ -143,7 +143,8 @@ def main():
     deck.new('Cross-Taxon Species Identification','BioCLIP baseline · five VLMs under test',
              '这次项目评估现成视觉语言模型如何识别自然生物图片中的物种。我们固定了300张iNaturalist验证集照片，比较填空、选择题和不同分类层级。五个通用模型加BioCLIP参考，总共完成9600道题。今天重点讲任务设计和三个结果：候选信息、分类粒度、以及评分接口的影响。',25)
     deck.text(.8,2.08,7.3,1.1,'VLMs measured against a fixed\nBioCLIP species-identification baseline',27,True)
-    for i,(name,email) in enumerate(AUTHORS):deck.text(.83,3.62+i*.65,7,.5,name+'  |  '+email,17,bold=i==0)
+    for i,(name,email) in enumerate(AUTHORS):deck.text(.83,3.62+i*.65,7,.5,name+(' *' if i==0 else '')+'  |  '+email,17,bold=i==0)
+    deck.text(.85,5.72,7.4,.27,'* Corresponding author: Siyuan Ma',12,color=MUTED)
     deck.photo('bird',9.2,2,3.25,3.4);deck.text(9.2,5.55,3.25,.4,'Licensed task illustration',12,color=MUTED)
     deck.rect(.83,6.05,7.2,.57,PALE);deck.text(1,6.17,6.9,.31,'300 photos · 60 species · 10 groups',20,True);deck.finish()
 

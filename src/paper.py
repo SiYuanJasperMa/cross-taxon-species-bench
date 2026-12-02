@@ -66,11 +66,14 @@ MAIN=r'''\documentclass{article}
 \renewcommand{\printAffiliationsAndNotice}[1]{%
 \global\icml@noticeprintedtrue
 {\let\thefootnote\relax\footnotetext{\hspace*{-\footnotesep}%
+\textsuperscript{*}Corresponding author: Siyuan Ma
+(\href{mailto:siyuan.ma@link.cuhk.edu.hk}{\nolinkurl{siyuan.ma@link.cuhk.edu.hk}}).\\
 Course project report. December 2026.}}}
 \makeatother
 \newcommand{\prt}[1]{#1}
 \renewcommand{\ttdefault}{lmtt}
 \icmltitlerunning{Cross-Taxon Species Identification}
+\icmlsetsymbol{corr}{*}
 \newcommand{\benchmarkintro}{%
 \IfFileExists{figures/overview.pdf}{%
 \begin{minipage}{\textwidth}
@@ -87,7 +90,7 @@ Course project report. December 2026.}}}
 \icmltitle{Cross-Taxon Species Identification:\\Benchmarking Vision--Language Models Against BioCLIP}
 \begin{icmlauthorlist}
 \begin{minipage}{0.31\textwidth}\centering
-\icmlauthor{Siyuan Ma}{}\\
+\icmlauthor{Siyuan Ma}{corr}\\
 {\footnotesize\href{mailto:siyuan.ma@link.cuhk.edu.hk}{\nolinkurl{siyuan.ma@link.cuhk.edu.hk}}}
 \end{minipage}\hfill
 \begin{minipage}{0.31\textwidth}\centering
@@ -99,6 +102,7 @@ Course project report. December 2026.}}}
 {\footnotesize\href{mailto:yhhan25@cse.cuhk.edu.hk}{\nolinkurl{yhhan25@cse.cuhk.edu.hk}}}
 \end{minipage}
 \end{icmlauthorlist}
+\icmlcorrespondingauthor{Siyuan Ma}{siyuan.ma@link.cuhk.edu.hk}
 \icmlkeywords{species identification, biological vision, multimodal evaluation, taxonomy}
 \vskip 0.1in
 \benchmarkintro
