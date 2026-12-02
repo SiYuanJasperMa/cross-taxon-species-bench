@@ -2,6 +2,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{microtype,graphicx,booktabs,longtable}
 \usepackage{placeins}
+\usepackage{flafter}
 \usepackage{amsmath,amssymb,mathtools}
 \usepackage{hyperref}
 \usepackage{lmodern}
@@ -75,11 +76,11 @@ RealBirdID emphasizes a separate issue: some organism identifications cannot be 
 BioCLIP learns a contrastive representation aligned with biological names and taxonomy~\citep{bioclip2024}. It is a relevant existing baseline because organism recognition can be performed by matching fixed image and text embeddings rather than generating an answer with a large language model. However, a full-name-pool BioCLIP search and unrestricted VLM name generation are different answer spaces. We therefore interpret their free-name results separately and compare their choice results using the same candidate names.
 
 \section{Benchmark Construction}
-\begin{figure*}[t]
-\centering\includegraphics[width=\textwidth]{figures/task_example.pdf}
-\caption{\textbf{A concrete identification example.} The same organism can be queried through free naming, a candidate list, or different taxonomic targets. The four-choice list is copied from the frozen question construction; the photograph is a licensed illustration rather than a scored query. Expected labels explain the grading rule and are supplied only to the evaluator during experiments. Each rank is queried independently with four candidates.}
+\begin{figure}[tb]
+\centering\includegraphics[width=\columnwidth]{figures/task_example_column.pdf}
+\caption{\textbf{A concrete identification example.} Free naming and four-choice selection use the same organism. $Z.$ abbreviates \emph{Zonotrichia} for display; model questions contain full names. The expected answer explains grading, and the licensed photograph is illustrative rather than a scored query.}
 \label{fig:task-example}
-\end{figure*}
+\end{figure}
 Figure~\ref{fig:task-example} illustrates the question forms with a rufous-collared sparrow. A species answer specifies \emph{Zonotrichia capensis}; a genus answer specifies \emph{Zonotrichia}. Family and order are progressively broader labels. In a choice question, the model returns the letter associated with the selected taxon. The figure shows expected answers for explanation; quantitative evaluation uses the original frozen photographs.
 
 \subsection{Source data and fixed subset}
@@ -137,7 +138,6 @@ Uniform random guessing yields expected choice accuracy $1/K$: 50\%, 25\%, and 1
 Confidence intervals use 2,000 bootstrap replicates, resampling species clusters within biological groups. This recognizes that five photographs of the same species are not five independent sampled species. The matched-image structure is retained when comparing formats and ranks. Intervals characterize resampling of the selected species, not the representativeness of the full iNaturalist population.
 
 \input{results}
-\FloatBarrier
 
 \section{Discussion}
 BioCLIP establishes the main reference level for this task. Its 89.7\% four-choice score exceeds each observed VLM score, while Seed-2.1-Pro is close at 88.3\% and the paired difference interval spans zero. This comparison is more informative than treating a high VLM accuracy alone as improvement over an existing biological recognition system.
@@ -161,9 +161,11 @@ Code is available at \url{https://github.com/SiYuanJasperMa/cross-taxon-species-
 
 TRAE assisted with implementation, verification, experiment execution, and drafting. The evaluated model replies are archived independently of the assistant used to construct the project.
 
+\FloatBarrier
 \bibliographystyle{icml2026}
 \bibliography{references}
 \clearpage\onecolumn\appendix\input{inventory}
 \clearpage\IfFileExists{execution.tex}{\input{execution}}{}
 \IfFileExists{photo_credits.tex}{\input{photo_credits}}{}
+\clearpage\IfFileExists{detail_tables.tex}{\input{detail_tables}}{}
 \end{document}

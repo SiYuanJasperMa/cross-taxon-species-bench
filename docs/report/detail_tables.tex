@@ -1,0 +1,62 @@
+\section{Detailed condition-level results}
+
+\label{app:detail-results}
+
+These tables retain the complete condition-level accuracies and paired intervals underlying the main-paper figures. The main comparison uses 300 photographs per system; the rank subset uses 100 photographs.
+
+\begin{table}[htbp]\centering\small\caption{\textbf{Primary baseline comparison: four-choice species identification.} Every system uses the same 300 photographs, candidate sets and scoring rule. Differences and intervals are VLM minus BioCLIP, in percentage points, computed from counts before rounding. Intervals resample paired species clusters.}\label{tab:baseline-full}\begin{tabular}{lrrr}\toprule System & Correct / 300 & Accuracy (\%) & Difference vs. baseline [95\% CI] \\\midrule
+\textbf{BioCLIP (baseline)} & 269 & \textbf{89.7} & --- \\\midrule
+GPT-6.1-Sol & 247 & 82.3 & -7.3 [-13.0, -2.0] \\
+GPT-5.6-Sol & 243 & 81.0 & -8.7 [-15.3, -2.7] \\
+DeepSeek-V4.1-Flash & 234 & 78.0 & -11.7 [-17.7, -6.3] \\
+GLM-5.4 & 230 & 76.7 & -13.0 [-19.3, -6.7] \\
+Seed-2.1-Pro-0915 & 265 & 88.3 & -1.3 [-7.3, +4.0] \\
+\bottomrule\end{tabular}\end{table}
+
+\begin{table}[htbp]\centering\small
+\caption{Species accuracy (\%) on the same 300 photographs per condition. Bold marks the highest observed VLM score in each column.}\label{tab:formats}
+\begin{tabular}{lrrrr}\toprule Model & Free name & 2 choices & 4 choices & 8 choices \\\midrule
+GPT-6.1-Sol & 50.3 & 89.3 & 82.3 & 79.3 \\
+GPT-5.6-Sol & 50.7 & 86.7 & 81.0 & 76.0 \\
+DeepSeek-V4.1-Flash & 43.0 & 83.7 & 78.0 & 72.7 \\
+GLM-5.4 & 66.0 & 85.0 & 76.7 & 67.7 \\
+Seed-2.1-Pro-0915 & \textbf{67.7} & \textbf{91.7} & \textbf{88.3} & \textbf{85.3} \\
+\midrule
+BioCLIP (baseline) & 76.0$^{\dagger}$ & 94.3 & 89.7 & 87.7 \\
+\midrule Random guess & --- & 50.0 & 25.0 & 12.5 \\
+\bottomrule\end{tabular}
+\par\vspace{4pt}\begin{minipage}{0.94\textwidth}\footnotesize $\dagger$BioCLIP retrieves from a fixed species-name pool; VLM free answers are unrestricted generation. Choice conditions use identical candidate names.\end{minipage}
+\end{table}
+
+\begin{table}[htbp]\centering\small\caption{Matched accuracy differences in percentage points. Each entry gives right minus left, with a 95\% species-cluster bootstrap interval. Every comparison has 300 paired photographs.}\label{tab:paired}\begin{tabular}{lrrr}\toprule Model & Free $\to$ four & Two $\to$ four & Four $\to$ eight \\\midrule
+GPT-6.1-Sol & +32.0 [+24.0, +40.0] & -7.0 [-10.7, -3.7] & -3.0 [-6.7, +0.3] \\
+GPT-5.6-Sol & +30.3 [+22.0, +39.0] & -5.7 [-8.7, -3.0] & -5.0 [-8.7, -1.3] \\
+DeepSeek-V4.1-Flash & +35.0 [+27.0, +43.3] & -5.7 [-10.3, -1.3] & -5.3 [-10.3, -0.3] \\
+GLM-5.4 & +10.7 [+3.0, +18.3] & -8.3 [-13.0, -4.0] & -9.0 [-14.0, -4.3] \\
+Seed-2.1-Pro-0915 & +20.7 [+14.7, +26.3] & -3.3 [-8.0, +0.7] & -3.0 [-6.3, +0.3] \\
+\midrule
+BioCLIP & +13.7 [+10.0, +17.3] & -4.7 [-8.0, -2.0] & -2.0 [-3.7, -0.7] \\
+\bottomrule\end{tabular}\end{table}
+
+\begin{table}[htbp]\centering\small
+\caption{Taxonomic-rank accuracy (\%). Each condition uses four choices and the same balanced 100-image subset.}\label{tab:ranks}
+\begin{tabular}{lrrrr}\toprule Model & Species & Genus & Family & Order \\\midrule
+GPT-6.1-Sol & 82.0 & 89.0 & 94.0 & 94.0 \\
+GPT-5.6-Sol & 84.0 & 87.0 & 93.0 & 91.0 \\
+DeepSeek-V4.1-Flash & 83.0 & 87.0 & 95.0 & 94.0 \\
+GLM-5.4 & 76.0 & 78.0 & 81.0 & 92.0 \\
+Seed-2.1-Pro-0915 & \textbf{90.0} & \textbf{93.0} & \textbf{97.0} & \textbf{99.0} \\
+\midrule
+BioCLIP (direct text; aux.) & 90.0 & 81.0 & 67.0 & 76.0 \\
+\midrule Random guess & 25.0 & 25.0 & 25.0 & 25.0 \\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{table}[htbp]\centering\small\caption{Recorded free-name errors from GPT-6.1-Sol. Cases illustrate label disagreement; no photograph is removed because a model was wrong.}\label{tab:errors}\begin{tabular}{lll}\toprule Case & Reference species & Raw prediction \\\midrule
+IMG-0001 & Arctium minus & Rumex obtusifolius \\
+IMG-0031 & Coleomegilla maculata & Harmonia axyridis \\
+IMG-0062 & Zonotrichia capensis & Acridotheres tristis \\
+IMG-0091 & Nerodia cyclopion & Anguis fragilis \\
+\bottomrule\end{tabular}\end{table}
+
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{figures/taxonomic_ranks.pdf}\caption{\textbf{Taxonomic specificity under a constant four-choice format.} All conditions use the same 100 photographs. Intervals resample species clusters. Rank-specific candidate semantics and text queries differ.}\label{fig:ranks-full}\end{figure}
