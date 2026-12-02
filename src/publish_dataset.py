@@ -23,7 +23,7 @@ def main():
   counts[model]={'saved':len(records),'planned':1600,'completed':sum(r['status']=='completed' for r in records)}
   if records:(outputs/(model+'.jsonl')).write_text(''.join(json.dumps(r,ensure_ascii=False)+'\n' for r in records))
  result_dir=folder/'results';result_dir.mkdir(exist_ok=True)
- for name in ['metrics.json','paired_comparisons.json','cohort_audit.json','data_validation.json']:
+ for name in ['metrics.json','paired_comparisons.json','cohort_audit.json','data_validation.json','baseline_comparisons.json']:
   if (ROOT/'results'/name).exists():shutil.copyfile(ROOT/'results'/name,result_dir/name)
  status={'benchmark_version':'v1.0','stimulus_definitions_frozen':True,'images_planned':300,'species':60,'clades':10,'questions_per_model':1600,'results_complete':all(v['completed']==1600 for v in counts.values()),'coverage':counts,'image_bytes_redistributed':False}
  (folder/'status.json').write_text(json.dumps(status,indent=2)+'\n')

@@ -8,10 +8,10 @@
   },
   {
     "slide": 2,
-    "title": "Recognizing a bird is easier than naming its species",
+    "title": "How close do VLMs come to a specialist baseline?",
     "seconds": 45,
     "backup": false,
-    "notes_zh": "看到这张图，大多数人能够判断是鸟，甚至像麻雀。但是任务要求更具体的物种学名。给出候选名字会不会提高成绩？如果只要求属、科或目，结果又会怎样？图片是有许可的示意照片，并非被测原图；右侧候选集合来自固定题目设计，答案示范用来说明评分。"
+    "notes_zh": "看到这张图，大多数人能够判断是鸟，甚至像麻雀。但是任务要求更具体的物种学名。我们的主要问题是：同图、同候选四选一，通用VLM能否达到BioCLIP这个现成生物视觉基线的水平？题型和粒度用于解释比较。如果只要求属、科或目，结果又会怎样？图片是有许可的示意照片，并非被测原图；右侧候选集合来自固定题目设计，答案示范用来说明评分。"
   },
   {
     "slide": 3,
@@ -22,38 +22,38 @@
   },
   {
     "slide": 4,
-    "title": "Two matched experiments, 1,600 tasks per system",
+    "title": "BioCLIP is our principal fixed baseline",
     "seconds": 55,
     "backup": false,
-    "notes_zh": "主实验把每张图分别做成填空、二选一、四选一和八选一，300乘4是1200道题。候选集合嵌套，二选一候选包含在四选一中，四选一包含在八选一中。附加实验另取按类群平衡的100张图，对物种、属、科、目分别四选一，是400道题。每道题独立调用，不向模型透露其他答案。"
+    "notes_zh": "先介绍我们的主要baseline。BioCLIP是现成的生物图像与文本编码器。固定预训练权重，不做额外训练。图片和候选学名分别编码后，用余弦相似度排名，输出最高分对应的字母。主要比较选四选一，因为每个模型看到相同照片和候选，使用同一评分。它用224像素默认预处理，VLM用800像素图，这个差异会披露。"
   },
   {
     "slide": 5,
-    "title": "One photograph and one question per model call",
-    "seconds": 45,
-    "backup": false,
-    "notes_zh": "整个流程很简单：提供一张图片和一道题，模型输出物种名或选项字母，评分器再与冻结标签比较。文件名、拍摄地点和日期、标准答案、其他题型答案都不传给模型。先准备好数据和题目，再调用模型、保留原始回答、进行统一评分。没有额外训练，也不会为了让模型答得更好而重抽错误答案。"
-  },
-  {
-    "slide": 6,
-    "title": "Five VLM routes and one existing vision baseline",
+    "title": "Five VLMs are the systems under evaluation",
     "seconds": 55,
     "backup": false,
     "notes_zh": "被测的五个通用端点是GPT-6.1-Sol、GPT-5.6-Sol、DeepSeek-V4.1-Flash、GLM-5.4和Seed-2.1-Pro。我们使用TRAEX目录路由，不能把这些名字当作完全不可变的公开权重版本。BioCLIP作为现成、固定权重的非生成式对照。VLM看到完整800像素图，BioCLIP用标准224像素裁切，所以比较的是整个接口。"
   },
   {
-    "slide": 7,
-    "title": "Candidate lists substantially raise observed accuracy",
-    "seconds": 65,
+    "slide": 6,
+    "title": "Primary result: VLMs measured against BioCLIP",
+    "seconds": 50,
     "backup": false,
-    "notes_zh": "这张表展示完整结果。通用模型填空准确率从43.0%到67.7%，四选一从76.7%到88.3%。GPT-6.1从50.3%提高到82.3%，DeepSeek从43%到78%。Seed在通用模型中各题型的观测分数最高。BioCLIP四选一达到89.7%。注意它的自由命名是从固定名称池检索，和VLM完全自由生成不是同一个答案空间。"
+    "notes_zh": "主要结果先和BioCLIP比较。BioCLIP为269/300，即89.7%；Seed为265/300，即88.3%。实际差距是4/300，即1.3个百分点，不是用四舍五入百分数相减的1.4。Seed的配对区间跨零，因此我们说观测结果接近，不说已超过或者显著低于基线。其他VLM的观测分数也更低。"
+  },
+  {
+    "slide": 7,
+    "title": "Supporting analyses explain the primary comparison",
+    "seconds": 55,
+    "backup": false,
+    "notes_zh": "主实验把每张图分别做成填空、二选一、四选一和八选一，300乘4是1200道题。候选集合嵌套，二选一候选包含在四选一中，四选一包含在八选一中。附加实验另取按类群平衡的100张图，对物种、属、科、目分别四选一，是400道题。每道题独立调用，不向模型透露其他答案。"
   },
   {
     "slide": 8,
-    "title": "Four choices add 10.7–35.0 percentage points",
-    "seconds": 50,
+    "title": "Supporting result: response-format sensitivity",
+    "seconds": 65,
     "backup": false,
-    "notes_zh": "直接比较题型时，要避免不同图片组成导致差异。所以这里每个差值都是同一300张图上的四选一减填空。GPT-6.1增加32个点，DeepSeek增加35个点，GLM增加10.7个点。线段是按物种聚类的95%区间。候选词不仅提供视觉匹配目标，也降低学名检索困难，因此这个增益不是纯视觉能力提升。"
+    "notes_zh": "这张表解释不同题型带来的变化，不是VLM相对BioCLIP的提升。BioCLIP依旧是物种选择任务的基线。通用模型填空准确率从43.0%到67.7%，四选一从76.7%到88.3%。GPT-6.1从50.3%提高到82.3%，DeepSeek从43%到78%。Seed在通用模型中各题型的观测分数最高。BioCLIP四选一达到89.7%。注意它的自由命名是从固定名称池检索，和VLM完全自由生成不是同一个答案空间。"
   },
   {
     "slide": 9,
@@ -64,10 +64,10 @@
   },
   {
     "slide": 10,
-    "title": "Broader targets help VLMs; the text interface matters",
+    "title": "Auxiliary analysis: taxonomic specificity",
     "seconds": 60,
     "backup": false,
-    "notes_zh": "分类粒度实验固定四选一，只改目标层级。所有通用模型的目级分数比物种级高7到16个点。BioCLIP却在物种90%、属81%、科67%、目76%。它直接把图片与该层级名称的文字向量比较，这个固定模板可能对科、目的名字不够适合。结果反映所测接口，不能单凭它断言编码器丢失了粗粒度生物信息。"
+    "notes_zh": "分类粒度实验固定四选一，只改目标层级。所有通用模型的目级分数比物种级高7到16个点。BioCLIP却在物种90%、属81%、科67%、目76%。它直接把图片与该层级名称的文字向量比较，这些是直接层级名称查询的辅助结果，不能当成主要层级识别baseline；我们没有另做物种预测后的taxonomy projection。结果反映所测接口，不能单凭它断言编码器丢失了粗粒度生物信息。"
   },
   {
     "slide": 11,
@@ -85,10 +85,10 @@
   },
   {
     "slide": 13,
-    "title": "Three takeaways for evaluating biological recognition",
+    "title": "BioCLIP anchors the benchmark interpretation",
     "seconds": 50,
     "backup": false,
-    "notes_zh": "总结三点。第一，命名和候选选择是不同的任务，候选信息会带来很大的分数变化。第二，分类目标变粗时成绩一般提高，但接口和候选语义同样重要。第三，现成的专门视觉模型是必要对照，单独给一个LLM总分很难解释结果。我们的贡献是一个固定、可复现、可审计的评估协议，以及完整的模型输出。"
+    "notes_zh": "总结先回到baseline主线。BioCLIP是主要参考，Seed的观测值接近它但不能说超越；题型、粒度和类群是帮助解释这个比较的变量。第一，命名和候选选择是不同的任务，候选信息会带来很大的分数变化。第二，分类目标变粗时成绩一般提高，但接口和候选语义同样重要。第三，现成的专门视觉模型是必要对照，单独给一个LLM总分很难解释结果。我们的贡献是一个固定、可复现、可审计的评估协议，以及完整的模型输出。"
   },
   {
     "slide": 14,

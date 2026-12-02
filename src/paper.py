@@ -74,14 +74,14 @@ Course project report. December 2026.}}}
 \centering
 \includegraphics[width=\textwidth]{figures/overview.pdf}
 \captionsetup{font=footnotesize}
-\captionof{figure}{\textbf{The task at a glance.} Given one organism photograph, each model returns a species name or selects a candidate. We vary response format and taxonomic rank, then score against the frozen reference labels. The 300-image set contains 30 photographs from each of ten biological groups. Photographs shown here are licensed illustrations, separate from the scored inputs; credits appear in Appendix~\ref{app:photo-credits}.}
+\captionof{figure}{\textbf{The task at a glance.} BioCLIP is the fixed baseline and five VLMs are the systems under test. They identify organisms from the same photographs and candidate sets, then share label-based scoring. Four-choice species identification anchors the comparison; formats and ranks provide supporting analyses. The 300-image set contains 30 photographs from each of ten biological groups. Photographs shown here are licensed illustrations, separate from the scored inputs; credits appear in Appendix~\ref{app:photo-credits}.}
 \label{fig:overview}
 \end{minipage}
 }{}%
 }
 \begin{document}
 \twocolumn[
-\icmltitle{Cross-Taxon Species Identification:\\Evaluating Question Formats and Taxonomic Granularity}
+\icmltitle{Cross-Taxon Species Identification:\\Benchmarking Vision--Language Models Against BioCLIP}
 \begin{icmlauthorlist}
 \begin{minipage}{0.31\textwidth}\centering
 \icmlauthor{Siyuan Ma}{}\\
@@ -105,17 +105,19 @@ Course project report. December 2026.}}}
 \begin{abstract}\input{abstract}\end{abstract}
 
 \section{Introduction}
-A photograph can reveal that an organism is a bird, a sparrow, or a particular species. These judgments require different levels of specificity. Species identification combines visual evidence with retrieval of a biological name, and a supplied candidate list can change both the information available and the answer space. An evaluation that reports one accuracy without specifying this interface leaves important differences unresolved.
+Species identification from photographs is a traditional biological-vision task. General-purpose vision--language models can return organism names through a flexible language interface, while specialized biological encoders already provide strong recognition tools. A useful benchmark should therefore measure VLM performance against an existing baseline before interpreting a high accuracy as progress on the task.
 
-We study these interfaces on a fixed cross-taxon subset of iNaturalist 2017~\citep{inat2018}. Figure~\ref{fig:overview} summarizes the protocol: one photograph is queried through free naming or candidate selection, and the answer is checked against a frozen reference label. We vary response format, option count, biological group and taxonomic rank while preserving matched photographs within each comparison.
+We construct a frozen 300-photo subset of iNaturalist 2017~\citep{inat2018}, containing 60 species in ten balanced groups, and evaluate five VLM API routes against fixed pretrained BioCLIP~\citep{bioclip2024}. BioCLIP is the principal non-generative baseline: it scores candidate scientific names through image--text cosine similarity without task-specific training. Figure~\ref{fig:overview} shows the shared input and scoring workflow.
 
-Five general-purpose vision--language model API routes are compared with a fixed pretrained BioCLIP encoder~\citep{bioclip2024}, with no task-specific training. The specialized encoder provides an established biological-vision reference, while random guessing supplies the chance level for each choice condition. The study evaluates these complete interfaces on selected public photographs; it supports practical recognition comparisons rather than claims about unseen-species discovery.
+The four-choice species condition anchors the comparison because every system receives the same photographs and candidate names and is evaluated under the same label rule. The frozen protocol also includes free naming and nested two-/four-/eight-choice tasks; these explain how candidate information changes performance. Group-specific results and a 100-photo rank experiment provide further analysis. BioCLIP free-name retrieval and direct higher-rank text queries are interpreted separately, because their interfaces differ from unconstrained VLM naming or a projected hierarchical classifier.
+
+The study asks three questions: how closely VLMs approach the BioCLIP baseline on a shared species-identification task; how response format and option count affect that comparison; and how biological group, target specificity and output parsing explain errors. All results concern these tested interfaces on selected public photographs, with possible pretraining overlap.
 
 Our contributions are threefold:
 \begin{itemize}
-\item A frozen 300-photo, 60-species benchmark across ten balanced biological groups, with nested free-name and multiple-choice variants.
-\item A completed comparison of five general-purpose API routes and a fixed biological encoder, with independent calls and archived outputs.
-\item Matched-image analysis of candidate information and taxonomic specificity, with species-cluster uncertainty intervals and explicit parsing diagnostics.
+\item A fixed cross-taxon identification benchmark with explicit source labels, matched questions and balanced candidate positions.
+\item A completed comparison of five general-purpose VLM routes against a pretrained BioCLIP baseline, with 9,600 archived outcomes.
+\item Supporting analysis of question format, biological group and taxonomic specificity, with paired species-cluster intervals and parsing diagnostics.
 \end{itemize}
 
 \section{Related Work}
@@ -156,20 +158,19 @@ where $y_i$ is the frozen reference species. Candidate order is randomized indep
 A balanced subset of 100 photographs contains ten photographs from each group and represents all six selected species per group. Each photograph is queried independently at species, genus, family, and order. All conditions use four choices, so the comparison does not mix rank changes with a change in option count. When a group contains fewer than four distinct orders in the candidate pool, the fixed rule expands distractors to the same phylum or kingdom. Candidate distances are retained. Fixed arity does not make candidate semantics equally difficult across ranks, so the experiment measures the constructed rank-specific tasks rather than a pure causal effect of taxonomic rank.
 
 \section{Experimental Protocol}
-\subsection{Models and independent calls}
-The VLM panel consists of the TRAEX catalog routes GPT-6.1-Sol, GPT-5.6-Sol, DeepSeek-V4.1-Flash, GLM-5.4, and Seed-2.1-Pro-0915. These identifiers describe the exact owner-accessible API routes, not immutable public weight releases or a claim to use an OpenAI official provider. Each request contains one image and one question. No tool, previous answer, source filename, location, date, or hidden answer mapping is supplied to the model.
+\label{sec:protocol}
+\subsection{BioCLIP: the principal fixed baseline}
+BioCLIP is an existing biological image--text encoder~\citep{bioclip2024}. We use its released ViT-B/16 checkpoint, pinned to the recorded revision and SHA-256, with no fine-tuning or new fitted weights. The model runs on CPU with standard 224-pixel preprocessing. A fixed ``a photo of [name]'' template embeds candidate scientific names; the highest image--text cosine similarity selects the predicted candidate.
 
-VLM inputs are RGB JPEGs with EXIF removed, a maximum dimension of 800 pixels, and JPEG quality 95. The shared request settings use low reasoning effort and a nominal 2,048 output-token request limit. Requests are independent across formats, ranks, and models. One delivered completion is retained per logical task; wrong scientific answers are not rerolled. Network or service failures are logged separately.
+For the primary four-choice species task, BioCLIP ranks the same four names shown to each VLM and returns the corresponding letter. Its observed accuracy supplies the baseline reference level. Two- and eight-choice conditions use the same procedure. The free-name condition instead retrieves from the complete normalized 2017 species-name pool plus standardized candidates, a closed vocabulary distinct from unrestricted VLM generation. Direct genus/family/order text matching is reported only as auxiliary interface analysis; it is not treated as a calibrated hierarchical recognition baseline.
 
-The main experiment contains $300\times4=1{,}200$ logical tasks per model, and the rank experiment contains $100\times4=400$. Thus each complete model has 1,600 task outcomes. Earlier delivered replies are reused only after their model, prompt hash, and processed-image hash match the frozen task. No correctness criterion is used to select imported answers.
+\subsection{VLMs under evaluation}
+The five tested TRAEX catalog routes are GPT-6.1-Sol, GPT-5.6-Sol, DeepSeek-V4.1-Flash, GLM-5.4 and Seed-2.1-Pro-0915. They are owner-accessible API identifiers rather than immutable public weight releases. Each request contains one RGB image and one question, without a source filename, location, date, hidden answer mapping or previous task answer.
+
+VLM preprocessing removes EXIF, limits the maximum image dimension to 800 pixels, and encodes JPEG at quality 95. All routes use low reasoning effort, a nominal 2,048-output-token request limit and two workers per model. Each of the 1,200 species-format and 400 rank tasks is called independently. The primary comparison shares photographs, candidates and scoring across systems while retaining their native preprocessing; it evaluates complete tested interfaces rather than isolating image-encoder capacity.
 
 \subsection{Execution records and latency}
-Each logical task retains one delivered response; scientific errors are preserved. Compatible earlier deliveries are reused after matching the model route, question hash and processed-image hash. The client uses queue-aware streaming with a 300-second socket-inactivity timeout, preserving accepted requests while the provider reports activity. API-reported token usage and wall latency are archived, while monetary cost is unavailable. Latency includes provider waiting and network effects. Appendix~\ref{app:execution} gives operational records and transport checks.
-
-\subsection{Fixed BioCLIP baseline}
-BioCLIP uses the publicly released ViT-B/16 checkpoint, pinned to the immutable revision recorded in the public metadata. The checkpoint is frozen, no new weights are fitted, and the encoder runs on CPU with its standard 224-pixel preprocessing. Text prompts use a fixed ``a photo of [name]'' template. Choice predictions select the highest cosine similarity among the same candidates presented to VLMs.
-
-The free-name baseline retrieves from the full official 2017 species-name pool, supplemented with standardized species candidates. It is consequently a closed-vocabulary zero-shot classifier, not an unrestricted name generator. The image crop and answer-space differences must be considered when comparing it with the VLM free-name condition. Shared text precomputation and reused image embeddings also make its per-question timing different from a fresh API request.
+Each logical task retains one delivered response; scientific errors are preserved. Compatible earlier deliveries are reused after matching route, question and processed-image hashes. Queue-aware streaming uses a 300-second socket-inactivity timeout and preserves accepted requests while native activity is reported. Token usage and wall latency are archived; monetary cost is unavailable. Appendix~\ref{app:execution} gives operational records and checks. BioCLIP reuses image and text embeddings, so its encoding timing is not a fresh API latency measurement.
 
 \section{Evaluation Metrics}
 For a task set $\mathcal{D}$ with $N$ reference labels, strict normalized accuracy is
@@ -192,11 +193,11 @@ Confidence intervals use 2,000 bootstrap replicates, resampling species clusters
 \FloatBarrier
 
 \section{Discussion}
-The free-to-choice gap indicates that supplying taxonomic candidates changes the problem substantially. Candidate names can cue the relevant biological neighborhood and reduce naming uncertainty. Four-choice accuracy consequently provides a different account of practical performance from unrestricted naming. The matched design makes this task difference measurable, although it does not separate every contribution of visual recognition, lexical retrieval and sampled generation.
+BioCLIP establishes the main reference level for this task. Its 89.7\% four-choice score exceeds each observed VLM score, while Seed-2.1-Pro is close at 88.3\% and the paired difference interval spans zero. This comparison is more informative than treating a high VLM accuracy alone as improvement over an existing biological recognition system.
 
-Broader targets are useful when a precise species decision is uncertain. The VLMs achieve higher order than species accuracy on the rank subset, but candidate distances change with rank. The effect therefore concerns the constructed questions. BioCLIP's weaker direct family and order queries further show that a specialized image representation and a rank-specific language interface can behave differently. The tested template is an existing baseline, not an estimate of the encoder's best attainable hierarchical classifier.
+Candidate information explains part of VLM performance variation. The 10.7--35.0-point free-to-four-choice gain compares two interfaces of the same VLM, not a VLM with BioCLIP. Names supplied in a candidate set narrow the lexical answer space and cue a taxonomic neighborhood. Such gains combine recognition with reduced naming uncertainty. BioCLIP's closed-pool free retrieval is correspondingly kept separate from unrestricted VLM naming.
 
-These observations motivate reporting format, specificity and group-level behavior alongside overall accuracy. They also motivate keeping parsing and service delivery separate from recognition: all tasks return a response, yet a substantial fraction of species names or choice outputs fail the strict evaluation criterion. A practical identification system would additionally need uncertainty handling and expert review for ambiguous photographs.
+Group and rank results provide supporting interpretation. Coarser targets help the VLMs on the constructed questions, but candidate semantics vary by rank. BioCLIP's direct family/order name queries use a different text interface from its primary species classifier and cannot establish that its image representation lacks coarse biological information. A taxonomy-projection baseline would be a separate experiment. Strict letter parsing and official-label agreement also differ from underlying visual discrimination, particularly for GLM's verbose choice replies.
 
 \section{Limitations}
 The sample contains six species per group and is selected by a deterministic availability rule, so it represents a convenience subset rather than the full dataset. Five photographs per species support descriptive error analysis but limited species-level generalization. Public-photo overlap with proprietary pretraining or BioCLIP's training data cannot be excluded; this is not an unseen-species evaluation.

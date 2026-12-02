@@ -1,6 +1,6 @@
 # 跨类群图像物种识别 Benchmark
 
-以 iNaturalist 2017 官方 validation 为主数据，固定 300 图、60 物种、十类群的 v1.0 评测，比较 GPT-6.1-Sol、GPT-5.6-Sol、DeepSeek-V4.1-Flash、GLM-5.4、Seed-2.1-Pro-0915 的单图片识别表现，并提供固定权重 BioCLIP 和随机猜测基线。没有新增模型训练。
+以固定预训练 **BioCLIP 为主要非生成式 baseline**，在 iNaturalist 2017 validation 的冻结 300 图、60 物种、十类群 benchmark 上评估 GPT-6.1-Sol、GPT-5.6-Sol、DeepSeek-V4.1-Flash、GLM-5.4、Seed-2.1-Pro-0915。四选一作为同图、同候选、同评分的主要比较；题型、选项数量、类群和分类粒度为附加分析。没有新增模型训练。
 
 每个模型的矩阵为 300 图 × 填空/2/4/8 选项 = 1,200 题，加 100 图 × 物种/属/科/目四选一 = 400 题，共 1,600 题。不同题型与层级使用独立调用。BioCLIP 是非生成式视觉编码器；其填空对照在完整 2017 名称池检索，属于闭词表分类，与 VLM 自由生成的设置区别报告。
 
@@ -118,3 +118,5 @@ uv pip install --python .venv-presentation/bin/python -r requirements-presentati
 ```
 
 PPTX 的文字、表格和大部分示意元素可编辑；照片及科研图表为图片。PDF预览由同一布局生成，用于快速浏览；实际PowerPoint字体替换可能影响少量排版。摄影图仅用于示意，原始测试图、题目和9600条结果保持冻结。
+
+主要基线比较可由 `.venv/bin/python -m src.baseline_comparison` 对现有回答离线生成，输出配对 VLM-minus-BioCLIP 差值及物种聚类区间，不重新调用模型。BioCLIP 的闭词表填空与直接属／科／目文字查询只作单独解释，不当作开放命名或经过 taxonomy projection 的层级识别基线。
